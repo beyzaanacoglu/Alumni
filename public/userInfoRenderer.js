@@ -74,6 +74,49 @@ function populateUserInfo() {
     const feats = featureMap[role.toLowerCase()] || [];
     featuresContainer.innerHTML = feats.map(f=>`<div class="feature-item"><i class="${f.icon}"></i> ${f.label}</div>`).join('');
   }
+  // Show Admin Mailtrap Test panel only for admin role
+  const adminMailCard = document.getElementById('admin-mail-test-card');
+  if (adminMailCard && role.toLowerCase() === 'admin') {
+    adminMailCard.style.display = 'block';
+    const mailInput = document.getElementById('admin-test-mail-to');
+    if (mailInput && !mailInput.value && payload.email) {
+      mailInput.value = payload.email;
+    }
+  }
 }
+
+async function sendAdminTestMail() {
+  const input = document.getElementById('admin-test-mail-to');
+  const statusEl = document.getElementById('admin-test-mail-status');
+  const to = input ? input.value.trim() : '';
+  if (!to) {
+    if (statusEl) statusEl.textContent = 'Lütfen geçerli bir alıcı e-posta adresi girin.';
+    return;
+  }
+  const base = window.location.pathname.toLowerCase().startsWith('/alumni') ? '/Alumni' : '';
+  if (statusEl) statusEl.textContent = 'Gönderiliyor...';
+  try {
+    const headers = { 'Content-Type': 'application/json' };
+    const token = localStorage.getItem('authToken');
+    if (token) headers['Authorization'] = `Bearer ${token}`;
+    const res = await fetch(`${base}/api/mail/test`, {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers,
+      body: JSON.stringify({ to })
+    });
+    const data = await res.json();
+    if (statusEl) {
+      statusEl.style.color = res.ok ? '#0f766e' : '#e11d48';
+      statusEl.textContent = res.ok ? (data.message || 'Test maili gönderildi.') : (data.error || 'Hata oluştu.');
+    }
+  } catch {
+    if (statusEl) {
+      statusEl.style.color = '#e11d48';
+      statusEl.textContent = 'Sunucuya bağlanılamadı.';
+    }
+  }
+}
+window.sendAdminTestMail = sendAdminTestMail;
 
 document.addEventListener('DOMContentLoaded', populateUserInfo);

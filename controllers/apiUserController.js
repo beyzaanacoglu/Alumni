@@ -1,6 +1,17 @@
+const crypto = require('crypto');
 const UserModel = require('../models/userModel');
 const userRepository = require('../repositories/userRepository');
-const { signToken } = require('../config/auth');
+const mailService = require('../services/mailService');
+const captchaService = require('../services/captchaService');
+const {
+  signToken,
+  revokeToken,
+  extractTokenFromRequest,
+  buildAuthCookie,
+  buildClearAuthCookie
+} = require('../config/auth');
+
+const RESET_TOKEN_TTL_MINUTES = 15;
 
 function generateAuthToken(user) {
   return signToken(user);
@@ -445,7 +456,17 @@ const ApiUserController = {
         profile.adminBranch = adminBranch === 'academician' ? 'Academician (Faculty)' : 'Representer Student';
       }
 
-      // 6. Persistence with Salt + Hash (Done in repository)
+      // 6. Verify Google reCAPTCHA (enforced when RECAPTCHA_ENABLED=true, bypassed in dev mode)
+      const remoteIp = req.headers['x-forwarded-for'] || req.socket?.remoteAddress || null;
+      const captchaResult = await captchaService.verifyCaptcha(parsed.captchaToken, remoteIp);
+      if (!captchaResult.success) {
+        return sendJson(res, 400, {
+          error: captchaResult.message || 'reCAPTCHA verification failed.',
+          captcha: captchaResult
+        });
+      }
+
+      // 7. Persistence with Salt + Hash (Done in repository)
       const createdUser = userRepository.create({
         name: name.trim(),
         email: email.trim().toLowerCase(),
@@ -454,14 +475,25 @@ const ApiUserController = {
         profile
       });
 
-      // 7. Generate Signed Token
+      // 8. Send Welcome Email via Mailtrap Service (non-fatal if provider is unreachable)
+      let mailResult = null;
+      try {
+        mailResult = await mailService.sendWelcomeEmail(createdUser);
+      } catch (mailErr) {
+        console.warn('[MAIL SERVICE] Welcome email failed:', mailErr.message);
+        mailResult = { success: false, error: mailErr.message };
+      }
+
+      // 9. Generate Signed Token & HttpOnly Session Cookie
       const token = generateAuthToken(createdUser);
+      res.setHeader('Set-Cookie', buildAuthCookie(token));
 
       return sendJson(res, 201, {
         success: true,
         message: 'Account registered successfully.',
         token,
-        user: createdUser
+        user: createdUser,
+        mail: mailResult
       });
     } catch (err) {
       return sendJson(res, 500, { error: 'Internal server error during registration.' });
@@ -495,6 +527,8 @@ const ApiUserController = {
       }
 
       const token = generateAuthToken(user);
+      res.setHeader('Set-Cookie', buildAuthCookie(token));
+      res.setHeader('Cache-Control', 'no-store');
       return sendJson(res, 200, {
         success: true,
         message: 'Login successful.',
@@ -509,6 +543,155 @@ const ApiUserController = {
       });
     } catch (err) {
       return sendJson(res, 500, { error: 'Internal server error during login.' });
+    }
+  },
+
+  /**
+   * POST /api/logout
+   * Revokes the current session token server-side and clears the HttpOnly cookie.
+   */
+  async logout(req, res) {
+    try {
+      const token = extractTokenFromRequest(req);
+      if (token) {
+        revokeToken(token);
+      }
+      res.setHeader('Set-Cookie', buildClearAuthCookie());
+      res.setHeader('Cache-Control', 'no-store');
+      return sendJson(res, 200, {
+        success: true,
+        message: 'Logged out successfully.'
+      });
+    } catch (err) {
+      return sendJson(res, 500, { error: 'Internal server error during logout.' });
+    }
+  },
+
+  /**
+   * GET /api/auth/me
+   * Returns the authenticated user's sanitized profile (never exposes passwordHash).
+   */
+  async me(req, res) {
+    if (!req.user) {
+      return sendJson(res, 401, {
+        authenticated: false,
+        error: 'Unauthorized',
+        message: 'Authentication required.'
+      });
+    }
+    const dbUser = userRepository.findById(req.user.id);
+    const safeUser = dbUser
+      ? {
+          id: dbUser.id,
+          name: dbUser.name,
+          email: dbUser.email,
+          role: dbUser.role || 'student',
+          profile: dbUser.profile || {}
+        }
+      : {
+          id: req.user.id,
+          name: req.user.name,
+          email: req.user.email,
+          role: req.user.role || 'student'
+        };
+
+    res.setHeader('Cache-Control', 'no-store');
+    return sendJson(res, 200, {
+      authenticated: true,
+      user: safeUser
+    });
+  },
+
+  /**
+   * POST /api/auth/forgot-password
+   * Generates a 15-minute reset token, stores its SHA-256 hash, and emails the reset link via Mailtrap.
+   * Always returns generic 200 to prevent account enumeration.
+   */
+  async forgotPassword(req, res) {
+    try {
+      const rawBody = await getRequestBody(req);
+      let parsed;
+      try {
+        parsed = JSON.parse(rawBody || '{}');
+      } catch {
+        return sendJson(res, 400, { error: 'Invalid JSON format.' });
+      }
+
+      const { email, captchaToken } = parsed;
+      if (!email || typeof email !== 'string' || !email.trim()) {
+        return sendJson(res, 400, { error: 'Email address is required.' });
+      }
+
+      const remoteIp = req.headers['x-forwarded-for'] || req.socket?.remoteAddress || null;
+      const captchaResult = await captchaService.verifyCaptcha(captchaToken, remoteIp);
+      if (!captchaResult.success) {
+        return sendJson(res, 400, { error: captchaResult.message || 'reCAPTCHA verification failed.' });
+      }
+
+      const user = userRepository.findByEmail(email.trim());
+      if (user) {
+        const rawResetToken = crypto.randomBytes(32).toString('hex');
+        const tokenHash = crypto.createHash('sha256').update(rawResetToken).digest('hex');
+        const expiresAt = Date.now() + RESET_TOKEN_TTL_MINUTES * 60 * 1000;
+
+        userRepository.setResetToken(user.id, tokenHash, expiresAt);
+
+        try {
+          await mailService.sendPasswordResetEmail(user, rawResetToken, RESET_TOKEN_TTL_MINUTES);
+        } catch (mailErr) {
+          console.warn('[MAIL SERVICE] Password reset email failed:', mailErr.message);
+        }
+      }
+
+      return sendJson(res, 200, {
+        success: true,
+        message: 'If an account with that email exists, a password reset link (valid for 15 minutes) has been sent.'
+      });
+    } catch (err) {
+      return sendJson(res, 500, { error: 'Internal server error during password reset request.' });
+    }
+  },
+
+  /**
+   * POST /api/auth/reset-password
+   * Validates the 15-minute reset token & reCAPTCHA, then updates the user's PBKDF2 password hash.
+   */
+  async resetPassword(req, res) {
+    try {
+      const rawBody = await getRequestBody(req);
+      let parsed;
+      try {
+        parsed = JSON.parse(rawBody || '{}');
+      } catch {
+        return sendJson(res, 400, { error: 'Invalid JSON format.' });
+      }
+
+      const { token, newPassword, captchaToken } = parsed;
+      if (!token || typeof token !== 'string' || !token.trim()) {
+        return sendJson(res, 400, { error: 'Reset token is required.' });
+      }
+      if (!newPassword || typeof newPassword !== 'string' || newPassword.trim().length < 6) {
+        return sendJson(res, 400, { error: 'New password must be at least 6 characters.' });
+      }
+
+      const remoteIp = req.headers['x-forwarded-for'] || req.socket?.remoteAddress || null;
+      const captchaResult = await captchaService.verifyCaptcha(captchaToken, remoteIp);
+      if (!captchaResult.success) {
+        return sendJson(res, 400, { error: captchaResult.message || 'reCAPTCHA verification failed.' });
+      }
+
+      const tokenHash = crypto.createHash('sha256').update(token.trim()).digest('hex');
+      const updatedUser = userRepository.resetPasswordWithToken(tokenHash, newPassword);
+      if (!updatedUser) {
+        return sendJson(res, 400, { error: 'Reset token is invalid or has expired (15-minute limit).' });
+      }
+
+      return sendJson(res, 200, {
+        success: true,
+        message: 'Password updated successfully. You can now log in with your new password.'
+      });
+    } catch (err) {
+      return sendJson(res, 500, { error: 'Internal server error during password reset.' });
     }
   }
 };

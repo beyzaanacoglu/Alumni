@@ -261,25 +261,76 @@ admin     → CAN post Alumni Story      → 201
 ```text
 Alumni/
 ├── server.js               # Entry point and top-level router
-├── config/db.js            # PostgreSQL pool and startup schema init
+├── config/
+│   ├── auth.js             # Signed session tokens, HttpOnly cookies, revocation store
+│   └── db.js               # PostgreSQL pool and startup schema init
 ├── routes/                 # URL -> controller dispatch
+├── middlewares/            # Auth (401), Role/Ownership (403), Logger, 404/5xx Guardians
 ├── controllers/            # Validation, HTTP status mapping (API + HTML views)
+├── services/               # Business-level external service orchestration (mail, captcha, AI)
+├── providers/              # Low-level external API clients (Mailtrap, Google reCAPTCHA, AI)
 ├── models/                 # Entities and business rules
 ├── repositories/           # Persistence (userRepository, alumniRepository)
 ├── data/
-│   ├── users.json          # User store
+│   ├── users.json          # User store (PBKDF2 password hashes + reset token hashes)
 │   ├── migrations/         # Schema migrations
 │   ├── factories/          # Fake data generators
 │   ├── seeders/            # Sample data
 │   └── migrate.js          # Migration / seed CLI
-├── public/                 # HTML views and Swagger UI
+├── public/                 # HTML views, authGuard.js, forgot/reset password & Swagger UI
 ├── docs/                   # OpenAPI spec and data design document
 ├── Dockerfile
 ├── docker-compose.yml
 └── .env.example
 ```
 
-Request flow: `routes → controllers → models → repositories → storage`. See [ddd.md](ddd.md) for the Domain-Driven Design mapping.
+Request flow:
+- **Core Domain:** `routes → middlewares → controllers → models → repositories → storage`
+- **External Services:** `routes → middlewares → controllers → services → providers → External API`
+
+See [ddd.md](ddd.md) for the Domain-Driven Design mapping.
+
+---
+
+## 📬 Mailing & External Services (`services/` & `providers/`)
+
+External integrations follow a strict **`Controller → Service → Provider`** separation so business logic never couples directly to third-party HTTP details:
+
+| Service (`services/`) | Provider (`providers/`) | Purpose |
+|-----------------------|-------------------------|---------|
+| `mailService.js` | `mailtrapProvider.js` | Sends Welcome, 15-min Password Reset, and Admin Test emails via **Mailtrap Sandbox HTTP API** (zero npm dependencies). |
+| `captchaService.js` | `recaptchaProvider.js` | Verifies **Google reCAPTCHA** tokens on `register`, `forgot-password`, and `reset-password` (flexible dev-bypass when `RECAPTCHA_ENABLED=false`). |
+| `mailClassificationService.js` | `aiClassificationProvider.js` | Classifies incoming alumni/student emails & requests into `{ category, priority, sentiment, targetTeam, summary, suggestedReply }` via **Gemini API** (with built-in local fallback classifier when `AI_API_KEY` is empty). |
+
+### Mailing Flows & Endpoints
+
+| Action | Endpoint | Access | Details |
+|--------|----------|--------|---------|
+| Register Welcome Mail | `POST /Alumni/api/register` | Public | Verifies reCAPTCHA, creates account, sends welcome email from `noreply@byusforus.edu`. |
+| Request Password Reset | `POST /Alumni/api/auth/forgot-password` | Public | Generates 32-byte reset token (stored as SHA-256 hash, **15-min TTL**), emails reset link (`${APP_BASE_URL}/reset-password?token=...`). UI: `/Alumni/forgot-password`. |
+| Confirm Password Reset | `POST /Alumni/api/auth/reset-password` | Public | Verifies token hash, expiry, and reCAPTCHA; updates PBKDF2 password hash and invalidates token. UI: `/Alumni/reset-password`. |
+| Admin Test Email | `POST /Alumni/api/mail/test` | **Admin only** (`401`/`403`) | Sends a Mailtrap test email to `{ "to": "..." }`. Also available as a card in the Admin dashboard on `/Alumni`. |
+| AI Mail Classifier | `POST /Alumni/api/ai/classify-mail` | Authenticated | Classifies `{ subject, body, senderEmail, autoSendDraft }` and returns structured triage data + reply draft. |
+
+### External Service Environment Variables (`.env`)
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `APP_BASE_URL` | `http://localhost:3000/Alumni` | Base URL used inside password reset & welcome links |
+| `MAILTRAP_API_TOKEN` | *(empty — dev simulation)* | Mailtrap Email Testing API token |
+| `MAILTRAP_INBOX_ID` | *(empty — dev simulation)* | Mailtrap Sandbox Inbox ID |
+| `MAIL_FROM_EMAIL` | `noreply@byusforus.edu` | Default sender email address |
+| `MAIL_FROM_NAME` | `By Us For Us Alumni Portal` | Default sender display name |
+| `RECAPTCHA_ENABLED` | `false` | Set `true` to enforce Google reCAPTCHA on register & reset flows |
+| `RECAPTCHA_SITE_KEY` | *(empty)* | Google reCAPTCHA v2 public site key |
+| `RECAPTCHA_SECRET_KEY` | *(empty)* | Google reCAPTCHA v2 secret key |
+| `AI_API_KEY` | *(empty — local fallback)* | Gemini API key for live AI classification |
+| `AI_MODEL` | `gemini-2.0-flash` | AI model identifier |
+
+Run with `.env` loaded:
+```bash
+node --env-file=.env server.js
+```
 
 <br/>
 

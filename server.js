@@ -8,10 +8,21 @@ const { handleAnnouncementRoutes } = require('./routes/announcementRoutes');
 const { handleApiAlumniRoutes } = require('./routes/apiAlumniRoutes');
 const { handleApiJobPostingRoutes } = require('./routes/apiJobPostingRoutes');
 const { handleApiFeedRoutes } = require('./routes/apiFeedRoutes');
+const { handleApiExternalServicesRoutes } = require('./routes/apiExternalServicesRoutes');
 const { initDb, pool } = require('./config/db');
 const requestLogger = require('./middlewares/requestLogger');
 const errorHandler = require('./middlewares/errorHandler');
-const { authMiddleware, verifyToken } = require('./middlewares/authMiddleware');
+const {
+  authMiddleware,
+  requirePageAuth,
+  setNoCacheHeaders,
+  verifyToken
+} = require('./middlewares/authMiddleware');
+const {
+  extractTokenFromRequest,
+  revokeToken,
+  buildClearAuthCookie
+} = require('./config/auth');
 const { guardian404Middleware } = require('./middlewares/guardian404Middleware');
 
 const PORT = process.env.PORT || 3000;
@@ -25,6 +36,17 @@ function sendJson(res, statusCode, data) {
 function sendText(res, statusCode, text) {
   res.writeHead(statusCode, { 'Content-Type': 'text/plain; charset=utf-8' });
   res.end(text);
+}
+
+function getCookie(req, name) {
+  const cookieHeader = req.headers.cookie;
+  if (!cookieHeader) return null;
+  const parts = cookieHeader.split(';');
+  for (const part of parts) {
+    const [k, ...v] = part.trim().split('=');
+    if (k === name) return decodeURIComponent(v.join('='));
+  }
+  return null;
 }
 
 async function requestHandler(req, res) {
@@ -47,65 +69,70 @@ async function requestHandler(req, res) {
       if (!pathWithoutPrefix) pathWithoutPrefix = '/';
     }
 
-    // Attach req.user if a valid Bearer token is present; enforce 401 on protected API routes
+    // Enforce 401 on ALL protected /api/* routes (Login-First API Guard)
     const lowerPath = pathWithoutPrefix.toLowerCase();
     const isPublicAuthRoute =
       lowerPath === '/api/login' ||
       lowerPath === '/login' ||
       lowerPath === '/api/register' ||
       lowerPath === '/register' ||
-      lowerPath === '/api/health';
+      lowerPath === '/api/logout' ||
+      lowerPath === '/logout' ||
+      lowerPath === '/api/auth/forgot-password' ||
+      lowerPath === '/api/auth/reset-password' ||
+      lowerPath === '/api/config/public' ||
+      lowerPath === '/api/health' ||
+      lowerPath === '/api-docs/openapi.json';
 
     if (lowerPath.startsWith('/api/') && !isPublicAuthRoute) {
-      const requiresAuth =
-        lowerPath.startsWith('/api/users') ||
-        ['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method);
-
-      if (requiresAuth) {
-        let passed = false;
-        authMiddleware(req, res, () => { passed = true; });
-        if (!passed) return;
-      } else {
-        const authHeader = req.headers['authorization'];
-        if (authHeader && authHeader.startsWith('Bearer ')) {
-          const payload = verifyToken(authHeader.slice(7).trim());
-          if (payload) req.user = payload;
-        }
-      }
+      let passed = false;
+      authMiddleware(req, res, () => { passed = true; });
+      if (!passed) return;
     }
 
-    // 1. API User Routes (/api/users...)
-  const isApiUserHandled = await handleApiUserRoutes(req, res, pathWithoutPrefix);
-  if (isApiUserHandled) return;
+    // 0. External Services API Routes (/api/mail/test, /api/ai/classify-mail, /api/config/public)
+    const isExternalServiceHandled = await handleApiExternalServicesRoutes(req, res, pathWithoutPrefix);
+    if (isExternalServiceHandled) return;
 
-  // 2. View User Routes (/users...)
-  const isViewUserHandled = await handleUserRoutes(req, res, pathWithoutPrefix);
-  if (isViewUserHandled) return;
+    // 1. API User Routes (/api/users..., /api/login, /api/register, /api/logout, /api/auth/me)
+    const isApiUserHandled = await handleApiUserRoutes(req, res, pathWithoutPrefix);
+    if (isApiUserHandled) return;
 
-  // 3. API Announcement Routes (/api/announcements...)
-  const isApiAnnouncementHandled = await handleApiAnnouncementRoutes(req, res, pathWithoutPrefix);
-  if (isApiAnnouncementHandled) return;
+    // 2. View User Routes (/users...) - Protected Page
+    if (lowerPath === '/users' || lowerPath.startsWith('/users/')) {
+      if (!requirePageAuth(req, res)) return;
+      const isViewUserHandled = await handleUserRoutes(req, res, pathWithoutPrefix);
+      if (isViewUserHandled) return;
+    }
 
-  // 3b. API Alumni Routes (/api/alumni...)
-  const isApiAlumniHandled = await handleApiAlumniRoutes(req, res, pathWithoutPrefix);
-  if (isApiAlumniHandled) return;
+    // 3. API Announcement Routes (/api/announcements...)
+    const isApiAnnouncementHandled = await handleApiAnnouncementRoutes(req, res, pathWithoutPrefix);
+    if (isApiAnnouncementHandled) return;
 
-  // 3c. API Job Posting Routes (/api/job-postings...)
-  const isApiJobPostingHandled = await handleApiJobPostingRoutes(req, res, pathWithoutPrefix);
-  if (isApiJobPostingHandled) return;
+    // 3b. API Alumni Routes (/api/alumni...)
+    const isApiAlumniHandled = await handleApiAlumniRoutes(req, res, pathWithoutPrefix);
+    if (isApiAlumniHandled) return;
 
-  // 3d. API Feed Routes (/api/feed...)
-  const isApiFeedHandled = await handleApiFeedRoutes(req, res, pathWithoutPrefix);
-  if (isApiFeedHandled) return;
+    // 3c. API Job Posting Routes (/api/job-postings...)
+    const isApiJobPostingHandled = await handleApiJobPostingRoutes(req, res, pathWithoutPrefix);
+    if (isApiJobPostingHandled) return;
 
-  // 4. View Announcement Routes (/announcements...)
-  const isViewAnnouncementHandled = await handleAnnouncementRoutes(req, res, pathWithoutPrefix);
-  if (isViewAnnouncementHandled) return;
+    // 3d. API Feed Routes (/api/feed...)
+    const isApiFeedHandled = await handleApiFeedRoutes(req, res, pathWithoutPrefix);
+    if (isApiFeedHandled) return;
+
+    // 4. View Announcement Routes (/announcements...) - Protected Page
+    if (lowerPath === '/announcements' || lowerPath.startsWith('/announcements/')) {
+      if (!requirePageAuth(req, res)) return;
+      const isViewAnnouncementHandled = await handleAnnouncementRoutes(req, res, pathWithoutPrefix);
+      if (isViewAnnouncementHandled) return;
+    }
 
   // 3. General GET Routes
   if (req.method === 'GET') {
-    // 1. Ana Sayfa (One Page / Loading Page HTML)
+    // 1. Ana Sayfa (Login-First Auth Guard + No-Cache)
     if (pathWithoutPrefix === '/' || pathWithoutPrefix === '/index.html') {
+      if (!requirePageAuth(req, res)) return;
       const htmlPath = path.join(__dirname, 'public', 'index.html');
       if (fs.existsSync(htmlPath)) {
         const htmlContent = fs.readFileSync(htmlPath, 'utf8');
@@ -115,8 +142,29 @@ async function requestHandler(req, res) {
       return sendText(res, 200, 'ok');
     }
 
-    // 1b. Register Page
+    // 1a. Logout Page (sunucu tarafında token'ı iptal et + cookie temizle)
+    if (pathWithoutPrefix.toLowerCase() === '/logout' || pathWithoutPrefix.toLowerCase() === '/logout.html') {
+      const token = extractTokenFromRequest(req);
+      if (token) revokeToken(token);
+      res.setHeader('Set-Cookie', buildClearAuthCookie());
+      setNoCacheHeaders(res);
+      const htmlPath = path.join(__dirname, 'public', 'logout.html');
+      if (fs.existsSync(htmlPath)) {
+        const htmlContent = fs.readFileSync(htmlPath, 'utf8');
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+        return res.end(htmlContent);
+      }
+      res.writeHead(302, { Location: '/Alumni/login' });
+      return res.end();
+    }
+
+    // 1b. Register Page (zaten giriş yaptıysa /Alumni'ye yönlendir)
     if (pathWithoutPrefix.toLowerCase() === '/register' || pathWithoutPrefix.toLowerCase() === '/register.html') {
+      if (verifyToken(extractTokenFromRequest(req))) {
+        res.writeHead(302, { Location: '/Alumni' });
+        return res.end();
+      }
+      setNoCacheHeaders(res);
       const htmlPath = path.join(__dirname, 'public', 'register.html');
       if (fs.existsSync(htmlPath)) {
         const htmlContent = fs.readFileSync(htmlPath, 'utf8');
@@ -126,8 +174,13 @@ async function requestHandler(req, res) {
       return sendText(res, 404, 'Register page not found.');
     }
 
-    // 1c. Login Page (separate)
+    // 1c. Login Page (zaten giriş yaptıysa /Alumni'ye yönlendir)
     if (pathWithoutPrefix.toLowerCase() === '/login' || pathWithoutPrefix.toLowerCase() === '/login.html') {
+      if (verifyToken(extractTokenFromRequest(req))) {
+        res.writeHead(302, { Location: '/Alumni' });
+        return res.end();
+      }
+      setNoCacheHeaders(res);
       const htmlPath = path.join(__dirname, 'public', 'login.html');
       if (fs.existsSync(htmlPath)) {
         const htmlContent = fs.readFileSync(htmlPath, 'utf8');
@@ -135,6 +188,30 @@ async function requestHandler(req, res) {
         return res.end(htmlContent);
       }
       return sendText(res, 404, 'Login page not found.');
+    }
+
+    // 1d. Forgot Password Page (Public)
+    if (pathWithoutPrefix.toLowerCase() === '/forgot-password' || pathWithoutPrefix.toLowerCase() === '/forgot-password.html') {
+      setNoCacheHeaders(res);
+      const htmlPath = path.join(__dirname, 'public', 'forgot-password.html');
+      if (fs.existsSync(htmlPath)) {
+        const htmlContent = fs.readFileSync(htmlPath, 'utf8');
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+        return res.end(htmlContent);
+      }
+      return sendText(res, 404, 'Forgot password page not found.');
+    }
+
+    // 1e. Reset Password Page (Public)
+    if (pathWithoutPrefix.toLowerCase() === '/reset-password' || pathWithoutPrefix.toLowerCase() === '/reset-password.html') {
+      setNoCacheHeaders(res);
+      const htmlPath = path.join(__dirname, 'public', 'reset-password.html');
+      if (fs.existsSync(htmlPath)) {
+        const htmlContent = fs.readFileSync(htmlPath, 'utf8');
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+        return res.end(htmlContent);
+      }
+      return sendText(res, 404, 'Reset password page not found.');
     }
 
     // 2. Swagger / OpenAPI Spec JSON
@@ -184,13 +261,14 @@ async function requestHandler(req, res) {
       });
     }
 
-    // 5. GET /jobs or /job-postings (İş İlanları ve Başvurular Sayfası)
+    // 5. GET /jobs or /job-postings (İş İlanları ve Başvurular Sayfası - Protected)
     if (pathWithoutPrefix.toLowerCase() === '/jobs' ||
         pathWithoutPrefix.toLowerCase() === '/jobs/' ||
         pathWithoutPrefix.toLowerCase() === '/job-postings' ||
         pathWithoutPrefix.toLowerCase() === '/job-postings/' ||
         pathWithoutPrefix.toLowerCase() === '/jobs.html' ||
         pathWithoutPrefix.toLowerCase() === '/job-postings.html') {
+      if (!requirePageAuth(req, res)) return;
       const htmlPath = path.join(__dirname, 'public', 'jobs.html');
       if (fs.existsSync(htmlPath)) {
         const htmlContent = fs.readFileSync(htmlPath, 'utf8');
@@ -200,8 +278,9 @@ async function requestHandler(req, res) {
       return sendText(res, 404, 'Jobs page not found.');
     }
 
-    // 6. GET /about (Temporary About Page)
+    // 6. GET /about (About Page - Protected)
     if (pathWithoutPrefix.toLowerCase() === '/about' || pathWithoutPrefix.toLowerCase() === '/about.html') {
+      if (!requirePageAuth(req, res)) return;
       const htmlPath = path.join(__dirname, 'public', 'about.html');
       if (fs.existsSync(htmlPath)) {
         const htmlContent = fs.readFileSync(htmlPath, 'utf8');
@@ -270,6 +349,10 @@ async function requestHandler(req, res) {
     // 5. Serve static assets (css, js, images, etc.)
     const staticExtensions = ['.html', '.css', '.js', '.png', '.jpg', '.jpeg', '.svg', '.json'];
     if (staticExtensions.some(ext => pathWithoutPrefix.toLowerCase().endsWith(ext))) {
+      // Protect any other direct .html files (e.g., /users.html, /user-detail.html, /announcements.html)
+      if (pathWithoutPrefix.toLowerCase().endsWith('.html')) {
+        if (!requirePageAuth(req, res)) return;
+      }
       const assetPath = path.join(__dirname, 'public', pathWithoutPrefix);
       if (fs.existsSync(assetPath)) {
         const ext = path.extname(assetPath).toLowerCase();

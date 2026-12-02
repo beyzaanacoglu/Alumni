@@ -590,6 +590,9 @@
         </div>
       </div>
 
+      <!-- GOOGLE reCAPTCHA v2 WIDGET (Rendered dynamically when RECAPTCHA_ENABLED=true) -->
+      <div id="register-captcha-container" style="margin: 18px 0; display: flex; justify-content: center;"></div>
+
       <button type="submit" class="btn-submit" id="btn-submit-reg">
         <span>Create My Community Account</span>
         <i class="ti ti-arrow-right"></i>
@@ -598,13 +601,34 @@
 
     <div class="footer-links">
       <span>Already have an account?</span>
-      <a href="/" onclick="alert('You can sign in directly or explore the live community!'); return false;">Sign In</a>
-      <span style="margin: 0 8px;">•</span>
-      <a href="/">← Back to Live Feed</a>
+      <a href="/Alumni/login" id="reg-signin-link"><i class="ti ti-login"></i> Sign In</a>
     </div>
   </main>
 
   <script>
+    const REG_BASE = window.location.pathname.toLowerCase().startsWith('/alumni') ? '/Alumni' : '';
+    document.getElementById('reg-signin-link').href = `${REG_BASE}/login`;
+
+    let recaptchaEnabled = false;
+    (async function initRegisterCaptcha() {
+      try {
+        const res = await fetch(`${REG_BASE}/api/config/public`);
+        const cfg = await res.json();
+        if (cfg.recaptchaEnabled && cfg.recaptchaSiteKey) {
+          recaptchaEnabled = true;
+          const div = document.createElement('div');
+          div.className = 'g-recaptcha';
+          div.setAttribute('data-sitekey', cfg.recaptchaSiteKey);
+          document.getElementById('register-captcha-container').appendChild(div);
+          const s = document.createElement('script');
+          s.src = 'https://www.google.com/recaptcha/api.js';
+          s.async = true;
+          s.defer = true;
+          document.head.appendChild(s);
+        }
+      } catch {}
+    })();
+
     let currentSelectedRole = 'student';
 
     function selectRole(role) {
@@ -701,13 +725,24 @@
         payload.adminBranch = document.getElementById('reg-admin-branch').value;
       }
 
+      if (recaptchaEnabled) {
+        const captchaToken = window.grecaptcha ? window.grecaptcha.getResponse() : '';
+        if (!captchaToken) {
+          showToast('Please complete the Google reCAPTCHA verification.', true);
+          return;
+        }
+        payload.captchaToken = captchaToken;
+      }
+
       const btn = document.getElementById('btn-submit-reg');
       btn.disabled = true;
       btn.innerHTML = `<i class="ti ti-loader-2 ti-spin"></i> <span>Creating Account...</span>`;
 
       try {
-        const res = await fetch('/api/register', {
+        const base = window.location.pathname.toLowerCase().startsWith('/alumni') ? '/Alumni' : '';
+        const res = await fetch(`${base}/api/register`, {
           method: 'POST',
+          credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
@@ -717,15 +752,17 @@
         if (res.ok) {
           showToast('Registration successful! Redirecting to feed...');
           if (data.token) {
+            localStorage.setItem('authToken', data.token);
             localStorage.setItem('bufu_token', data.token);
           }
           if (data.user) {
             localStorage.setItem('bufu_user', JSON.stringify(data.user));
           }
           setTimeout(() => {
-            window.location.href = '/';
+            window.location.href = base || '/Alumni';
           }, 1400);
         } else {
+          if (recaptchaEnabled && window.grecaptcha) window.grecaptcha.reset();
           showToast(data.error || 'Registration failed. Please check inputs.', true);
           btn.disabled = false;
           btn.innerHTML = `<span>Create My Community Account</span> <i class="ti ti-arrow-right"></i>`;

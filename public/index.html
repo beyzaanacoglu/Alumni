@@ -2017,6 +2017,19 @@
         </div>
       </div>
 
+      <!-- ADMIN-ONLY MAILTRAP TEST PANEL -->
+      <div class="glass-card" id="admin-mail-test-card" style="display:none; padding:16px; margin-bottom:16px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;color:var(--color-petrol);font-weight:700;font-size:0.9rem;">
+          <i class="ti ti-mail-bolt"></i>
+          <span>Admin • Mailtrap Test</span>
+        </div>
+        <input type="email" id="admin-test-mail-to" placeholder="test@example.com" style="width:100%;padding:8px 10px;border:1px solid var(--color-slate-border);border-radius:8px;font-size:0.84rem;margin-bottom:8px;" />
+        <button type="button" id="admin-test-mail-btn" onclick="sendAdminTestMail()" style="width:100%;padding:8px 12px;background:linear-gradient(135deg,#0f766e,#10b981);color:#fff;border:none;border-radius:8px;font-weight:600;font-size:0.84rem;cursor:pointer;">
+          <i class="ti ti-send"></i> Test Maili Gönder
+        </button>
+        <div id="admin-test-mail-status" style="margin-top:8px;font-size:0.78rem;color:var(--color-slate-muted);"></div>
+      </div>
+
       <div class="glass-card left-menu-card">
         <div class="menu-section-header">
           <span class="menu-title">Quick Modules</span>
@@ -3085,17 +3098,7 @@
       ];
     }
   </script>
-<script>
-  // ---- Auth guard -------------------------------------------------
-  (function () {
-    const token = localStorage.getItem('authToken');
-    if (!token) {
-      const redirect = encodeURIComponent(window.location.pathname);
-      window.location.href = `/login.html?next=${redirect}`;
-    }
-  })();
-  // ----------------------------------------------------------------
-</script>
-<script src="/userInfoRenderer.js"></script>
+<script src="/Alumni/authGuard.js"></script>
+<script src="/Alumni/userInfoRenderer.js"></script>
 </body>
 </html>

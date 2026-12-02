@@ -144,6 +144,49 @@ const userRepository = {
     users.splice(index, 1);
     saveAll(users);
     return true;
+  },
+
+  setResetToken(userId, tokenHash, expiresAt) {
+    const users = getAll();
+    const index = users.findIndex(u => String(u.id) === String(userId));
+    if (index === -1) return false;
+
+    users[index].resetTokenHash = tokenHash;
+    users[index].resetTokenExpiresAt = expiresAt;
+    users[index].updatedAt = new Date().toISOString();
+    saveAll(users);
+    return true;
+  },
+
+  findByResetToken(tokenHash) {
+    if (!tokenHash) return null;
+    const users = getAll();
+    const now = Date.now();
+    return users.find(
+      u => u.resetTokenHash && u.resetTokenHash === tokenHash && u.resetTokenExpiresAt && now <= u.resetTokenExpiresAt
+    ) || null;
+  },
+
+  resetPasswordWithToken(tokenHash, newPassword) {
+    const users = getAll();
+    const now = Date.now();
+    const index = users.findIndex(
+      u => u.resetTokenHash && u.resetTokenHash === tokenHash && u.resetTokenExpiresAt && now <= u.resetTokenExpiresAt
+    );
+    if (index === -1) return null;
+
+    users[index].passwordHash = hashPassword(newPassword.trim());
+    delete users[index].resetTokenHash;
+    delete users[index].resetTokenExpiresAt;
+    users[index].updatedAt = new Date().toISOString();
+    saveAll(users);
+
+    return {
+      id: users[index].id,
+      name: users[index].name,
+      email: users[index].email,
+      role: users[index].role || 'student'
+    };
   }
 };
 

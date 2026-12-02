@@ -19,9 +19,12 @@
     "name": "first login",
     "email": "beyza@gmail.com",
     "role": "student",
-    "passwordHash": "3f5249f01d144ac6cbc93f5fb3729a1f:0864a14be2e884e0c32d96afaa3b178f14a647bbfbdbf94cadfe8c7387c47ef33253685af09f8968c3b1917996b96df63f6ded878720a55e8a0411df4a0ae887",
+    "passwordHash": "8199464ae05f470653c476b3bae42f2a:ece3c1e959582537630738505ca0bc1e7cddb4ec7610b4013bcaba82f6c4034817f01546ee0b60e33b2e3ac6b884da1e9bad0256340e8d35e70aeb86fa17703d",
     "profile": {},
-    "createdAt": "2026-11-25T21:56:56.806Z"
+    "createdAt": "2026-11-25T21:56:56.806Z",
+    "updatedAt": "2026-12-02T22:07:04.541Z",
+    "resetTokenHash": "570bcffd043c5202e9a2d256ae97196e1026033e844b9ded1be646dfcadebded",
+    "resetTokenExpiresAt": 1796250124539
   },
   {
     "id": 4,
@@ -38,5 +41,18 @@
       "mentorshipOptIn": true
     },
     "createdAt": "2026-11-25T22:35:31.256Z"
+  },
+  {
+    "id": 5,
+    "name": "beyz a",
+    "email": "bbeyza@gmail.com",
+    "role": "student",
+    "passwordHash": "add387fc008c3b19b12b3287f11eece4:e04f2942660297f63a25369e3176d5e8fac68ba025b31b23d3a7e8aa34c4cc7937fee46ea6cb6ad059385119ff413f5cccdf6e25d64fe213e11559f19c56deaa",
+    "profile": {
+      "studentId": "11",
+      "department": "Management Information Systems",
+      "yearOfStudy": "3rd Year"
+    },
+    "createdAt": "2026-12-02T21:48:15.615Z"
   }
 ]

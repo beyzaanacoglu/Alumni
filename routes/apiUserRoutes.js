@@ -24,6 +24,30 @@ async function handleApiUserRoutes(req, res, pathWithoutPrefix) {
     return true;
   }
 
+  // POST /api/logout
+  if (method === 'POST' && (path === '/api/logout' || path === '/logout')) {
+    await ApiUserController.logout(req, res);
+    return true;
+  }
+
+  // GET /api/auth/me
+  if (method === 'GET' && path === '/api/auth/me') {
+    await ApiUserController.me(req, res);
+    return true;
+  }
+
+  // POST /api/auth/forgot-password
+  if (method === 'POST' && path === '/api/auth/forgot-password') {
+    await ApiUserController.forgotPassword(req, res);
+    return true;
+  }
+
+  // POST /api/auth/reset-password
+  if (method === 'POST' && path === '/api/auth/reset-password') {
+    await ApiUserController.resetPassword(req, res);
+    return true;
+  }
+
   // GET /api/users
   if (method === 'GET' && path === '/api/users') {
     await ApiUserController.getAllUsers(req, res);

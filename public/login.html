@@ -55,44 +55,65 @@
       <label for="password">Password</label>
       <input type="password" id="password" placeholder="••••••••" required />
     </div>
-    <button onclick="login()">Log In</button>
-    <div class="navigation-link" style="margin-top:12px;text-align:center;">
-      <a href="/register" class="ti ti-user-plus" style="color:var(--color-petrol);text-decoration:none;"> Register</a>
+    <button id="login-btn" onclick="login()">Log In</button>
+    <div class="navigation-link" style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;font-size:0.88rem;">
+      <a id="register-link" href="/Alumni/register" class="ti ti-user-plus" style="color:var(--color-petrol);text-decoration:none;">&nbsp;Register</a>
+      <a id="forgot-link" href="/Alumni/forgot-password" class="ti ti-key" style="color:#475569;text-decoration:none;">&nbsp;Şifremi Unuttum</a>
     </div>
   </div>
   <div class="toast" id="toast"></div>
 
   <script>
+    const BASE = window.location.pathname.toLowerCase().startsWith('/alumni') ? '/Alumni' : '';
+    document.getElementById('register-link').href = `${BASE}/register`;
+    document.getElementById('forgot-link').href = `${BASE}/forgot-password`;
+
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.style.display = 'block';
       setTimeout(() => (t.style.display = 'none'), 3000);
     }
+
+    function getSafeNextUrl() {
+      const rawNext = new URLSearchParams(window.location.search).get('next');
+      if (rawNext) {
+        const decoded = decodeURIComponent(rawNext);
+        // Prevent open redirects: only allow same-origin relative paths
+        if (decoded.startsWith('/') && !decoded.startsWith('//') && !decoded.toLowerCase().includes('/login')) {
+          return decoded;
+        }
+      }
+      return BASE || '/Alumni';
+    }
+
     async function login() {
       const email = document.getElementById('email').value.trim();
       const password = document.getElementById('password').value;
       if (!email || !password) return showToast('Please fill in all fields');
       try {
-        const res = await fetch('/api/login', {
+        const res = await fetch(`${BASE}/api/login`, {
           method: 'POST',
+          credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email, password })
         });
         const data = await res.json();
         if (res.ok) {
-          // store token (basic example)
           localStorage.setItem('authToken', data.token);
-          const next = new URLSearchParams(window.location.search).get('next') || '/';
           showToast('Login successful! Redirecting…');
-          setTimeout(() => (window.location.href = decodeURIComponent(next)), 1500);
+          setTimeout(() => window.location.replace(getSafeNextUrl()), 600);
         } else {
-          showToast(data.message || 'Login failed');
+          showToast(data.error || data.message || 'Login failed');
         }
       } catch (e) {
         showToast('Network error');
       }
     }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') login();
+    });
   </script>
 </body>
 </html>

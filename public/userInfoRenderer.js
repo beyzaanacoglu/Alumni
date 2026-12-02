@@ -74,16 +74,61 @@ function populateUserInfo() {
     const feats = featureMap[role.toLowerCase()] || [];
     featuresContainer.innerHTML = feats.map(f=>`<div class="feature-item"><i class="${f.icon}"></i> ${f.label}</div>`).join('');
   }
-  // Show Admin Mailtrap Test panel only for admin role
+  // Show Admin Mailtrap Test & Gemini AI Classifier panels only for admin role
   const adminMailCard = document.getElementById('admin-mail-test-card');
-  if (adminMailCard && role.toLowerCase() === 'admin') {
-    adminMailCard.style.display = 'block';
-    const mailInput = document.getElementById('admin-test-mail-to');
-    if (mailInput && !mailInput.value && payload.email) {
-      mailInput.value = payload.email;
+  const adminAiCard = document.getElementById('admin-ai-classify-card');
+  if (role.toLowerCase() === 'admin') {
+    if (adminMailCard) {
+      adminMailCard.style.display = 'block';
+      const mailInput = document.getElementById('admin-test-mail-to');
+      if (mailInput && !mailInput.value && payload.email) {
+        mailInput.value = payload.email;
+      }
+    }
+    if (adminAiCard) {
+      adminAiCard.style.display = 'block';
     }
   }
 }
+
+async function runAdminAiClassify() {
+  const sender = (document.getElementById('ai-inbound-sender')?.value || '').trim();
+  const subject = (document.getElementById('ai-inbound-subject')?.value || '').trim();
+  const body = (document.getElementById('ai-inbound-body')?.value || '').trim();
+  const preview = document.getElementById('ai-inbound-preview');
+  if (!preview) return;
+  if (!sender || !subject || !body) {
+    preview.style.display = 'block';
+    preview.textContent = 'Lütfen gönderen, konu ve içerik alanlarını doldurun.';
+    return;
+  }
+  const base = window.location.pathname.toLowerCase().startsWith('/alumni') ? '/Alumni' : '';
+  preview.style.display = 'block';
+  preview.textContent = 'Gemini ile sınıflandırılıyor...';
+  try {
+    const headers = { 'Content-Type': 'application/json' };
+    const token = localStorage.getItem('authToken');
+    if (token) headers['Authorization'] = `Bearer ${token}`;
+    const res = await fetch(`${base}/api/inbound-emails/classify`, {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers,
+      body: JSON.stringify({ sender, subject, body })
+    });
+    const data = await res.json();
+    preview.textContent = JSON.stringify({
+      category: data.category,
+      provider: data.provider,
+      fallback: data.fallback,
+      extractedData: data.extractedData,
+      draftCreated: Boolean(data.draftRecord?.created),
+      autoReplyDraft: data.autoReplyDraft
+    }, null, 2);
+  } catch {
+    preview.textContent = 'Sunucuya bağlanılamadı.';
+  }
+}
+window.runAdminAiClassify = runAdminAiClassify;
 
 async function sendAdminTestMail() {
   const input = document.getElementById('admin-test-mail-to');

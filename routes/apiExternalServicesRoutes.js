@@ -27,6 +27,11 @@ async function handleApiExternalServicesRoutes(req, res, pathWithoutPrefix) {
     return true;
   }
 
+  if (method === 'POST' && path === '/api/inbound-emails/classify') {
+    await ApiExternalServicesController.classifyInboundEmail(req, res);
+    return true;
+  }
+
   return false;
 }
 

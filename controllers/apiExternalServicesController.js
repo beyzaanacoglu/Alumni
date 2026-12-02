@@ -107,6 +107,67 @@ const ApiExternalServicesController = {
         error: err.message || 'AI classification failed.'
       });
     }
+  },
+
+  /**
+   * POST /api/inbound-emails/classify (Authenticated)
+   * Validates { sender, subject, body, receivedAt?, sendAutoReply? }, classifies via Gemini
+   * (with local fallback), generates autoReplyDraft, and creates a draft JobPosting / Announcement
+   * when applicable (returns 201 Created if a draft record was created, 200 OK otherwise).
+   */
+  async classifyInboundEmail(req, res) {
+    try {
+      const rawBody = await getRequestBody(req);
+      let parsed = {};
+      try {
+        parsed = JSON.parse(rawBody || '{}');
+      } catch {
+        return sendJson(res, 400, {
+          status: 400,
+          error: 'Bad Request',
+          message: 'Invalid JSON format.'
+        });
+      }
+
+      const sender = typeof parsed.sender === 'string' ? parsed.sender.trim() : '';
+      const subject = typeof parsed.subject === 'string' ? parsed.subject.trim() : '';
+      const body = typeof parsed.body === 'string' ? parsed.body.trim() : '';
+      const receivedAt = parsed.receivedAt ? String(parsed.receivedAt) : new Date().toISOString();
+      const sendAutoReply = Boolean(parsed.sendAutoReply);
+
+      const missing = [];
+      if (!sender) missing.push('sender');
+      if (!subject) missing.push('subject');
+      if (!body) missing.push('body');
+
+      if (missing.length > 0) {
+        return sendJson(res, 400, {
+          status: 400,
+          error: 'Bad Request',
+          message: `Missing required fields: ${missing.join(', ')}.`,
+          missingFields: missing
+        });
+      }
+
+      const result = await mailClassificationService.classifyInboundEmail({
+        sender,
+        subject,
+        body,
+        receivedAt,
+        sendAutoReply
+      });
+
+      const statusCode = result.draftRecord && result.draftRecord.created ? 201 : 200;
+      return sendJson(res, statusCode, {
+        success: true,
+        ...result
+      });
+    } catch (err) {
+      return sendJson(res, 500, {
+        success: false,
+        error: err.message || 'Inbound email classification failed.'
+      });
+    }
   }
 };
 

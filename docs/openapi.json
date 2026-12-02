@@ -902,6 +902,66 @@
           }
         }
       }
+    },
+    "/api/inbound-emails/classify": {
+      "post": {
+        "tags": [
+          "External Services (AI)"
+        ],
+        "summary": "Classify an inbound email via Google Gemini API (with local fallback)",
+        "description": "Classifies { sender, subject, body, receivedAt? } into job_or_internship_offer, student_support_request, community_announcement, or general_inquiry, generates autoReplyDraft, and creates a draft JobPosting/Announcement when applicable.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "sender",
+                  "subject",
+                  "body"
+                ],
+                "properties": {
+                  "sender": {
+                    "type": "string",
+                    "example": "mezun@firma.com"
+                  },
+                  "subject": {
+                    "type": "string",
+                    "example": "Junior Backend Developer İş İlanı"
+                  },
+                  "body": {
+                    "type": "string",
+                    "example": "Şirketimiz bünyesinde hibrit çalışacak junior Node.js geliştirici arıyoruz."
+                  },
+                  "receivedAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "sendAutoReply": {
+                    "type": "boolean",
+                    "default": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Classified successfully (student_support_request or general_inquiry)"
+          },
+          "201": {
+            "description": "Classified and draft JobPosting or Announcement created"
+          },
+          "400": {
+            "description": "Missing required fields (sender, subject, body)"
+          },
+          "401": {
+            "description": "Authentication required"
+          }
+        }
+      }
     }
   },
   "components": {

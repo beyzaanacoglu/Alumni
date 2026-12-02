@@ -329,14 +329,14 @@ All outbound external service calls follow the **`Controller → Service → Pro
 flowchart LR
     C[Controller] --> MS[mailService] --> MP[mailtrapProvider] --> MT((Mailtrap HTTP API))
     C --> CS[captchaService] --> RP[recaptchaProvider] --> RC((Google reCAPTCHA v2))
-    C --> AS[mailClassificationService] --> AP[aiClassificationProvider] --> AI((Gemini AI / Fallback))
+    C --> AS[mailClassificationService] --> AP[geminiClassificationProvider] --> AI((Google Gemini API / Fallback))
 ```
 
 | Out Service | Service (`services/`) | Provider (`providers/`) | External API & Behavior |
 |-------------|-----------------------|-------------------------|-------------------------|
 | **Mailing (Mailtrap)** | `mailService.js` | `mailtrapProvider.js` | Sends Welcome, 15-min Password Reset, and Admin Test emails via **Mailtrap HTTP API** (`sandbox` or `live` mode via `MAILTRAP_MODE`; zero npm dependencies; console fallback if keys are empty). |
 | **Bot Protection (reCAPTCHA)** | `captchaService.js` | `recaptchaProvider.js` | Verifies **Google reCAPTCHA v2** tokens via `google.com/recaptcha/api/siteverify` on `register`, `forgot-password`, and `reset-password` (flexible dev-bypass when `RECAPTCHA_ENABLED=false`). |
-| **AI Mail Classifier** | `mailClassificationService.js` | `aiClassificationProvider.js` | Classifies incoming alumni/student emails & requests into `{ category, priority, sentiment, targetTeam, summary, suggestedReply }` via **Gemini REST API** (built-in deterministic fallback when `AI_API_KEY` is empty). |
+| **AI Inbound Email Classifier (Gemini)** | `mailClassificationService.js` | `geminiClassificationProvider.js` | Classifies inbound emails (`sender`, `subject`, `body`, `receivedAt`) into 4 categories (`job_or_internship_offer`, `student_support_request`, `community_announcement`, `general_inquiry`), generates `autoReplyDraft`, and auto-creates `draft` JobPosting / Announcement records via **Google Gemini REST API** (`generativelanguage.googleapis.com`; local rule-based fallback when `GEMINI_API_KEY` is empty). |
 
 ### Mailing & Out-Service Endpoints
 
@@ -347,7 +347,7 @@ flowchart LR
 | Confirm Password Reset | `POST /Alumni/api/auth/reset-password` | Public | Verifies token hash, 15-min expiry, and reCAPTCHA v2; updates PBKDF2 password hash and invalidates token. UI: `/Alumni/reset-password`. |
 | Admin Test Email | `POST /Alumni/api/mail/test` | **Admin only** (`401`/`403`) | Sends a Mailtrap test email to `{ "to": "..." }`. Also available as the **Admin • Mailtrap Test** card on `/Alumni`. |
 | Public Captcha Config | `GET /Alumni/api/config/public` | Public | Exposes non-sensitive `{ recaptchaEnabled, recaptchaSiteKey }` for frontend widget rendering. |
-| AI Mail Classifier | `POST /Alumni/api/ai/classify-mail` | Authenticated | Classifies `{ subject, body, senderEmail, autoSendDraft }` and returns structured triage data + reply draft. |
+| Gemini Inbound Email Classifier | `POST /Alumni/api/inbound-emails/classify` | Authenticated | Validates `{ sender, subject, body, receivedAt? }`, classifies into 4 domain categories, generates `autoReplyDraft`, and creates a `draft` JobPosting/Announcement when applicable (`201 Created` / `200 OK`). Also available in the **Admin • Gemini AI Sınıflandırıcı** card on `/Alumni`. |
 
 ### Out-Service Environment Variables (`.env`)
 
@@ -362,8 +362,8 @@ flowchart LR
 | `RECAPTCHA_ENABLED` | `false` | Set `true` to enforce Google reCAPTCHA v2 on register & reset flows |
 | `RECAPTCHA_SITE_KEY` | *(empty)* | Google reCAPTCHA v2 public site key |
 | `RECAPTCHA_SECRET_KEY` | *(empty)* | Google reCAPTCHA v2 secret key |
-| `AI_API_KEY` | *(empty — local fallback)* | Gemini API key for live AI classification |
-| `AI_MODEL` | `gemini-2.0-flash` | AI model identifier |
+| `GEMINI_API_KEY` | *(empty — local fallback)* | Google AI Studio Gemini API key for live inbound email classification |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Google Gemini model identifier |
 
 Run with `.env` loaded:
 ```bash

@@ -284,44 +284,82 @@ Alumni/
 └── .env.example
 ```
 
-Request flow:
-- **Core Domain:** `routes → middlewares → controllers → models → repositories → storage`
-- **External Services:** `routes → middlewares → controllers → services → providers → External API`
+---
 
-See [ddd.md](ddd.md) for the Domain-Driven Design mapping.
+## 🏛️ Application Layers
+
+The application follows a strict layered architecture separating HTTP transport, security guards, domain rules, persistence, and outbound external services:
+
+```mermaid
+flowchart TD
+    Client([Browser / API Client]) --> Server[server.js • Entry Point & Prefix /Alumni]
+    Server --> MW[Middlewares Layer • Logger, Auth 401, Role 403, 404/5xx Guardians]
+    MW --> Routes[Routes Layer • routes/]
+    Routes --> Ctrl[Controllers Layer • controllers/]
+
+    Ctrl --> Models[Domain Layer • models/]
+    Models --> Repo[Repositories Layer • repositories/]
+    Repo --> DB[(Storage • PostgreSQL / data/users.json)]
+
+    Ctrl --> Services[Services Layer • services/]
+    Services --> Providers[Out Services / Providers • providers/]
+    Providers --> ExtAPIs((External APIs • Mailtrap, reCAPTCHA, Gemini AI))
+```
+
+| Layer | Folder / Files | Responsibility |
+|-------|----------------|----------------|
+| **Entry & Routing** | `server.js`, `routes/` | Normalizes `/Alumni` prefix, dispatches HTTP requests to controllers. Contains no business logic. |
+| **Middlewares** | `middlewares/` | Cross-cutting concerns: `requestLogger`, `authMiddleware` (`401`), `roleMiddleware` (`403`), `bodyValidator` (`400`), `guardian404Middleware` (`404`), and `errorHandler` (`5xx` + `logs/error.log`). |
+| **Controllers** | `controllers/` | Parses requests, coordinates models/services, maps domain results to HTTP status codes & HTML/JSON responses. |
+| **Services** | `services/` | Business-level orchestration for external capabilities (`mailService`, `captchaService`, `mailClassificationService`). |
+| **Out Services (Providers)** | `providers/` | Thin HTTP adapters encapsulating third-party APIs (`mailtrapProvider`, `recaptchaProvider`, `aiClassificationProvider`). Easily swappable without touching controllers. |
+| **Domain Models** | `models/` | Entities, aggregate invariants, and data sanitization (ensures `passwordHash` is never exposed). |
+| **Repositories** | `repositories/` | Persistence abstraction over PostgreSQL (`pg`) and local JSON files (`data/users.json`, `data/feed.json`). |
+| **Presentation** | `public/` | Vanilla HTML/CSS/JS views (`login`, `register`, `forgot-password`, `reset-password`, `index`, `jobs`, `users`, `announcements`), `authGuard.js`, `userInfoRenderer.js`. |
+
+See [ddd.md](ddd.md) for the full Domain-Driven Design mapping.
 
 ---
 
-## 📬 Mailing & External Services (`services/` & `providers/`)
+## 🌐 Out Services & Mailing (`services/` & `providers/`)
 
-External integrations follow a strict **`Controller → Service → Provider`** separation so business logic never couples directly to third-party HTTP details:
+All outbound external service calls follow the **`Controller → Service → Provider → External API`** pipeline so third-party integrations remain isolated, testable, and replaceable:
 
-| Service (`services/`) | Provider (`providers/`) | Purpose |
-|-----------------------|-------------------------|---------|
-| `mailService.js` | `mailtrapProvider.js` | Sends Welcome, 15-min Password Reset, and Admin Test emails via **Mailtrap Sandbox HTTP API** (zero npm dependencies). |
-| `captchaService.js` | `recaptchaProvider.js` | Verifies **Google reCAPTCHA** tokens on `register`, `forgot-password`, and `reset-password` (flexible dev-bypass when `RECAPTCHA_ENABLED=false`). |
-| `mailClassificationService.js` | `aiClassificationProvider.js` | Classifies incoming alumni/student emails & requests into `{ category, priority, sentiment, targetTeam, summary, suggestedReply }` via **Gemini API** (with built-in local fallback classifier when `AI_API_KEY` is empty). |
+```mermaid
+flowchart LR
+    C[Controller] --> MS[mailService] --> MP[mailtrapProvider] --> MT((Mailtrap HTTP API))
+    C --> CS[captchaService] --> RP[recaptchaProvider] --> RC((Google reCAPTCHA v2))
+    C --> AS[mailClassificationService] --> AP[aiClassificationProvider] --> AI((Gemini AI / Fallback))
+```
 
-### Mailing Flows & Endpoints
+| Out Service | Service (`services/`) | Provider (`providers/`) | External API & Behavior |
+|-------------|-----------------------|-------------------------|-------------------------|
+| **Mailing (Mailtrap)** | `mailService.js` | `mailtrapProvider.js` | Sends Welcome, 15-min Password Reset, and Admin Test emails via **Mailtrap HTTP API** (`sandbox` or `live` mode via `MAILTRAP_MODE`; zero npm dependencies; console fallback if keys are empty). |
+| **Bot Protection (reCAPTCHA)** | `captchaService.js` | `recaptchaProvider.js` | Verifies **Google reCAPTCHA v2** tokens via `google.com/recaptcha/api/siteverify` on `register`, `forgot-password`, and `reset-password` (flexible dev-bypass when `RECAPTCHA_ENABLED=false`). |
+| **AI Mail Classifier** | `mailClassificationService.js` | `aiClassificationProvider.js` | Classifies incoming alumni/student emails & requests into `{ category, priority, sentiment, targetTeam, summary, suggestedReply }` via **Gemini REST API** (built-in deterministic fallback when `AI_API_KEY` is empty). |
+
+### Mailing & Out-Service Endpoints
 
 | Action | Endpoint | Access | Details |
 |--------|----------|--------|---------|
-| Register Welcome Mail | `POST /Alumni/api/register` | Public | Verifies reCAPTCHA, creates account, sends welcome email from `noreply@byusforus.edu`. |
-| Request Password Reset | `POST /Alumni/api/auth/forgot-password` | Public | Generates 32-byte reset token (stored as SHA-256 hash, **15-min TTL**), emails reset link (`${APP_BASE_URL}/reset-password?token=...`). UI: `/Alumni/forgot-password`. |
-| Confirm Password Reset | `POST /Alumni/api/auth/reset-password` | Public | Verifies token hash, expiry, and reCAPTCHA; updates PBKDF2 password hash and invalidates token. UI: `/Alumni/reset-password`. |
-| Admin Test Email | `POST /Alumni/api/mail/test` | **Admin only** (`401`/`403`) | Sends a Mailtrap test email to `{ "to": "..." }`. Also available as a card in the Admin dashboard on `/Alumni`. |
+| Register Welcome Mail | `POST /Alumni/api/register` | Public | Verifies reCAPTCHA v2, creates account, sends welcome email from `noreply@byusforus.edu`. |
+| Request Password Reset | `POST /Alumni/api/auth/forgot-password` | Public | Verifies reCAPTCHA v2, generates 32-byte reset token (stored as SHA-256 hash, **15-min TTL**), emails reset link (`${APP_BASE_URL}/reset-password?token=...`). UI: `/Alumni/forgot-password`. |
+| Confirm Password Reset | `POST /Alumni/api/auth/reset-password` | Public | Verifies token hash, 15-min expiry, and reCAPTCHA v2; updates PBKDF2 password hash and invalidates token. UI: `/Alumni/reset-password`. |
+| Admin Test Email | `POST /Alumni/api/mail/test` | **Admin only** (`401`/`403`) | Sends a Mailtrap test email to `{ "to": "..." }`. Also available as the **Admin • Mailtrap Test** card on `/Alumni`. |
+| Public Captcha Config | `GET /Alumni/api/config/public` | Public | Exposes non-sensitive `{ recaptchaEnabled, recaptchaSiteKey }` for frontend widget rendering. |
 | AI Mail Classifier | `POST /Alumni/api/ai/classify-mail` | Authenticated | Classifies `{ subject, body, senderEmail, autoSendDraft }` and returns structured triage data + reply draft. |
 
-### External Service Environment Variables (`.env`)
+### Out-Service Environment Variables (`.env`)
 
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `APP_BASE_URL` | `http://localhost:3000/Alumni` | Base URL used inside password reset & welcome links |
-| `MAILTRAP_API_TOKEN` | *(empty — dev simulation)* | Mailtrap Email Testing API token |
-| `MAILTRAP_INBOX_ID` | *(empty — dev simulation)* | Mailtrap Sandbox Inbox ID |
+| `MAILTRAP_MODE` | `sandbox` | `sandbox` (Email Testing) or `live` (Email Sending) |
+| `MAILTRAP_API_TOKEN` | *(empty — dev simulation)* | Mailtrap HTTP API Bearer token |
+| `MAILTRAP_INBOX_ID` | *(empty — dev simulation)* | Mailtrap Sandbox numeric Inbox ID (required in `sandbox` mode) |
 | `MAIL_FROM_EMAIL` | `noreply@byusforus.edu` | Default sender email address |
 | `MAIL_FROM_NAME` | `By Us For Us Alumni Portal` | Default sender display name |
-| `RECAPTCHA_ENABLED` | `false` | Set `true` to enforce Google reCAPTCHA on register & reset flows |
+| `RECAPTCHA_ENABLED` | `false` | Set `true` to enforce Google reCAPTCHA v2 on register & reset flows |
 | `RECAPTCHA_SITE_KEY` | *(empty)* | Google reCAPTCHA v2 public site key |
 | `RECAPTCHA_SECRET_KEY` | *(empty)* | Google reCAPTCHA v2 secret key |
 | `AI_API_KEY` | *(empty — local fallback)* | Gemini API key for live AI classification |

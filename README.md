@@ -7,6 +7,7 @@ It brings alumni records, community announcements and user accounts together in 
 
 <br/>
 
+<a href="http://1wtv0y6wadiyygrishstvzmy.64.227.69.70.sslip.io"><img src="https://img.shields.io/badge/Live-Demo-10B981?style=flat-square&logo=vercel&logoColor=white" /></a>
 <img src="https://img.shields.io/badge/Runtime-Node.js_20-339933?style=flat-square&logo=nodedotjs&logoColor=white" />
 <img src="https://img.shields.io/badge/Database-PostgreSQL_16-4169E1?style=flat-square&logo=postgresql&logoColor=white" />
 <img src="https://img.shields.io/badge/API-OpenAPI_3.0-6BA539?style=flat-square&logo=openapiinitiative&logoColor=white" />
@@ -22,6 +23,12 @@ The project is a lightweight Node.js REST API with a simple web interface. It fo
 </div>
 
 <br/>
+
+---
+
+## 🌐 Live
+
+- **Live:** http://1wtv0y6wadiyygrishstvzmy.64.227.69.70.sslip.io
 
 ---
 

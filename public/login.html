@@ -3,83 +3,628 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Login • By Us, For Us Alumni Portal</title>
+  <title>Sign In — By Us, For Us Alumni Portal</title>
 
-  <!-- Typography -->
+  <!-- Typography: Montserrat & Righteous (brand.md) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Righteous&display=swap" rel="stylesheet" />
-
-  <!-- Tabler Icons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700&family=Righteous&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --color-canvas: #f8fafc;
-      --color-white: #ffffff;
-      --color-sky-light: #e0f2fe;
-      --color-petrol: #0f766e;
-      --color-mint-primary: #10b981;
-      --glass-bg: rgba(255,255,255,0.92);
-      --glass-border: rgba(255,255,255,0.95);
-      --glass-shadow: 0 16px 36px -8px rgba(15,23,42,0.08), 0 6px 16px -4px rgba(15,118,110,0.05);
-      --font-main: 'Montserrat', system-ui, -apple-system, sans-serif;
+      --pure-white: #ffffff;
+      --off-white: #f8fafc;
+      --soft-sky: #e0f2fe;
+      --clear-sky: #38bdf8;
+      --fresh-mint: #a7f3d0;
+      --vibrant-mint: #10b981;
+      --deep-petrol: #0f766e;
+      --dark-teal: #115e59;
+      --heritage-navy: #0f172a;
+      --midnight-navy: #1e293b;
+      --muted-slate: #64748b;
+      --hud-line: rgba(15, 118, 110, 0.2);
+
+      --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-display: 'Righteous', 'Montserrat', sans-serif;
+
+      --gutter-x: clamp(20px, 4vw, 56px);
+      --gutter-y: clamp(18px, 3vh, 34px);
     }
-    * { box-sizing:border-box; margin:0; padding:0; font-family:var(--font-main); }
-    body { background-color:var(--color-canvas); color:var(--color-petrol); display:flex; align-items:center; justify-content:center; min-height:100vh; padding:32px; }
-    .login-card { background:var(--glass-bg); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border:1px solid var(--glass-border); border-radius:24px; width:100%; max-width:480px; padding:40px; box-shadow:var(--glass-shadow); }
-    .brand-header { text-align:center; margin-bottom:24px; }
-    .brand-emblem { width:56px; height:56px; border-radius:18px; background:linear-gradient(135deg,#0f766e 0%,#10b981 50%,#38bdf8 100%); display:flex; align-items:center; justify-content:center; margin:0 auto 16px; box-shadow:0 8px 20px -2px rgba(15,118,110,0.35); }
-    .brand-emblem i { font-size:1.6rem; color:#fff; }
-    .brand-title { font-family:var(--font-display); font-size:1.4rem; color:var(--color-petrol); }
-    .form-group { margin-bottom:16px; }
-    label { display:block; margin-bottom:4px; font-size:0.85rem; color:var(--color-petrol); }
-    input { width:100%; padding:10px 12px; border:1px solid var(--color-sky-light); border-radius:8px; font-size:0.95rem; }
-    button { width:100%; padding:12px; background:linear-gradient(135deg,#0f766e,#10b981); color:#fff; border:none; border-radius:8px; font-weight:600; cursor:pointer; transition:background 0.2s; }
-    button:hover { background:linear-gradient(135deg,#10b981,#0f766e); }
-    .toast { position:fixed; top:24px; right:24px; background:#fff; border-left:5px solid var(--color-petrol); padding:12px 20px; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.08); display:none; }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--off-white);
+      color: var(--heritage-navy);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Fullscreen Heritage Blueprint Canvas */
+    #heritage-bg {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Subtle Film Grain */
+    .film-grain {
+      position: fixed;
+      inset: -10%;
+      width: 120%;
+      height: 120%;
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Architectural Frame Hairlines */
+    .frame-lines {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .frame-line {
+      position: absolute;
+      left: var(--gutter-x);
+      right: var(--gutter-x);
+      height: 1px;
+      background: var(--hud-line);
+    }
+
+    .frame-line--top {
+      top: calc(var(--gutter-y) + 46px);
+    }
+
+    .frame-line--bottom {
+      bottom: calc(var(--gutter-y) + 42px);
+    }
+
+    /* Top Minimal Header */
+    .hud-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--gutter-y) var(--gutter-x) 14px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--heritage-navy);
+    }
+
+    .brand-mark__square {
+      width: 9px;
+      height: 9px;
+      background: var(--deep-petrol);
+      transition: transform 0.3s ease;
+    }
+
+    .brand-mark:hover .brand-mark__square {
+      transform: rotate(45deg);
+    }
+
+    .brand-mark__text {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark__code {
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      padding: 2px 6px;
+      border-left: 2px solid var(--deep-petrol);
+      color: var(--deep-petrol);
+    }
+
+    .hud-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .hud-nav__link {
+      text-decoration: none;
+      color: rgba(15, 23, 42, 0.68);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 6px 2px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .hud-nav__link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--deep-petrol);
+      transition: width 0.3s ease;
+    }
+
+    .hud-nav__link:hover {
+      color: var(--heritage-navy);
+    }
+
+    .hud-nav__link:hover::after {
+      width: 100%;
+    }
+
+    /* Main Split Stage */
+    .login-stage {
+      position: relative;
+      z-index: 20;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(var(--gutter-y) + 74px) var(--gutter-x) calc(var(--gutter-y) + 64px);
+    }
+
+    .login-grid {
+      width: 100%;
+      max-width: 1120px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: clamp(32px, 6vw, 84px);
+    }
+
+    /* Left Editorial Brand Column */
+    .editorial-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .sharp-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      padding: 7px 13px;
+      border-radius: 0;
+      color: var(--deep-petrol);
+      background: rgba(255, 255, 255, 0.84);
+      border-left: 4px solid var(--deep-petrol);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.06);
+      margin-bottom: 22px;
+    }
+
+    .editorial-heading {
+      font-size: clamp(2.1rem, 4.4vw, 3.8rem);
+      font-weight: 300;
+      line-height: 1.14;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--heritage-navy);
+    }
+
+    .font-display-3d {
+      display: block;
+      margin-top: 6px;
+      font-family: var(--font-display);
+      letter-spacing: 0.06em;
+      color: var(--deep-petrol);
+      text-shadow:
+        1px 1px 0px #a7f3d0,
+        2px 2px 0px #0f766e,
+        3px 3px 0px #0f172a,
+        4px 6px 14px rgba(15, 23, 42, 0.12);
+    }
+
+    .editorial-divider {
+      width: 72px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--deep-petrol), var(--clear-sky), transparent);
+      margin: 24px 0 20px;
+    }
+
+    .editorial-copy {
+      font-size: 0.96rem;
+      font-weight: 400;
+      line-height: 1.8;
+      color: var(--midnight-navy);
+      max-width: 460px;
+    }
+
+    /* Right Glassmorphism Login Card (brand.md: rounded-2xl + sharp tag inside) */
+    .login-card {
+      width: 100%;
+      max-width: 460px;
+      justify-self: end;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      border-radius: 16px;
+      padding: clamp(26px, 3vw, 38px);
+      box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.08), 0 6px 16px -6px rgba(15, 118, 110, 0.06);
+      animation: fadeUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(15, 118, 110, 0.12);
+    }
+
+    .sharp-tag {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 5px 9px;
+      border-radius: 0;
+      color: var(--deep-petrol);
+      background: rgba(224, 242, 254, 0.8);
+      border-left: 3px solid var(--deep-petrol);
+    }
+
+    .diamond-icon {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      color: var(--deep-petrol);
+    }
+
+    .diamond-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .card-subtitle {
+      font-size: 0.86rem;
+      color: var(--muted-slate);
+      line-height: 1.65;
+      margin-bottom: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--midnight-navy);
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(100, 116, 139, 0.26);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--heritage-navy);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    input::placeholder {
+      color: rgba(100, 116, 139, 0.6);
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--deep-petrol);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 20px;
+      background: var(--deep-petrol);
+      color: var(--pure-white);
+      border: 1px solid var(--dark-teal);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--dark-teal);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px -6px rgba(15, 118, 110, 0.35);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.7;
+      cursor: wait;
+      transform: none;
+    }
+
+    .btn-icon {
+      width: 16px;
+      height: 16px;
+    }
+
+    .card-links {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(15, 118, 110, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.78rem;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--deep-petrol);
+      transition: color 0.25s ease;
+    }
+
+    .card-link--muted {
+      color: var(--muted-slate);
+    }
+
+    .card-link:hover {
+      color: var(--heritage-navy);
+    }
+
+    .card-link svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Bottom Minimal Footer */
+    .hud-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px var(--gutter-x) var(--gutter-y);
+      font-size: 0.64rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(15, 23, 42, 0.56);
+      pointer-events: none;
+    }
+
+    /* Institutional Toast Notification */
+    .toast {
+      position: fixed;
+      top: calc(var(--gutter-y) + 60px);
+      right: var(--gutter-x);
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      color: var(--heritage-navy);
+      border: 1px solid rgba(224, 242, 254, 0.9);
+      border-left: 4px solid var(--deep-petrol);
+      padding: 13px 18px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.12);
+      display: none;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .login-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        max-width: 480px;
+      }
+
+      .login-card {
+        justify-self: stretch;
+      }
+
+      .hud-footer {
+        position: static;
+        padding: 16px var(--gutter-x) 24px;
+      }
+
+      .frame-line--bottom {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .editorial-col,
+      .login-card {
+        animation: none;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="login-card">
-    <div class="brand-header">
-      <div class="brand-emblem"><i class="ti ti-lock"></i></div>
-      <div class="brand-title">Welcome Back</div>
-    </div>
-    <div class="form-group">
-      <label for="email">Email</label>
-      <input type="email" id="email" placeholder="you@example.com" required />
-    </div>
-    <div class="form-group">
-      <label for="password">Password</label>
-      <input type="password" id="password" placeholder="••••••••" required />
-    </div>
-    <button id="login-btn" onclick="login()">Log In</button>
-    <div class="navigation-link" style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;font-size:0.88rem;">
-      <a id="register-link" href="/Alumni/register" class="ti ti-user-plus" style="color:var(--color-petrol);text-decoration:none;">&nbsp;Register</a>
-      <a id="forgot-link" href="/Alumni/forgot-password" class="ti ti-key" style="color:#475569;text-decoration:none;">&nbsp;Şifremi Unuttum</a>
-    </div>
+  <canvas id="heritage-bg" aria-hidden="true"></canvas>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <div class="frame-lines" aria-hidden="true">
+    <span class="frame-line frame-line--top"></span>
+    <span class="frame-line frame-line--bottom"></span>
   </div>
-  <div class="toast" id="toast"></div>
+
+  <header class="hud-header" role="banner">
+    <a id="home-link" href="/Alumni" class="brand-mark" aria-label="By Us, For Us Home">
+      <span class="brand-mark__square" aria-hidden="true"></span>
+      <span class="brand-mark__text">BY US, FOR US</span>
+      <span class="brand-mark__code">BUFU</span>
+    </a>
+
+    <nav class="hud-nav" aria-label="Authentication navigation">
+      <a id="nav-register-link" href="/Alumni/register" class="hud-nav__link">Register</a>
+    </nav>
+  </header>
+
+  <main class="login-stage">
+    <div class="login-grid">
+      <section class="editorial-col" aria-label="By Us, For Us Introduction">
+        <span class="sharp-badge">ALUMNI &amp; ACADEMY ECOSYSTEM</span>
+        <h1 class="editorial-heading">
+          BY US, FOR US
+          <span class="font-display-3d">WELCOME BACK</span>
+        </h1>
+        <div class="editorial-divider" aria-hidden="true"></div>
+        <p class="editorial-copy">
+          Rooted in the past, empowering the future together. Sign in with your institutional or alumni credentials to access announcements, mentorship, and community resources.
+        </p>
+      </section>
+
+      <section class="login-card" aria-label="Sign In Form">
+        <div class="card-top">
+          <span class="sharp-tag">MEMBER SIGN IN</span>
+          <span class="diamond-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l9 9l-9 9l-9 -9z" />
+              <circle cx="12" cy="12" r="2" />
+            </svg>
+          </span>
+        </div>
+
+        <p class="card-subtitle">
+          Please enter your email address and password to continue.
+        </p>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="name@alumni.university.edu" autocomplete="email" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="••••••••" autocomplete="current-password" required />
+        </div>
+
+        <button type="button" class="btn-primary" id="login-btn" onclick="login()">
+          <span>Sign In</span>
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="M13 18l6 -6" />
+            <path d="M13 6l6 6" />
+          </svg>
+        </button>
+
+        <div class="card-links">
+          <a id="register-link" href="/Alumni/register" class="card-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
+              <path d="M16 19h6" />
+              <path d="M19 16v6" />
+              <path d="M6 21v-2a4 4 0 0 1 4 -4h4" />
+            </svg>
+            <span>Create Account</span>
+          </a>
+          <a id="forgot-link" href="/Alumni/forgot-password" class="card-link card-link--muted">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0z" />
+              <path d="M15 9h.01" />
+            </svg>
+            <span>Forgot Password</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="hud-footer" role="contentinfo">
+    <span>PORTAL ACCESS · HERITAGE EDITION</span>
+    <span>BY US, FOR US</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
+    // 1. Existing Alumni Auth & Routing Logic (Preserved)
     const BASE = window.location.pathname.toLowerCase().startsWith('/alumni') ? '/Alumni' : '';
+    document.getElementById('home-link').href = BASE || '/Alumni';
     document.getElementById('register-link').href = `${BASE}/register`;
+    document.getElementById('nav-register-link').href = `${BASE}/register`;
     document.getElementById('forgot-link').href = `${BASE}/forgot-password`;
 
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.style.display = 'block';
-      setTimeout(() => (t.style.display = 'none'), 3000);
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => (t.style.display = 'none'), 3400);
     }
 
     function getSafeNextUrl() {
       const rawNext = new URLSearchParams(window.location.search).get('next');
       if (rawNext) {
         const decoded = decodeURIComponent(rawNext);
-        // Prevent open redirects: only allow same-origin relative paths
         if (decoded.startsWith('/') && !decoded.startsWith('//') && !decoded.toLowerCase().includes('/login')) {
           return decoded;
         }
@@ -90,7 +635,11 @@
     async function login() {
       const email = document.getElementById('email').value.trim();
       const password = document.getElementById('password').value;
-      if (!email || !password) return showToast('Please fill in all fields');
+      const btn = document.getElementById('login-btn');
+
+      if (!email || !password) return showToast('Please enter both your email address and password.');
+
+      btn.disabled = true;
       try {
         const res = await fetch(`${BASE}/api/login`, {
           method: 'POST',
@@ -101,19 +650,105 @@
         const data = await res.json();
         if (res.ok) {
           localStorage.setItem('authToken', data.token);
-          showToast('Login successful! Redirecting…');
+          showToast('Welcome back. Redirecting to the portal…');
           setTimeout(() => window.location.replace(getSafeNextUrl()), 600);
         } else {
-          showToast(data.error || data.message || 'Login failed');
+          showToast(data.error || data.message || 'Sign in could not be completed. Please verify your credentials.');
+          btn.disabled = false;
         }
       } catch (e) {
-        showToast('Network error');
+        showToast('A network error occurred. Please check your connection and try again.');
+        btn.disabled = false;
       }
     }
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') login();
     });
+
+    // 2. Subtle Heritage Blueprint & Airy Mist Canvas Backdrop
+    (function initHeritageBackdrop() {
+      const canvas = document.getElementById('heritage-bg');
+      const ctx = canvas.getContext('2d');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let w = 0, h = 0, mx = 0, my = 0, tx = 0, ty = 0;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resize);
+      if (!reduced) {
+        window.addEventListener('pointermove', (e) => {
+          tx = (e.clientX / window.innerWidth - 0.5) * 24;
+          ty = (e.clientY / window.innerHeight - 0.5) * 14;
+        }, { passive: true });
+      }
+      resize();
+
+      function draw(time) {
+        const t = reduced ? 0 : time * 0.00035;
+        mx += (tx - mx) * 0.05;
+        my += (ty - my) * 0.05;
+
+        // Airy Off-White -> Soft Sky Blue -> subtle Fresh Mint wash
+        const bg = ctx.createLinearGradient(0, 0, w, h);
+        bg.addColorStop(0, '#F8FAFC');
+        bg.addColorStop(0.55, '#E0F2FE');
+        bg.addColorStop(1, '#ECFDF5');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        // Faint architectural blueprint coordinate grid
+        ctx.strokeStyle = 'rgba(15, 118, 110, 0.055)';
+        ctx.lineWidth = 1;
+        const step = 72;
+        for (let x = (mx * 0.4) % step; x < w; x += step) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, h);
+          ctx.stroke();
+        }
+        for (let y = (my * 0.4) % step; y < h; y += step) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+
+        // Flowing architectural contour ridges along bottom horizon
+        const layers = 9;
+        for (let l = 0; l < layers; l++) {
+          ctx.beginPath();
+          const baseY = h * (0.64 + l * 0.042) + my * (0.2 + l * 0.06);
+          ctx.strokeStyle = l % 2 === 0
+            ? `rgba(15, 118, 110, ${0.18 - l * 0.014})`
+            : `rgba(15, 23, 42, ${0.11 - l * 0.008})`;
+          ctx.lineWidth = l === 0 ? 1.3 : 0.9;
+
+          for (let x = -20; x <= w + 20; x += 18) {
+            const nx = (x + mx * (0.4 + l * 0.1)) * 0.0045;
+            const wave =
+              Math.sin(nx * 1.4 + t + l * 0.45) * 28 +
+              Math.cos(nx * 2.7 - t * 0.7 + l) * 14 +
+              Math.abs(Math.cos(nx * 1.1 + l * 0.2)) * 10;
+            const y = baseY - wave;
+            if (x === -20) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+
+        if (!reduced) requestAnimationFrame(draw);
+      }
+
+      requestAnimationFrame(draw);
+    })();
   </script>
 </body>
 </html>

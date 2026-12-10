@@ -5,33 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Create Account — By Us, For Us Alumni Portal</title>
 
-  <!-- Typography: 'Manrope' & 'Orbitron' (brand.md) -->
+  <!-- Typography: Montserrat & Righteous (brand.md) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Chakra+Petch:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700&family=Righteous&display=swap" rel="stylesheet" />
 
   <!-- Tabler Icons Webfont -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
 
   <style>
     :root {
-      --pure-white: #0a1510;
-      --off-white: #0a1510;
-      --soft-sky: #0a1510;
-      --clear-sky: #3a7a54;
-      --fresh-mint: #3a7a54;
-      --vibrant-mint: #3a7a54;
-      --deep-petrol: #3a7a54;
-      --dark-teal: #2c5e41;
-      --petrol-soft: #0a1510;
-      --heritage-navy: #e4ede6;
-      --midnight-navy: #e4ede6;
-      --muted-slate: #9cb1a1;
-      --border-subtle: rgba(157, 184, 160, 0.24);
-      --hud-line: rgba(75, 139, 99, 0.2);
+      --pure-white: #ffffff;
+      --off-white: #f8fafc;
+      --soft-sky: #e0f2fe;
+      --clear-sky: #38bdf8;
+      --fresh-mint: #a7f3d0;
+      --vibrant-mint: #10b981;
+      --deep-petrol: #0f766e;
+      --dark-teal: #115e59;
+      --petrol-soft: #f0fdfa;
+      --heritage-navy: #0f172a;
+      --midnight-navy: #1e293b;
+      --muted-slate: #64748b;
+      --border-subtle: rgba(100, 116, 139, 0.24);
+      --hud-line: rgba(15, 118, 110, 0.2);
 
-      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-display: 'Orbitron', 'Manrope', sans-serif;
+      --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-display: 'Righteous', 'Montserrat', sans-serif;
 
       --gutter-x: clamp(20px, 4vw, 56px);
       --gutter-y: clamp(18px, 3vh, 34px);
@@ -49,7 +49,7 @@
     body {
       width: 100%;
       min-height: 100vh;
-      background-color: var(--off-#0a1510);
+      background-color: var(--off-white);
       color: var(--heritage-navy);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
@@ -121,7 +121,7 @@
       align-items: center;
       justify-content: space-between;
       padding: var(--gutter-y) var(--gutter-x) 14px;
-      background: linear-gradient(180deg, rgba(10, 21, 16, 0.86) 0%, rgba(10, 21, 16, 0) 100%);
+      background: linear-gradient(180deg, rgba(248, 250, 252, 0.86) 0%, rgba(248, 250, 252, 0) 100%);
     }
 
     .brand-mark {
@@ -167,7 +167,7 @@
 
     .hud-nav__link {
       text-decoration: none;
-      color: rgba(228, 237, 230, 0.72);
+      color: rgba(15, 23, 42, 0.72);
       font-size: 0.72rem;
       font-weight: 500;
       letter-spacing: 0.2em;
@@ -208,12 +208,12 @@
     }
 
     .toast-msg {
-      background: rgba(10, 21, 16, 0.96);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(157, 184, 160, 0.209);
+      border: 1px solid rgba(224, 242, 254, 0.95);
       border-left: 4px solid var(--deep-petrol);
       border-radius: 8px;
-      box-shadow: 0 12px 28px -6px rgba(36, 96, 63, 0.12);
+      box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.12);
       padding: 13px 18px;
       font-size: 0.84rem;
       font-weight: 500;
@@ -269,10 +269,10 @@
       padding: 7px 13px;
       border-radius: 0;
       color: var(--deep-petrol);
-      background: rgba(10, 21, 16, 0.84);
+      background: rgba(255, 255, 255, 0.84);
       border-left: 4px solid var(--deep-petrol);
       backdrop-filter: blur(8px);
-      box-shadow: 0 4px 14px -4px rgba(36, 96, 63, 0.06);
+      box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.06);
       margin-bottom: 22px;
     }
 
@@ -291,7 +291,8 @@
       font-family: var(--font-display);
       letter-spacing: 0.06em;
       color: var(--deep-petrol);
-      text-shadow: 1px 1px 0px rgba(36, 96, 63, 0.6),
+      text-shadow:
+        1px 1px 0px #a7f3d0,
         2px 2px 0px #0f766e,
         3px 3px 0px #0f172a,
         4px 6px 14px rgba(15, 23, 42, 0.12);
@@ -326,9 +327,9 @@
       align-items: center;
       gap: 12px;
       padding: 10px 14px;
-      background: rgba(10, 21, 16, 0.68);
+      background: rgba(255, 255, 255, 0.68);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(157, 184, 160, 0.194);
+      border: 1px solid rgba(255, 255, 255, 0.88);
       border-left: 3px solid var(--deep-petrol);
       font-size: 0.78rem;
       font-weight: 500;
@@ -344,13 +345,13 @@
     /* Right Glassmorphism Registration Card */
     .register-card {
       width: 100%;
-      background: rgba(10, 21, 16, 0.86);
+      background: rgba(255, 255, 255, 0.86);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(157, 184, 160, 0.209);
+      border: 1px solid rgba(255, 255, 255, 0.95);
       border-radius: 16px;
       padding: clamp(24px, 3vw, 36px);
-      box-shadow: 0 18px 40px -12px rgba(36, 96, 63, 0.08), 0 6px 16px -6px rgba(36, 96, 63, 0.06);
+      box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.08), 0 6px 16px -6px rgba(15, 118, 110, 0.06);
       animation: fadeUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
     }
 
@@ -360,7 +361,7 @@
       justify-content: space-between;
       margin-bottom: 22px;
       padding-bottom: 14px;
-      border-bottom: 1px solid rgba(75, 139, 99, 0.12);
+      border-bottom: 1px solid rgba(15, 118, 110, 0.12);
     }
 
     .sharp-tag {
@@ -371,7 +372,7 @@
       padding: 5px 9px;
       border-radius: 0;
       color: var(--deep-petrol);
-      background: rgba(10, 21, 16, 0.82);
+      background: rgba(224, 242, 254, 0.82);
       border-left: 3px solid var(--deep-petrol);
     }
 
@@ -408,7 +409,7 @@
 
     .role-choice-card {
       border: 1px solid var(--border-subtle);
-      background: rgba(10, 21, 16, 0.88);
+      background: rgba(255, 255, 255, 0.88);
       border-radius: 10px;
       padding: 12px 8px;
       text-align: center;
@@ -429,7 +430,7 @@
       border-color: var(--deep-petrol);
       border-bottom: 3px solid var(--deep-petrol);
       background: var(--petrol-soft);
-      box-shadow: 0 6px 16px -6px rgba(36, 96, 63, 0.18);
+      box-shadow: 0 6px 16px -6px rgba(15, 118, 110, 0.18);
     }
 
     .role-choice-icon {
@@ -488,7 +489,7 @@
     .form-input {
       width: 100%;
       padding: 11px 13px 11px 38px;
-      background: rgba(10, 21, 16, 0.94);
+      background: rgba(255, 255, 255, 0.94);
       border: 1px solid var(--border-subtle);
       border-radius: 8px;
       font-size: 0.88rem;
@@ -498,18 +499,18 @@
     }
 
     .form-input::placeholder {
-      color: rgba(156, 177, 161, 0.6);
+      color: rgba(100, 116, 139, 0.6);
     }
 
     .form-input:focus {
       border-color: var(--deep-petrol);
-      box-shadow: 0 0 0 3px rgba(36, 96, 63, 0.12);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
     }
 
     /* Dynamic Role Section */
     .role-specific-container {
-      background: rgba(10, 21, 16, 0.82);
-      border: 1px solid rgba(75, 139, 99, 0.16);
+      background: rgba(248, 250, 252, 0.82);
+      border: 1px solid rgba(15, 118, 110, 0.16);
       border-left: 3px solid var(--deep-petrol);
       border-radius: 10px;
       padding: 18px;
@@ -533,17 +534,17 @@
       color: var(--deep-petrol);
       margin-bottom: 14px;
       padding-bottom: 8px;
-      border-bottom: 1px solid rgba(75, 139, 99, 0.12);
+      border-bottom: 1px solid rgba(15, 118, 110, 0.12);
     }
 
     .guest-alert-box {
-      background: #25200e;
-      border: 1px solid rgba(184, 156, 46, 0.6);
-      border-left: 3px solid rgba(184, 120, 46, 0.6);
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 3px solid #d97706;
       border-radius: 6px;
       padding: 10px 12px;
       font-size: 0.78rem;
-      color: #f19d6a;
+      color: #92400e;
       line-height: 1.5;
       margin-bottom: 14px;
       display: flex;
@@ -575,7 +576,7 @@
     .btn-submit {
       width: 100%;
       background: var(--deep-petrol);
-      color: var(--pure-#e8f0ea);
+      color: var(--pure-white);
       border: 1px solid var(--dark-teal);
       padding: 13px 20px;
       border-radius: 8px;
@@ -594,7 +595,7 @@
     .btn-submit:hover {
       background: var(--dark-teal);
       transform: translateY(-1px);
-      box-shadow: 0 10px 22px -6px rgba(36, 96, 63, 0.35);
+      box-shadow: 0 10px 22px -6px rgba(15, 118, 110, 0.35);
     }
 
     .btn-submit:disabled {
@@ -606,7 +607,7 @@
     .footer-links {
       margin-top: 20px;
       padding-top: 16px;
-      border-top: 1px solid rgba(75, 139, 99, 0.1);
+      border-top: 1px solid rgba(15, 118, 110, 0.1);
       text-align: center;
       font-size: 0.8rem;
       color: var(--muted-slate);
@@ -645,7 +646,7 @@
       font-weight: 500;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: rgba(228, 237, 230, 0.56);
+      color: rgba(15, 23, 42, 0.56);
       pointer-events: none;
     }
 
@@ -701,7 +702,6 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="/Alumni/bufu-cyber.css" data-bufu-theme />
 </head>
 <body>
   <canvas id="heritage-bg" aria-hidden="true"></canvas>
@@ -716,7 +716,7 @@
   <header class="hud-header" role="banner">
     <a id="home-link" href="/Alumni" class="brand-mark" aria-label="By Us, For Us Home">
       <span class="brand-mark__square" aria-hidden="true"></span>
-      <img class="bufu-wordmark-img bufu-wordmark-img--nav" src="/Alumni/assets/bufu-wordmark.png" alt="BY US, FOR US" />
+      <span class="brand-mark__text">BY US, FOR US</span>
       <span class="brand-mark__code">BUFU</span>
     </a>
 
@@ -734,7 +734,7 @@
       <section class="editorial-col" aria-label="Community Overview">
         <span class="sharp-badge">ALUMNI &amp; ACADEMY ECOSYSTEM</span>
         <h1 class="editorial-heading">
-          <img class="bufu-wordmark-img bufu-wordmark-img--auth" src="/Alumni/assets/bufu-wordmark.png" alt="BY US, FOR US" />
+          BY US, FOR US
           <span class="font-display-3d">JOIN THE NETWORK</span>
         </h1>
         <div class="editorial-divider" aria-hidden="true"></div>
@@ -910,8 +910,8 @@
           </div>
 
           <!-- DYNAMIC SECTION: GUEST (INVITATION CODE MANDATORY) -->
-          <div id="section-guest" class="role-specific-container" style="display: none; border-left-color: rgba(184, 120, 46, 0.6);">
-            <div class="role-banner-header" style="color: #f3a468;">
+          <div id="section-guest" class="role-specific-container" style="display: none; border-left-color: #d97706;">
+            <div class="role-banner-header" style="color: #b45309;">
               <i class="ti ti-ticket"></i>
               <span>Guest Authorization Gate (Invite Only)</span>
             </div>
@@ -1179,13 +1179,13 @@
         my += (ty - my) * 0.05;
 
         const bg = ctx.createLinearGradient(0, 0, w, h);
-        bg.addColorStop(0, '#020403');
-        bg.addColorStop(0.55, '#050c08');
-        bg.addColorStop(1, '#0a1a11');
+        bg.addColorStop(0, '#F8FAFC');
+        bg.addColorStop(0.55, '#E0F2FE');
+        bg.addColorStop(1, '#ECFDF5');
         ctx.fillStyle = bg;
         ctx.fillRect(0, 0, w, h);
 
-        ctx.strokeStyle = 'rgba(157, 184, 160, 0.045)';
+        ctx.strokeStyle = 'rgba(15, 118, 110, 0.055)';
         ctx.lineWidth = 1;
         const step = 72;
         for (let x = (mx * 0.4) % step; x < w; x += step) {
@@ -1206,8 +1206,8 @@
           ctx.beginPath();
           const baseY = h * (0.66 + l * 0.042) + my * (0.2 + l * 0.06);
           ctx.strokeStyle = l % 2 === 0
-            ? `rgba(110, 160, 125, ${0.22 - l * 0.018})`
-            : `rgba(157, 184, 160, ${0.12 - l * 0.009})`;
+            ? `rgba(15, 118, 110, ${0.18 - l * 0.014})`
+            : `rgba(15, 23, 42, ${0.11 - l * 0.008})`;
           ctx.lineWidth = l === 0 ? 1.3 : 0.9;
 
           for (let x = -20; x <= w + 20; x += 18) {

@@ -9,6 +9,7 @@ const { handleApiAlumniRoutes } = require('./routes/apiAlumniRoutes');
 const { handleApiJobPostingRoutes } = require('./routes/apiJobPostingRoutes');
 const { handleApiFeedRoutes } = require('./routes/apiFeedRoutes');
 const { handleApiChatRoutes } = require('./routes/apiChatRoutes');
+const { handleApiClassroomRoutes } = require('./routes/apiClassroomRoutes');
 const { handleApiExternalServicesRoutes } = require('./routes/apiExternalServicesRoutes');
 const { initDb, pool } = require('./config/db');
 const requestLogger = require('./middlewares/requestLogger');
@@ -125,6 +126,10 @@ async function requestHandler(req, res) {
     // 3e. API Chat Routes (/api/chat...)
     const isApiChatHandled = await handleApiChatRoutes(req, res, pathWithoutPrefix);
     if (isApiChatHandled) return;
+
+    // 3f. API Classroom, Assignments, Tasks & Projects Routes (/api/classroom...)
+    const isApiClassroomHandled = await handleApiClassroomRoutes(req, res, pathWithoutPrefix);
+    if (isApiClassroomHandled) return;
 
     // 4. View Announcement Routes (/announcements...) - Protected Page
     if (lowerPath === '/announcements' || lowerPath.startsWith('/announcements/')) {
@@ -293,6 +298,18 @@ async function requestHandler(req, res) {
         return res.end(htmlContent);
       }
       return sendText(res, 404, 'Chat page not found.');
+    }
+
+    // 5c. GET /classroom or /classroom.html (Classroom, Assignments, Tasks & Student Projects - Protected)
+    if (pathWithoutPrefix.toLowerCase() === '/classroom' || pathWithoutPrefix.toLowerCase() === '/classroom.html') {
+      if (!requirePageAuth(req, res)) return;
+      const htmlPath = path.join(__dirname, 'public', 'classroom.html');
+      if (fs.existsSync(htmlPath)) {
+        const htmlContent = fs.readFileSync(htmlPath, 'utf8');
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+        return res.end(htmlContent);
+      }
+      return sendText(res, 404, 'Classroom page not found.');
     }
 
     // 6. GET /about (About Page - Protected)

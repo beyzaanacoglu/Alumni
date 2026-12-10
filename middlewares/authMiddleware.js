@@ -67,12 +67,7 @@ function authMiddleware(req, res, next) {
     }));
   }
 
-  req.user = {
-    id: payload.id,
-    name: payload.name,
-    email: payload.email,
-    role: payload.role || 'student'
-  };
+  req.user = hydrateUserFromPayload(payload);
 
   if (typeof next === 'function') {
     return next();
@@ -96,12 +91,7 @@ function requirePageAuth(req, res) {
     return false;
   }
 
-  req.user = {
-    id: payload.id,
-    name: payload.name,
-    email: payload.email,
-    role: payload.role || 'student'
-  };
+  req.user = hydrateUserFromPayload(payload);
   setNoCacheHeaders(res);
   return true;
 }

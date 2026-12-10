@@ -127,14 +127,19 @@ function writeAll(posts) {
 }
 
 const feedRepository = {
-  getAll(category = null) {
-    const posts = readAll();
-    if (!category || category === 'all') {
-      return posts.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  getAll(category = null, currentUserName = null) {
+    let posts = readAll();
+    if (category && category !== 'all') {
+      posts = posts.filter(p => p.category === category);
     }
-    return posts
-      .filter(p => p.category === category)
-      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    posts = posts.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    if (currentUserName) {
+      return posts.map(p => ({
+        ...p,
+        isLiked: Array.isArray(p.likedBy) ? p.likedBy.includes(currentUserName) : false
+      }));
+    }
+    return posts;
   },
 
   findById(id) {
@@ -147,11 +152,27 @@ const feedRepository = {
     const newId = posts.length > 0 ? Math.max(...posts.map(p => p.id)) + 1 : 1;
     const newPost = {
       id: newId,
-      authorName: postData.authorName || 'Beyza Anacoğlu',
-      authorTitle: postData.authorTitle || 'Platform Yöneticisi • YBS Mezun Ağı',
-      authorAvatar: postData.authorAvatar || 'BA',
-      authorBadge: postData.authorBadge || '🎓 Mezun',
+      authorId: postData.authorId || null,
+      authorName: postData.authorName || 'Community Member',
+      authorTitle: postData.authorTitle || 'By Us, For Us Member',
+      authorAvatar: postData.authorAvatar || 'CM',
+      authorBadge: postData.authorBadge || '✨ Member',
       category: postData.category || 'general',
+      ...(postData.subType ? { subType: postData.subType } : {}),
+      ...(postData.position ? { position: postData.position } : {}),
+      ...(postData.company ? { company: postData.company } : {}),
+      ...(postData.location ? { location: postData.location } : {}),
+      ...(postData.ventureTitle ? { ventureTitle: postData.ventureTitle } : {}),
+      ...(postData.projectTitle ? { projectTitle: postData.projectTitle } : {}),
+      ...(postData.projectCategory ? { projectCategory: postData.projectCategory } : {}),
+      ...(postData.taskTitle ? { taskTitle: postData.taskTitle } : {}),
+      ...(postData.creditStudentId ? { creditStudentId: postData.creditStudentId } : {}),
+      ...(postData.creditStudentName ? { creditStudentName: postData.creditStudentName } : {}),
+      ...(postData.creditStudentTitle ? { creditStudentTitle: postData.creditStudentTitle } : {}),
+      ...(postData.featuredByName ? { featuredByName: postData.featuredByName } : {}),
+      ...(Array.isArray(postData.techStack) && postData.techStack.length ? { techStack: postData.techStack } : {}),
+      ...(postData.demoUrl ? { demoUrl: postData.demoUrl } : {}),
+      ...(postData.repoUrl ? { repoUrl: postData.repoUrl } : {}),
       content: postData.content || '',
       createdAt: new Date().toISOString(),
       likesCount: 0,
@@ -167,7 +188,16 @@ const feedRepository = {
     return newPost;
   },
 
-  toggleLike(id, userName = 'Beyza Anacoğlu') {
+  deletePost(id) {
+    const posts = readAll();
+    const idx = posts.findIndex(p => p.id === Number(id));
+    if (idx === -1) return false;
+    posts.splice(idx, 1);
+    writeAll(posts);
+    return true;
+  },
+
+  toggleLike(id, userName = 'Community Member') {
     const posts = readAll();
     const post = posts.find(p => p.id === Number(id));
     if (!post) return null;
@@ -195,15 +225,27 @@ const feedRepository = {
     if (!Array.isArray(post.comments)) post.comments = [];
     const newComment = {
       id: Date.now(),
-      authorName: commentData.authorName || 'Beyza Anacoğlu',
-      authorTitle: commentData.authorTitle || 'Platform Yöneticisi',
-      authorAvatar: commentData.authorAvatar || 'BA',
+      authorId: commentData.authorId || null,
+      authorName: commentData.authorName || 'Community Member',
+      authorTitle: commentData.authorTitle || 'Community Member',
+      authorAvatar: commentData.authorAvatar || 'CM',
       text: commentData.text || '',
       createdAt: new Date().toISOString()
     };
     post.comments.push(newComment);
     writeAll(posts);
     return { post, newComment };
+  },
+
+  deleteComment(postId, commentId) {
+    const posts = readAll();
+    const post = posts.find(p => p.id === Number(postId));
+    if (!post || !Array.isArray(post.comments)) return null;
+    const idx = post.comments.findIndex(c => Number(c.id) === Number(commentId));
+    if (idx === -1) return null;
+    post.comments.splice(idx, 1);
+    writeAll(posts);
+    return post;
   }
 };
 

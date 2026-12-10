@@ -24,20 +24,29 @@ function populateUserInfo() {
   const role = payload.role || 'Guest';
   const department = payload.department || '';
   const roleMap = {
-    guest: {icon:'ti ti-user', label:'Guest'},
-    graduate: {icon:'ti ti-graduation-cap', label:'Graduate'},
-    admin: {icon:'ti ti-shield-lock', label:'Administrator'}
+    guest: { icon: 'ti ti-ticket', label: 'Guest Visitor' },
+    student: { icon: 'ti ti-school', label: 'Student' },
+    teacher: { icon: 'ti ti-chalkboard', label: 'Teacher' },
+    alumni: { icon: 'ti ti-award', label: 'Alumni' },
+    graduate: { icon: 'ti ti-award', label: 'Alumni' },
+    admin: { icon: 'ti ti-shield-lock', label: 'Administrator' }
   };
+
+  const isAdminTeacher = Boolean(payload.isAdminTeacher);
+  const isAdmin = Boolean(payload.isAdmin || isAdminTeacher || role.toLowerCase() === 'admin');
 
   // Name display
   const nameEl = document.getElementById('current-user-name');
   if (nameEl) nameEl.textContent = name;
 
-  // Headline (role • department) with icon
+  // Headline (primary role + admin title + department) with icon
   const headlineEl = document.getElementById('current-user-role-text');
   const iconEl = document.getElementById('current-user-role-icon');
   if (headlineEl) {
     const parts = [roleMap[role.toLowerCase()]?.label || role];
+    if (isAdminTeacher) parts.push('⭐ Admin Teacher');
+    else if (isAdmin && role.toLowerCase() === 'student') parts.push('🛡️ Student Admin');
+    else if (isAdmin) parts.push('🛡️ Admin');
     if (department) parts.push(department);
     headlineEl.textContent = parts.join(' • ');
   }
@@ -74,10 +83,10 @@ function populateUserInfo() {
     const feats = featureMap[role.toLowerCase()] || [];
     featuresContainer.innerHTML = feats.map(f=>`<div class="feature-item"><i class="${f.icon}"></i> ${f.label}</div>`).join('');
   }
-  // Show Admin Mailtrap Test & Gemini AI Classifier panels only for admin role
+  // Show Admin Mailtrap Test & Gemini AI Classifier panels for any admin (Admin Teacher or Student Admin)
   const adminMailCard = document.getElementById('admin-mail-test-card');
   const adminAiCard = document.getElementById('admin-ai-classify-card');
-  if (role.toLowerCase() === 'admin') {
+  if (isAdmin) {
     if (adminMailCard) {
       adminMailCard.style.display = 'block';
       const mailInput = document.getElementById('admin-test-mail-to');

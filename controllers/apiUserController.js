@@ -406,7 +406,7 @@ const ApiUserController = {
       }
 
       const targetRole = String(role).trim().toLowerCase();
-      const validRoles = ['student', 'alumni', 'admin', 'guest'];
+      const validRoles = ['student', 'teacher', 'alumni', 'admin', 'guest'];
       if (!validRoles.includes(targetRole)) {
         return sendJson(res, 400, { error: `Invalid role selected. Permitted: ${validRoles.join(', ')}` });
       }
@@ -449,6 +449,9 @@ const ApiUserController = {
         profile.jobTitle = jobTitle ? String(jobTitle).trim() : null;
         profile.location = location ? String(location).trim() : 'Istanbul, TR';
         profile.mentorshipOptIn = Boolean(mentorshipOptIn);
+      } else if (targetRole === 'teacher') {
+        profile.department = department ? String(department).trim() : 'Management Information Systems';
+        profile.title = jobTitle ? String(jobTitle).trim() : 'Faculty Instructor';
       } else if (targetRole === 'guest') {
         profile.affiliation = affiliation ? String(affiliation).trim() : 'External Guest';
         profile.invitationCode = invitationCode ? String(invitationCode).trim().toUpperCase() : null;
@@ -526,20 +529,15 @@ const ApiUserController = {
         return sendJson(res, 401, { error: 'Invalid email or password.' });
       }
 
-      const token = generateAuthToken(user);
+      const safeUser = userRepository.sanitizeUser(user);
+      const token = generateAuthToken(safeUser);
       res.setHeader('Set-Cookie', buildAuthCookie(token));
       res.setHeader('Cache-Control', 'no-store');
       return sendJson(res, 200, {
         success: true,
         message: 'Login successful.',
         token,
-        user: {
-          id: user.id,
-          name: user.name,
-          email: user.email,
-          role: user.role || 'student',
-          profile: user.profile || {}
-        }
+        user: safeUser
       });
     } catch (err) {
       return sendJson(res, 500, { error: 'Internal server error during login.' });
@@ -581,18 +579,16 @@ const ApiUserController = {
     }
     const dbUser = userRepository.findById(req.user.id);
     const safeUser = dbUser
-      ? {
-          id: dbUser.id,
-          name: dbUser.name,
-          email: dbUser.email,
-          role: dbUser.role || 'student',
-          profile: dbUser.profile || {}
-        }
+      ? userRepository.sanitizeUser(dbUser)
       : {
           id: req.user.id,
           name: req.user.name,
           email: req.user.email,
-          role: req.user.role || 'student'
+          role: req.user.role || 'student',
+          isAdmin: Boolean(req.user.isAdmin),
+          isAdminTeacher: Boolean(req.user.isAdminTeacher),
+          adminTitle: req.user.adminTitle || null,
+          profile: req.user.profile || {}
         };
 
     res.setHeader('Cache-Control', 'no-store');
@@ -600,6 +596,57 @@ const ApiUserController = {
       authenticated: true,
       user: safeUser
     });
+  },
+
+  /**
+   * GET /api/admin/roles
+   * Returns current Admin Teacher, up to 2 Student Admins, and lists of students/teachers.
+   */
+  async getAdminRoles(req, res) {
+    try {
+      const summary = userRepository.getAdminRolesSummary();
+      return sendJson(res, 200, { success: true, data: summary });
+    } catch (err) {
+      return sendJson(res, 500, { success: false, error: 'Failed to load admin roles.' });
+    }
+  },
+
+  /**
+   * POST /api/admin/student-admins
+   * Only Admin Teacher can grant, revoke, or replace one of the 2 Student Admin seats.
+   * Body: { userId, grant: true|false, replaceUserId?: number }
+   */
+  async updateStudentAdmin(req, res) {
+    try {
+      const rawBody = await getRequestBody(req);
+      let parsed;
+      try {
+        parsed = JSON.parse(rawBody || '{}');
+      } catch {
+        return sendJson(res, 400, { success: false, error: 'Invalid JSON format.' });
+      }
+
+      const { userId, grant = true, replaceUserId = null } = parsed;
+      if (!userId) {
+        return sendJson(res, 400, { success: false, error: 'userId is required.' });
+      }
+
+      const result = userRepository.setStudentAdmin(userId, Boolean(grant), replaceUserId);
+      if (result.error) {
+        return sendJson(res, result.status || 400, { success: false, error: result.error });
+      }
+
+      return sendJson(res, 200, {
+        success: true,
+        message: Boolean(grant)
+          ? `${result.user.name} artık Student Admin yetkisine sahip.`
+          : `${result.user.name} kullanıcısının Student Admin yetkisi kaldırıldı.`,
+        user: result.user,
+        data: result.summary
+      });
+    } catch (err) {
+      return sendJson(res, 500, { success: false, error: 'Internal server error.' });
+    }
   },
 
   /**

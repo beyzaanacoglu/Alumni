@@ -1,0 +1,96 @@
+{
+  "assignments": [
+    {
+      "id": 1,
+      "type": "assignment",
+      "courseName": "MIS 304 • Web Programming",
+      "title": "REST API & Community Portal Architecture",
+      "description": "Design and build a layered REST API with authentication, role-based access control, and a responsive frontend. Submit your GitHub repository link, live demo URL, and a brief summary of your architecture.",
+      "dueDate": "2026-12-17T13:12:30.367Z",
+      "maxPoints": 100,
+      "tags": [
+        "Node.js",
+        "REST API",
+        "Full-Stack"
+      ],
+      "createdById": 0,
+      "createdByName": "Admin Teacher",
+      "createdByEmail": "adminteacher@gmail.com",
+      "status": "active",
+      "createdAt": "2026-12-08T13:12:30.367Z"
+    },
+    {
+      "id": 2,
+      "type": "task",
+      "courseName": "Creative Studio Challenge",
+      "title": "En Değişik Oyun Tasarımı (Most Unusual Game Design) 🎮",
+      "description": "Alışılmışın dışında mekaniklere sahip bir oyun tasarımı veya oynanabilir prototip geliştirin! En yaratıcı tasarımlar hocalarınız tarafından öğrencinin credit'i verilerek ana Live Feed'de tüm mezunlar ve ziyaretçilerle paylaşılacak.",
+      "dueDate": "2026-12-24T13:12:30.367Z",
+      "maxPoints": 100,
+      "tags": [
+        "Game Design",
+        "Creativity",
+        "Challenge",
+        "Spotlight"
+      ],
+      "createdById": 0,
+      "createdByName": "Admin Teacher",
+      "createdByEmail": "adminteacher@gmail.com",
+      "status": "active",
+      "createdAt": "2026-12-09T13:12:30.367Z"
+    }
+  ],
+  "submissions": [
+    {
+      "id": 101,
+      "assignmentId": 2,
+      "studentId": 5,
+      "studentName": "beyz a",
+      "studentEmail": "bbeyza@gmail.com",
+      "studentTitle": "3rd Year • Management Information Systems",
+      "projectTitle": "Reverse Gravity Sound Maze",
+      "description": "Oyuncunun karakteri göremediği, sadece ses yankıları ve yerçekimini tersine çevirerek labirentten çıktığı deneysel bir tarayıcı oyunu tasarımı.",
+      "demoUrl": "https://itch.io",
+      "repoUrl": "https://github.com",
+      "imageUrl": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80",
+      "techStack": [
+        "HTML5 Canvas",
+        "Web Audio API",
+        "JavaScript"
+      ],
+      "status": "submitted",
+      "grade": null,
+      "feedback": "",
+      "gradedBy": null,
+      "gradedAt": null,
+      "featuredPostId": null,
+      "featuredByName": null,
+      "createdAt": "2026-12-10T07:12:30.367Z",
+      "updatedAt": "2026-12-10T07:12:30.367Z"
+    }
+  ],
+  "projects": [
+    {
+      "id": 201,
+      "studentId": 5,
+      "studentName": "beyz a",
+      "studentEmail": "bbeyza@gmail.com",
+      "studentTitle": "3rd Year • Management Information Systems",
+      "title": "Campus Buddy AI Schedule Planner",
+      "category": "Web App",
+      "description": "Öğrencilerin ders programlarını, kulüp etkinliklerini ve sınav haftalarını tek ekranda planlayıp arkadaşlarıyla paylaşabildiği hafif bir web uygulaması.",
+      "demoUrl": "https://github.com",
+      "repoUrl": "https://github.com",
+      "imageUrl": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80",
+      "techStack": [
+        "Node.js",
+        "Glassmorphism UI",
+        "Calendar API"
+      ],
+      "featuredPostId": null,
+      "featuredByName": null,
+      "createdAt": "2026-12-10T01:12:30.367Z",
+      "updatedAt": "2026-12-10T01:12:30.367Z"
+    }
+  ]
+}

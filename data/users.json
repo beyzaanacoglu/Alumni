@@ -65,5 +65,19 @@
       "adminBranch": "Academician (Faculty)"
     },
     "createdAt": "2026-12-02T23:40:21.838Z"
+  },
+  {
+    "id": 7,
+    "name": "Admin Teacher",
+    "email": "adminteacher@gmail.com",
+    "role": "teacher",
+    "isAdmin": true,
+    "isAdminTeacher": true,
+    "passwordHash": "04f0bd0452eb4d3e461c541cebd1a4b2:1e24ff76c7b9eb36eb749ea78c9603efa85f4c35e71bb58b2a3bac63371fd8c8b5bcc6ba737b4734008ff8e59f32180e48c4a405f0a219645a66753943887b46",
+    "profile": {
+      "department": "Management Information Systems",
+      "title": "Head Faculty & Platform Admin"
+    },
+    "createdAt": "2026-12-10T13:12:30.359Z"
   }
 ]

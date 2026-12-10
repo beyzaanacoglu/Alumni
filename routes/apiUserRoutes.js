@@ -1,5 +1,5 @@
 const ApiUserController = require('../controllers/apiUserController');
-const { checkRole, requireOwnerOrAdmin } = require('../middlewares/roleMiddleware');
+const { checkRole, requireOwnerOrAdmin, requireAdminTeacher } = require('../middlewares/roleMiddleware');
 
 /**
  * Dispatches API User requests to ApiUserController.
@@ -45,6 +45,19 @@ async function handleApiUserRoutes(req, res, pathWithoutPrefix) {
   // POST /api/auth/reset-password
   if (method === 'POST' && path === '/api/auth/reset-password') {
     await ApiUserController.resetPassword(req, res);
+    return true;
+  }
+
+  // GET /api/admin/roles (View Admin Teacher + 2 Student Admins + student list)
+  if (method === 'GET' && path === '/api/admin/roles') {
+    await ApiUserController.getAdminRoles(req, res);
+    return true;
+  }
+
+  // POST /api/admin/student-admins (Strictly Admin Teacher only)
+  if (method === 'POST' && path === '/api/admin/student-admins') {
+    if (!requireAdminTeacher(req, res)) return true;
+    await ApiUserController.updateStudentAdmin(req, res);
     return true;
   }
 

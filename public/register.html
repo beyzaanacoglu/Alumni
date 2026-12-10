@@ -411,10 +411,10 @@
           <span class="role-choice-title">Alumni</span>
           <span class="role-choice-badge">Graduate</span>
         </div>
-        <div class="role-choice-card" data-role="admin" onclick="selectRole('admin')">
-          <i class="ti ti-shield-lock role-choice-icon"></i>
-          <span class="role-choice-title">Admin</span>
-          <span class="role-choice-badge">Faculty/Council</span>
+        <div class="role-choice-card" data-role="teacher" onclick="selectRole('teacher')">
+          <i class="ti ti-chalkboard role-choice-icon"></i>
+          <span class="role-choice-title">Teacher</span>
+          <span class="role-choice-badge">Faculty</span>
         </div>
         <div class="role-choice-card" data-role="guest" onclick="selectRole('guest')">
           <i class="ti ti-ticket role-choice-icon"></i>
@@ -563,28 +563,25 @@
         </div>
       </div>
 
-      <!-- DYNAMIC SECTION: ADMIN -->
-      <div id="section-admin" class="role-specific-container" style="display: none;">
-        <div class="role-banner-header" style="color: var(--color-navy);">
-          <i class="ti ti-shield-lock"></i>
-          <span>Institutional Administration Verification</span>
+      <!-- DYNAMIC SECTION: TEACHER -->
+      <div id="section-teacher" class="role-specific-container" style="display: none;">
+        <div class="role-banner-header" style="color: var(--color-petrol);">
+          <i class="ti ti-chalkboard"></i>
+          <span>Faculty & Instructor Profile</span>
         </div>
         <div class="form-row">
           <div class="form-group" style="margin-bottom: 0;">
-            <label class="field-label" for="reg-admin-branch">Administrative Branch</label>
+            <label class="field-label" for="reg-teacher-dept">Department</label>
             <div class="input-wrap">
-              <i class="ti ti-users input-icon"></i>
-              <select id="reg-admin-branch" class="form-input" style="padding-left: 40px;">
-                <option value="academician">Academician (Faculty / Dept Head)</option>
-                <option value="representer_student">Representer Student (Council Head)</option>
-              </select>
+              <i class="ti ti-building-bank input-icon"></i>
+              <input type="text" id="reg-teacher-dept" class="form-input" value="Management Information Systems" placeholder="e.g. Management Information Systems" />
             </div>
           </div>
           <div class="form-group" style="margin-bottom: 0;">
-            <label class="field-label" for="reg-admin-key">Institutional Master Key *</label>
+            <label class="field-label" for="reg-teacher-title">Academic Title</label>
             <div class="input-wrap">
-              <i class="ti ti-lock-access input-icon"></i>
-              <input type="password" id="reg-admin-key" class="form-input" placeholder="Enter master setup key" />
+              <i class="ti ti-certificate input-icon"></i>
+              <input type="text" id="reg-teacher-title" class="form-input" placeholder="e.g. Assoc. Prof. / Lecturer" />
             </div>
           </div>
         </div>
@@ -642,7 +639,7 @@
       document.getElementById('section-student').style.display = (role === 'student') ? 'block' : 'none';
       document.getElementById('section-alumni').style.display = (role === 'alumni') ? 'block' : 'none';
       document.getElementById('section-guest').style.display = (role === 'guest') ? 'block' : 'none';
-      document.getElementById('section-admin').style.display = (role === 'admin') ? 'block' : 'none';
+      document.getElementById('section-teacher').style.display = (role === 'teacher') ? 'block' : 'none';
     }
 
     function showToast(message, isError = false) {
@@ -715,14 +712,9 @@
         }
         payload.invitationCode = code;
         payload.affiliation = document.getElementById('reg-guest-affiliation').value.trim();
-      } else if (currentSelectedRole === 'admin') {
-        const masterKey = document.getElementById('reg-admin-key').value.trim();
-        if (!masterKey) {
-          showToast('Master admin key is required.', true);
-          return;
-        }
-        payload.masterKey = masterKey;
-        payload.adminBranch = document.getElementById('reg-admin-branch').value;
+      } else if (currentSelectedRole === 'teacher') {
+        payload.department = document.getElementById('reg-teacher-dept').value.trim() || 'Management Information Systems';
+        payload.jobTitle = document.getElementById('reg-teacher-title').value.trim() || 'Faculty Instructor';
       }
 
       if (recaptchaEnabled) {

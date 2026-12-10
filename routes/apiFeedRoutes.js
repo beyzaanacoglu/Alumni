@@ -31,11 +31,25 @@ async function handleApiFeedRoutes(req, res, pathWithoutPrefix) {
     return true;
   }
 
+  // DELETE /api/feed/:id/comments/:commentId
+  const delCommentMatch = pathWithoutPrefix.match(/^\/api\/feed\/([^\/]+)\/comments\/([^\/]+)$/i);
+  if (delCommentMatch && method === 'DELETE') {
+    await apiFeedController.deleteComment(req, res, delCommentMatch[1], delCommentMatch[2]);
+    return true;
+  }
+
   // POST /api/feed/:id/comments
   const commentMatch = pathWithoutPrefix.match(/^\/api\/feed\/([^\/]+)\/comments$/i);
   if (commentMatch && method === 'POST') {
     const id = commentMatch[1];
     await apiFeedController.addComment(req, res, id);
+    return true;
+  }
+
+  // DELETE /api/feed/:id
+  const delPostMatch = pathWithoutPrefix.match(/^\/api\/feed\/([^\/]+)$/i);
+  if (delPostMatch && method === 'DELETE') {
+    await apiFeedController.deletePost(req, res, delPostMatch[1]);
     return true;
   }
 

@@ -18,12 +18,48 @@ function sendForbidden(res, message = 'I know who you are, and the answer is no'
 }
 
 /**
+ * Checks whether a user has Admin privileges (Admin Teacher or Student Admin).
+ */
+function isAdminUser(user) {
+  if (!user) return false;
+  return Boolean(user.isAdmin || user.isAdminTeacher || user.role === 'admin');
+}
+
+/**
+ * Checks whether a user is a Teacher or has Admin privileges.
+ */
+function isTeacherOrAdmin(user) {
+  if (!user) return false;
+  return user.role === 'teacher' || isAdminUser(user);
+}
+
+/**
  * Checks whether req.user.role is in allowedRoles.
+ * Admins (Admin Teacher + Student Admins) can intervene everywhere when 'admin' is allowed,
+ * and can also perform teacher/student/alumni actions as full moderators.
  * Returns true if authorized; sends 403 and returns false otherwise.
  */
 function checkRole(req, res, allowedRoles = []) {
-  if (!req.user || !allowedRoles.includes(req.user.role)) {
+  if (!req.user) {
     sendForbidden(res, 'I know who you are, and the answer is no');
+    return false;
+  }
+  if (isAdminUser(req.user)) {
+    return true;
+  }
+  if (!allowedRoles.includes(req.user.role)) {
+    sendForbidden(res, 'I know who you are, and the answer is no');
+    return false;
+  }
+  return true;
+}
+
+/**
+ * Strictly requires Admin Teacher (the single head admin teacher who manages student admins).
+ */
+function requireAdminTeacher(req, res) {
+  if (!req.user || !req.user.isAdminTeacher) {
+    sendForbidden(res, 'Bu işlem sadece Admin Teacher tarafından yapılabilir.');
     return false;
   }
   return true;
@@ -41,7 +77,7 @@ function requireRole(...allowedRoles) {
 
 /**
  * Checks resource ownership ("Yours, Not Someone Else's").
- * Admins bypass ownership restrictions.
+ * Admins (Admin Teacher & Student Admins) bypass ownership restrictions.
  * Returns true if allowed; sends 403 and returns false otherwise.
  */
 function requireOwnerOrAdmin(req, res, resourceOwnerId) {
@@ -49,7 +85,7 @@ function requireOwnerOrAdmin(req, res, resourceOwnerId) {
     sendForbidden(res, 'I know who you are, and the answer is no');
     return false;
   }
-  if (req.user.role === 'admin') return true;
+  if (isAdminUser(req.user)) return true;
   if (String(req.user.id) !== String(resourceOwnerId)) {
     sendForbidden(res, 'Cannot modify a resource belonging to another member');
     return false;
@@ -59,7 +95,10 @@ function requireOwnerOrAdmin(req, res, resourceOwnerId) {
 
 module.exports = {
   sendForbidden,
+  isAdminUser,
+  isTeacherOrAdmin,
   checkRole,
+  requireAdminTeacher,
   requireRole,
   requireOwnerOrAdmin
 };

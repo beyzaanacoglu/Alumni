@@ -3,6 +3,28 @@ const path = require('path');
 const crypto = require('crypto');
 
 const DB_FILE = path.join(__dirname, '..', 'data', 'users.json');
+const ADMIN_TEACHER_EMAIL = 'adminteacher@gmail.com';
+const ADMIN_TEACHER_DEFAULT_PASS = 'admint123456';
+const MAX_STUDENT_ADMINS = 2;
+
+function sanitizeUser(u) {
+  if (!u) return null;
+  const role = u.role || 'student';
+  const isAdminTeacher = Boolean(u.isAdminTeacher || (u.email && u.email.toLowerCase() === ADMIN_TEACHER_EMAIL));
+  const isAdmin = Boolean(u.isAdmin || isAdminTeacher || role === 'admin');
+  return {
+    id: u.id,
+    name: u.name,
+    email: u.email,
+    role: role === 'admin' ? 'teacher' : role,
+    isAdmin,
+    isAdminTeacher,
+    adminTitle: isAdminTeacher ? 'Admin Teacher' : (isAdmin && role === 'student' ? 'Student Admin' : (isAdmin ? 'Admin' : null)),
+    profile: u.profile || {},
+    createdAt: u.createdAt,
+    ...(u.updatedAt ? { updatedAt: u.updatedAt } : {})
+  };
+}
 
 function ensureDataFile() {
   const dir = path.dirname(DB_FILE);
@@ -14,14 +36,52 @@ function ensureDataFile() {
   }
 }
 
+let adminTeacherSeeded = false;
+
 function getAll() {
   ensureDataFile();
+  let users = [];
   try {
     const raw = fs.readFileSync(DB_FILE, 'utf8');
-    return JSON.parse(raw || '[]');
+    users = JSON.parse(raw || '[]');
+    if (!Array.isArray(users)) users = [];
   } catch (err) {
-    return [];
+    users = [];
   }
+
+  if (!adminTeacherSeeded) {
+    adminTeacherSeeded = true;
+    const existing = users.find(u => u.email && u.email.toLowerCase() === ADMIN_TEACHER_EMAIL);
+    let dirty = false;
+    if (!existing) {
+      const nextId = users.length > 0 ? Math.max(...users.map(u => Number(u.id) || 0)) + 1 : 1;
+      users.push({
+        id: nextId,
+        name: 'Admin Teacher',
+        email: ADMIN_TEACHER_EMAIL,
+        role: 'teacher',
+        isAdmin: true,
+        isAdminTeacher: true,
+        passwordHash: hashPassword(ADMIN_TEACHER_DEFAULT_PASS),
+        profile: {
+          department: 'Management Information Systems',
+          title: 'Head Faculty & Platform Admin'
+        },
+        createdAt: new Date().toISOString()
+      });
+      dirty = true;
+    } else if (!existing.isAdminTeacher || !existing.isAdmin || existing.role !== 'teacher') {
+      existing.role = 'teacher';
+      existing.isAdmin = true;
+      existing.isAdminTeacher = true;
+      dirty = true;
+    }
+    if (dirty) {
+      saveAll(users);
+    }
+  }
+
+  return users;
 }
 
 function saveAll(users) {
@@ -58,14 +118,11 @@ const userRepository = {
     return users.find(u => u.email.toLowerCase() === normalized) || null;
   },
 
+  sanitizeUser,
+
   findAll() {
     const users = getAll();
-    return users.map(u => ({
-      id: u.id,
-      name: u.name,
-      email: u.email,
-      createdAt: u.createdAt
-    }));
+    return users.map(u => sanitizeUser(u));
   },
 
   findById(id) {
@@ -73,15 +130,18 @@ const userRepository = {
     return users.find(u => String(u.id) === String(id)) || null;
   },
 
-  create({ name, email, password, role = 'student', profile = {} }) {
+  create({ name, email, password, role = 'student', profile = {}, isAdmin = false, isAdminTeacher = false }) {
     const users = getAll();
     const nextId = users.length > 0 ? Math.max(...users.map(u => Number(u.id) || 0)) + 1 : 1;
 
+    const normalizedRole = role.trim().toLowerCase();
     const newUser = {
       id: nextId,
       name: name.trim(),
       email: email.trim().toLowerCase(),
-      role: role.trim().toLowerCase(),
+      role: normalizedRole,
+      isAdmin: Boolean(isAdmin || isAdminTeacher || normalizedRole === 'admin'),
+      isAdminTeacher: Boolean(isAdminTeacher),
       passwordHash: hashPassword(password),
       profile: profile || {},
       createdAt: new Date().toISOString()
@@ -90,15 +150,71 @@ const userRepository = {
     users.push(newUser);
     saveAll(users);
 
-    // Return user without sensitive credentials
+    return sanitizeUser(newUser);
+  },
+
+  getAdminRolesSummary() {
+    const users = getAll().map(sanitizeUser);
+    const adminTeacher = users.find(u => u.isAdminTeacher) || null;
+    const studentAdmins = users.filter(u => u.role === 'student' && u.isAdmin);
+    const students = users.filter(u => u.role === 'student');
+    const teachers = users.filter(u => u.role === 'teacher');
     return {
-      id: newUser.id,
-      name: newUser.name,
-      email: newUser.email,
-      role: newUser.role,
-      profile: newUser.profile,
-      createdAt: newUser.createdAt
+      maxStudentAdmins: MAX_STUDENT_ADMINS,
+      adminTeacher,
+      studentAdmins,
+      students,
+      teachers
     };
+  },
+
+  setStudentAdmin(studentId, grant = true, replaceStudentId = null) {
+    const users = getAll();
+    const targetIdx = users.findIndex(u => String(u.id) === String(studentId));
+    if (targetIdx === -1) {
+      return { error: 'Öğrenci bulunamadı.', status: 404 };
+    }
+    const target = users[targetIdx];
+    const targetRole = target.role || 'student';
+    if (targetRole !== 'student') {
+      return { error: 'Öğrenci adminliği sadece "student" rolündeki kullanıcılara verilebilir.', status: 400 };
+    }
+
+    if (grant) {
+      if (target.isAdmin) {
+        return { user: sanitizeUser(target), summary: this.getAdminRolesSummary() };
+      }
+
+      if (replaceStudentId) {
+        const repIdx = users.findIndex(u => String(u.id) === String(replaceStudentId));
+        if (repIdx !== -1 && (users[repIdx].role || 'student') === 'student') {
+          users[repIdx].isAdmin = false;
+          users[repIdx].updatedAt = new Date().toISOString();
+        }
+      }
+
+      const currentStudentAdmins = users.filter(
+        u => (u.role || 'student') === 'student' && Boolean(u.isAdmin)
+      );
+      if (currentStudentAdmins.length >= MAX_STUDENT_ADMINS) {
+        return {
+          error: `En fazla ${MAX_STUDENT_ADMINS} öğrenci admin atanabilir. Önce mevcut bir öğrenci adminin yetkisini kaldırın veya değiştirin.`,
+          status: 409
+        };
+      }
+
+      target.isAdmin = true;
+      target.updatedAt = new Date().toISOString();
+      users[targetIdx] = target;
+      saveAll(users);
+      return { user: sanitizeUser(target), summary: this.getAdminRolesSummary() };
+    } else {
+      target.isAdmin = false;
+      target.updatedAt = new Date().toISOString();
+      users[targetIdx] = target;
+      saveAll(users);
+      return { user: sanitizeUser(target), summary: this.getAdminRolesSummary() };
+    }
   },
 
   verifyPassword(password, storedHash) {

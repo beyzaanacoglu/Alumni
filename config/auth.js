@@ -33,7 +33,9 @@ function signToken(user, expiresInMs = SESSION_MAX_AGE_SEC * 1000) {
     id: user.id,
     name: user.name,
     email: user.email,
-    role: user.role || 'student',
+    role: user.role === 'admin' ? 'teacher' : (user.role || 'student'),
+    isAdmin: Boolean(user.isAdmin || user.isAdminTeacher || user.role === 'admin'),
+    isAdminTeacher: Boolean(user.isAdminTeacher),
     exp: Date.now() + expiresInMs
   };
   const payloadB64 = Buffer.from(JSON.stringify(payload)).toString('base64url');

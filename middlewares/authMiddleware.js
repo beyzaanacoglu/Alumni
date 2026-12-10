@@ -1,4 +1,35 @@
 const { verifyToken, extractTokenFromRequest } = require('../config/auth');
+const userRepository = require('../repositories/userRepository');
+
+function hydrateUserFromPayload(payload) {
+  const dbUser = userRepository.findById(payload.id);
+  if (dbUser) {
+    const safe = userRepository.sanitizeUser(dbUser);
+    return {
+      id: safe.id,
+      name: safe.name,
+      email: safe.email,
+      role: safe.role,
+      isAdmin: safe.isAdmin,
+      isAdminTeacher: safe.isAdminTeacher,
+      adminTitle: safe.adminTitle,
+      profile: safe.profile || {}
+    };
+  }
+  const role = payload.role === 'admin' ? 'teacher' : (payload.role || 'student');
+  const isAdminTeacher = Boolean(payload.isAdminTeacher);
+  const isAdmin = Boolean(payload.isAdmin || isAdminTeacher || payload.role === 'admin');
+  return {
+    id: payload.id,
+    name: payload.name,
+    email: payload.email,
+    role,
+    isAdmin,
+    isAdminTeacher,
+    adminTitle: isAdminTeacher ? 'Admin Teacher' : (isAdmin && role === 'student' ? 'Student Admin' : (isAdmin ? 'Admin' : null)),
+    profile: {}
+  };
+}
 
 /**
  * Prevents browser caching / bfcache of protected pages so pressing Back after logout

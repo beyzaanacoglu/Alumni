@@ -8,6 +8,7 @@ const { handleAnnouncementRoutes } = require('./routes/announcementRoutes');
 const { handleApiAlumniRoutes } = require('./routes/apiAlumniRoutes');
 const { handleApiJobPostingRoutes } = require('./routes/apiJobPostingRoutes');
 const { handleApiFeedRoutes } = require('./routes/apiFeedRoutes');
+const { handleApiChatRoutes } = require('./routes/apiChatRoutes');
 const { handleApiExternalServicesRoutes } = require('./routes/apiExternalServicesRoutes');
 const { initDb, pool } = require('./config/db');
 const requestLogger = require('./middlewares/requestLogger');
@@ -120,6 +121,10 @@ async function requestHandler(req, res) {
     // 3d. API Feed Routes (/api/feed...)
     const isApiFeedHandled = await handleApiFeedRoutes(req, res, pathWithoutPrefix);
     if (isApiFeedHandled) return;
+
+    // 3e. API Chat Routes (/api/chat...)
+    const isApiChatHandled = await handleApiChatRoutes(req, res, pathWithoutPrefix);
+    if (isApiChatHandled) return;
 
     // 4. View Announcement Routes (/announcements...) - Protected Page
     if (lowerPath === '/announcements' || lowerPath.startsWith('/announcements/')) {
@@ -276,6 +281,18 @@ async function requestHandler(req, res) {
         return res.end(htmlContent);
       }
       return sendText(res, 404, 'Jobs page not found.');
+    }
+
+    // 5b. GET /chat or /chat.html (LinkedIn-style 1-on-1 Direct Messaging - Protected)
+    if (pathWithoutPrefix.toLowerCase() === '/chat' || pathWithoutPrefix.toLowerCase() === '/chat.html') {
+      if (!requirePageAuth(req, res)) return;
+      const htmlPath = path.join(__dirname, 'public', 'chat.html');
+      if (fs.existsSync(htmlPath)) {
+        const htmlContent = fs.readFileSync(htmlPath, 'utf8');
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+        return res.end(htmlContent);
+      }
+      return sendText(res, 404, 'Chat page not found.');
     }
 
     // 6. GET /about (About Page - Protected)

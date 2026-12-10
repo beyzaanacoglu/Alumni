@@ -54,5 +54,16 @@
       "yearOfStudy": "3rd Year"
     },
     "createdAt": "2026-12-02T21:48:15.615Z"
+  },
+  {
+    "id": 6,
+    "name": "elif kartal",
+    "email": "elif@gmail.com",
+    "role": "admin",
+    "passwordHash": "ad1668c9800b3e06404c09e86ef3cf17:c47f2985a8a88380c14362a16c5b4d8448f382eb513112b88cef198dcc5499430dd087e6f84efef2c84869f0ef18f6050f6ccbf0d1e138d565a78240dc7f4902",
+    "profile": {
+      "adminBranch": "Academician (Faculty)"
+    },
+    "createdAt": "2026-12-02T23:40:21.838Z"
   }
 ]

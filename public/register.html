@@ -1133,7 +1133,7 @@
             localStorage.setItem('bufu_user', JSON.stringify(data.user));
           }
           setTimeout(() => {
-            window.location.href = base || '/Alumni';
+            window.location.href = `${base}/portal.html`;
           }, 1400);
         } else {
           if (recaptchaEnabled && window.grecaptcha) window.grecaptcha.reset();

@@ -140,9 +140,8 @@ async function requestHandler(req, res) {
 
   // 3. General GET Routes
   if (req.method === 'GET') {
-    // 1. Ana Sayfa (Login-First Auth Guard + No-Cache)
+    // 1. Ana Sayfa (Public Immersive Scroll Landing Page)
     if (pathWithoutPrefix === '/' || pathWithoutPrefix === '/index.html') {
-      if (!requirePageAuth(req, res)) return;
       const htmlPath = path.join(__dirname, 'public', 'index.html');
       if (fs.existsSync(htmlPath)) {
         const htmlContent = fs.readFileSync(htmlPath, 'utf8');
@@ -150,6 +149,18 @@ async function requestHandler(req, res) {
         return res.end(htmlContent);
       }
       return sendText(res, 200, 'ok');
+    }
+
+    // 1p. Community Portal Dashboard (Protected Page)
+    if (pathWithoutPrefix.toLowerCase() === '/portal' || pathWithoutPrefix.toLowerCase() === '/portal.html') {
+      if (!requirePageAuth(req, res)) return;
+      const htmlPath = path.join(__dirname, 'public', 'portal.html');
+      if (fs.existsSync(htmlPath)) {
+        const htmlContent = fs.readFileSync(htmlPath, 'utf8');
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+        return res.end(htmlContent);
+      }
+      return sendText(res, 404, 'Portal page not found.');
     }
 
     // 1a. Logout Page (sunucu tarafında token'ı iptal et + cookie temizle)
@@ -168,10 +179,10 @@ async function requestHandler(req, res) {
       return res.end();
     }
 
-    // 1b. Register Page (zaten giriş yaptıysa /Alumni'ye yönlendir)
+    // 1b. Register Page (zaten giriş yaptıysa /Alumni/portal.html'e yönlendir)
     if (pathWithoutPrefix.toLowerCase() === '/register' || pathWithoutPrefix.toLowerCase() === '/register.html') {
       if (verifyToken(extractTokenFromRequest(req))) {
-        res.writeHead(302, { Location: '/Alumni' });
+        res.writeHead(302, { Location: '/Alumni/portal.html' });
         return res.end();
       }
       setNoCacheHeaders(res);
@@ -184,10 +195,10 @@ async function requestHandler(req, res) {
       return sendText(res, 404, 'Register page not found.');
     }
 
-    // 1c. Login Page (zaten giriş yaptıysa /Alumni'ye yönlendir)
+    // 1c. Login Page (zaten giriş yaptıysa /Alumni/portal.html'e yönlendir)
     if (pathWithoutPrefix.toLowerCase() === '/login' || pathWithoutPrefix.toLowerCase() === '/login.html') {
       if (verifyToken(extractTokenFromRequest(req))) {
-        res.writeHead(302, { Location: '/Alumni' });
+        res.writeHead(302, { Location: '/Alumni/portal.html' });
         return res.end();
       }
       setNoCacheHeaders(res);

@@ -625,11 +625,11 @@
       const rawNext = new URLSearchParams(window.location.search).get('next');
       if (rawNext) {
         const decoded = decodeURIComponent(rawNext);
-        if (decoded.startsWith('/') && !decoded.startsWith('//') && !decoded.toLowerCase().includes('/login')) {
+        if (decoded.startsWith('/') && !decoded.startsWith('//') && !decoded.toLowerCase().includes('/login') && decoded !== '/') {
           return decoded;
         }
       }
-      return BASE || '/Alumni';
+      return `${BASE}/portal.html`;
     }
 
     async function login() {

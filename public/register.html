@@ -3,281 +3,521 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Create Account • By Us, For Us Alumni Portal</title>
+  <title>Create Account — By Us, For Us Alumni Portal</title>
 
-  <!-- Typography: Montserrat & Righteous (3D Display) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Righteous&display=swap" rel="stylesheet">
+  <!-- Typography: Montserrat & Righteous (brand.md) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700&family=Righteous&display=swap" rel="stylesheet" />
 
   <!-- Tabler Icons Webfont -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
 
   <style>
     :root {
-      --color-canvas: #f8fafc;
-      --color-white: #ffffff;
-      --color-sky-light: #e0f2fe;
-      --color-sky-accent: #38bdf8;
-      --color-mint-light: #d1fae5;
-      --color-mint-primary: #10b981;
-      --color-mint-badge: #a7f3d0;
+      --pure-white: #ffffff;
+      --off-white: #f8fafc;
+      --soft-sky: #e0f2fe;
+      --clear-sky: #38bdf8;
+      --fresh-mint: #a7f3d0;
+      --vibrant-mint: #10b981;
+      --deep-petrol: #0f766e;
+      --dark-teal: #115e59;
+      --petrol-soft: #f0fdfa;
+      --heritage-navy: #0f172a;
+      --midnight-navy: #1e293b;
+      --muted-slate: #64748b;
+      --border-subtle: rgba(100, 116, 139, 0.24);
+      --hud-line: rgba(15, 118, 110, 0.2);
 
-      --color-petrol: #0f766e;
-      --color-petrol-hover: #115e59;
-      --color-petrol-light: #f0fdfa;
-      --color-navy: #0f172a;
-      --color-navy-muted: #1e293b;
-      --color-slate-body: #334155;
-      --color-slate-muted: #64748b;
-      --color-slate-border: #e2e8f0;
-
-      --glass-bg: rgba(255, 255, 255, 0.92);
-      --glass-border: rgba(255, 255, 255, 0.95);
-      --glass-shadow: 0 16px 36px -8px rgba(15, 23, 42, 0.08), 0 6px 16px -4px rgba(15, 118, 110, 0.05);
-
-      --font-main: 'Montserrat', system-ui, -apple-system, sans-serif;
+      --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-display: 'Righteous', 'Montserrat', sans-serif;
+
+      --gutter-x: clamp(20px, 4vw, 56px);
+      --gutter-y: clamp(18px, 3vh, 34px);
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: var(--font-main);
     }
 
+    html,
     body {
-      background-color: var(--color-canvas);
-      color: var(--color-navy-muted);
+      width: 100%;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 32px 16px;
-      position: relative;
+      background-color: var(--off-white);
+      color: var(--heritage-navy);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
     }
 
-    /* Ambient Background Glows */
-    .ambient-glow {
+    button,
+    input,
+    select,
+    a {
+      font-family: inherit;
+    }
+
+    /* Fullscreen Heritage Blueprint Canvas */
+    #heritage-bg {
       position: fixed;
-      border-radius: 50%;
-      filter: blur(140px);
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
       pointer-events: none;
-      z-index: 0;
-      opacity: 0.6;
     }
-    .ambient-glow-1 {
-      top: -100px;
-      left: -80px;
-      width: 500px;
-      height: 500px;
-      background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+
+    /* Subtle Film Grain */
+    .film-grain {
+      position: fixed;
+      inset: -10%;
+      width: 120%;
+      height: 120%;
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
-    .ambient-glow-2 {
-      bottom: -100px;
-      right: -80px;
-      width: 520px;
-      height: 520px;
-      background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+
+    /* Architectural Frame Hairlines */
+    .frame-lines {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .frame-line {
+      position: absolute;
+      left: var(--gutter-x);
+      right: var(--gutter-x);
+      height: 1px;
+      background: var(--hud-line);
+    }
+
+    .frame-line--top {
+      top: calc(var(--gutter-y) + 46px);
+    }
+
+    .frame-line--bottom {
+      bottom: calc(var(--gutter-y) + 42px);
+    }
+
+    /* Top Minimal Header */
+    .hud-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--gutter-y) var(--gutter-x) 14px;
+      background: linear-gradient(180deg, rgba(248, 250, 252, 0.86) 0%, rgba(248, 250, 252, 0) 100%);
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--heritage-navy);
+    }
+
+    .brand-mark__square {
+      width: 9px;
+      height: 9px;
+      background: var(--deep-petrol);
+      transition: transform 0.3s ease;
+    }
+
+    .brand-mark:hover .brand-mark__square {
+      transform: rotate(45deg);
+    }
+
+    .brand-mark__text {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark__code {
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      padding: 2px 6px;
+      border-left: 2px solid var(--deep-petrol);
+      color: var(--deep-petrol);
+    }
+
+    .hud-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .hud-nav__link {
+      text-decoration: none;
+      color: rgba(15, 23, 42, 0.72);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 6px 2px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .hud-nav__link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--deep-petrol);
+      transition: width 0.3s ease;
+    }
+
+    .hud-nav__link:hover {
+      color: var(--heritage-navy);
+    }
+
+    .hud-nav__link:hover::after {
+      width: 100%;
     }
 
     /* Toast Notification */
     #toast-container {
       position: fixed;
-      top: 24px;
-      right: 24px;
-      z-index: 1000;
+      top: calc(var(--gutter-y) + 60px);
+      right: var(--gutter-x);
+      z-index: 60;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
+
     .toast-msg {
-      background: #ffffff;
-      border: 1px solid var(--color-slate-border);
-      border-left: 5px solid var(--color-petrol);
-      border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-      padding: 14px 20px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--color-navy);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(224, 242, 254, 0.95);
+      border-left: 4px solid var(--deep-petrol);
+      border-radius: 8px;
+      box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.12);
+      padding: 13px 18px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--heritage-navy);
       display: flex;
       align-items: center;
       gap: 10px;
       animation: toastSlide 0.25s ease-out;
     }
+
     @keyframes toastSlide {
-      from { transform: translateX(40px); opacity: 0; }
+      from { transform: translateX(30px); opacity: 0; }
       to { transform: translateX(0); opacity: 1; }
     }
 
-    /* Container Card */
-    .register-card {
+    /* Main Split Stage */
+    .register-stage {
       position: relative;
-      z-index: 10;
-      background: var(--glass-bg);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--glass-border);
-      border-radius: 24px;
-      box-shadow: var(--glass-shadow);
-      width: 100%;
-      max-width: 640px;
-      padding: 40px;
-      margin-bottom: 24px;
+      z-index: 20;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(var(--gutter-y) + 84px) var(--gutter-x) calc(var(--gutter-y) + 74px);
     }
 
-    .brand-header {
+    .register-grid {
+      width: 100%;
+      max-width: 1180px;
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      align-items: start;
+      gap: clamp(32px, 5vw, 72px);
+    }
+
+    /* Left Editorial Brand Column */
+    .editorial-col {
+      position: sticky;
+      top: calc(var(--gutter-y) + 92px);
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      margin-bottom: 28px;
-    }
-    .brand-emblem {
-      width: 52px;
-      height: 52px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #0f766e 0%, #10b981 50%, #38bdf8 100%);
-      padding: 2.5px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 12px;
-      box-shadow: 0 8px 20px -2px rgba(15, 118, 110, 0.35);
-    }
-    .brand-emblem-inner {
-      width: 100%;
-      height: 100%;
-      background: #ffffff;
-      border-radius: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--color-petrol);
-      font-size: 1.6rem;
+      align-items: flex-start;
+      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .brand-title {
-      font-family: var(--font-display);
-      font-size: 1.6rem;
-      color: var(--color-petrol);
-      letter-spacing: 0.03em;
-    }
-    .brand-subtitle {
-      font-size: 0.88rem;
-      color: var(--color-slate-muted);
-      margin-top: 4px;
-    }
-
-    /* Role Pill Selector */
-    .role-section-label {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--color-navy);
+    .sharp-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 10px;
+      padding: 7px 13px;
+      border-radius: 0;
+      color: var(--deep-petrol);
+      background: rgba(255, 255, 255, 0.84);
+      border-left: 4px solid var(--deep-petrol);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.06);
+      margin-bottom: 22px;
+    }
+
+    .editorial-heading {
+      font-size: clamp(2rem, 3.8vw, 3.35rem);
+      font-weight: 300;
+      line-height: 1.14;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--heritage-navy);
+    }
+
+    .font-display-3d {
       display: block;
+      margin-top: 6px;
+      font-family: var(--font-display);
+      letter-spacing: 0.06em;
+      color: var(--deep-petrol);
+      text-shadow:
+        1px 1px 0px #a7f3d0,
+        2px 2px 0px #0f766e,
+        3px 3px 0px #0f172a,
+        4px 6px 14px rgba(15, 23, 42, 0.12);
+    }
+
+    .editorial-divider {
+      width: 72px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--deep-petrol), var(--clear-sky), transparent);
+      margin: 22px 0 18px;
+    }
+
+    .editorial-copy {
+      font-size: 0.92rem;
+      font-weight: 400;
+      line-height: 1.8;
+      color: var(--midnight-navy);
+      max-width: 410px;
+      margin-bottom: 26px;
+    }
+
+    .editorial-pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 390px;
+    }
+
+    .pillar-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-left: 3px solid var(--deep-petrol);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--midnight-navy);
+      letter-spacing: 0.04em;
+    }
+
+    .pillar-item i {
+      color: var(--deep-petrol);
+      font-size: 1.05rem;
+    }
+
+    /* Right Glassmorphism Registration Card */
+    .register-card {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      padding: clamp(24px, 3vw, 36px);
+      box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.08), 0 6px 16px -6px rgba(15, 118, 110, 0.06);
+      animation: fadeUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(15, 118, 110, 0.12);
+    }
+
+    .sharp-tag {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 5px 9px;
+      border-radius: 0;
+      color: var(--deep-petrol);
+      background: rgba(224, 242, 254, 0.82);
+      border-left: 3px solid var(--deep-petrol);
+    }
+
+    .diamond-icon {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      color: var(--deep-petrol);
+    }
+
+    .diamond-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* Role Selector */
+    .role-section-label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--midnight-navy);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-bottom: 10px;
     }
 
     .role-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
+
     .role-choice-card {
-      border: 1.5px solid var(--color-slate-border);
-      background: #ffffff;
-      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 10px;
       padding: 12px 8px;
       text-align: center;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.22s ease;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
+
     .role-choice-card:hover {
-      border-color: var(--color-mint-primary);
+      border-color: var(--clear-sky);
       transform: translateY(-2px);
     }
+
     .role-choice-card.active {
-      border-color: var(--color-petrol);
-      background: var(--color-petrol-light);
-      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.15);
+      border-color: var(--deep-petrol);
+      border-bottom: 3px solid var(--deep-petrol);
+      background: var(--petrol-soft);
+      box-shadow: 0 6px 16px -6px rgba(15, 118, 110, 0.18);
     }
+
     .role-choice-icon {
-      font-size: 1.4rem;
-      color: var(--color-petrol);
+      font-size: 1.3rem;
+      color: var(--deep-petrol);
     }
+
     .role-choice-title {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--color-navy);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--heritage-navy);
     }
+
     .role-choice-badge {
-      font-size: 0.65rem;
-      color: var(--color-slate-muted);
+      font-size: 0.64rem;
+      color: var(--muted-slate);
     }
 
     /* Form Fields */
     .form-group {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
+
     .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
     }
+
     label.field-label {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.68rem;
       font-weight: 600;
-      color: var(--color-slate-body);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--midnight-navy);
       margin-bottom: 6px;
     }
+
     .input-wrap {
       position: relative;
     }
+
     .input-wrap i.input-icon {
       position: absolute;
-      left: 14px;
+      left: 13px;
       top: 50%;
       transform: translateY(-50%);
-      color: var(--color-slate-muted);
-      font-size: 1.1rem;
+      color: var(--muted-slate);
+      font-size: 1.05rem;
+      pointer-events: none;
     }
+
     .form-input {
       width: 100%;
-      padding: 11px 14px 11px 40px;
-      background: #ffffff;
-      border: 1.5px solid var(--color-slate-border);
-      border-radius: 12px;
+      padding: 11px 13px 11px 38px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
       font-size: 0.88rem;
-      color: var(--color-navy);
+      color: var(--heritage-navy);
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
+
+    .form-input::placeholder {
+      color: rgba(100, 116, 139, 0.6);
+    }
+
     .form-input:focus {
-      border-color: var(--color-petrol);
+      border-color: var(--deep-petrol);
       box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
     }
 
-    /* Dynamic Role Container */
+    /* Dynamic Role Section */
     .role-specific-container {
-      background: #ffffff;
-      border: 1.5px solid var(--color-slate-border);
-      border-radius: 16px;
+      background: rgba(248, 250, 252, 0.82);
+      border: 1px solid rgba(15, 118, 110, 0.16);
+      border-left: 3px solid var(--deep-petrol);
+      border-radius: 10px;
       padding: 18px;
-      margin-bottom: 22px;
-      animation: fadeIn 0.3s ease;
+      margin-bottom: 20px;
+      animation: fadeIn 0.28s ease;
     }
+
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(-4px); }
       to { opacity: 1; transform: translateY(0); }
@@ -287,324 +527,468 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--color-petrol);
-      margin-bottom: 12px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--deep-petrol);
+      margin-bottom: 14px;
       padding-bottom: 8px;
-      border-bottom: 1px dashed var(--color-slate-border);
+      border-bottom: 1px solid rgba(15, 118, 110, 0.12);
     }
 
-    /* Guest Note */
     .guest-alert-box {
       background: #fffbeb;
       border: 1px solid #fde68a;
-      border-radius: 10px;
-      padding: 10px 14px;
+      border-left: 3px solid #d97706;
+      border-radius: 6px;
+      padding: 10px 12px;
       font-size: 0.78rem;
       color: #92400e;
-      margin-bottom: 12px;
+      line-height: 1.5;
+      margin-bottom: 14px;
       display: flex;
       align-items: flex-start;
       gap: 8px;
     }
 
-    /* Toggle switch for mentorship */
     .toggle-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 4px;
-    }
-    .toggle-label {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--color-navy);
-    }
-    .toggle-sub {
-      font-size: 0.72rem;
-      color: var(--color-slate-muted);
+      gap: 12px;
+      padding-top: 6px;
     }
 
-    /* Submit Button */
+    .toggle-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--heritage-navy);
+    }
+
+    .toggle-sub {
+      font-size: 0.72rem;
+      color: var(--muted-slate);
+      margin-top: 2px;
+    }
+
+    /* Submit Button (brand.md Primary CTA) */
     .btn-submit {
       width: 100%;
-      background: linear-gradient(135deg, var(--color-petrol) 0%, var(--color-mint-primary) 100%);
-      color: #ffffff;
-      border: none;
+      background: var(--deep-petrol);
+      color: var(--pure-white);
+      border: 1px solid var(--dark-teal);
       padding: 13px 20px;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      font-weight: 700;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.25);
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-submit:hover {
+      background: var(--dark-teal);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px -6px rgba(15, 118, 110, 0.35);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.72;
+      cursor: wait;
+      transform: none;
+    }
+
+    .footer-links {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(15, 118, 110, 0.1);
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted-slate);
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
     }
-    .btn-submit:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(15, 118, 110, 0.35);
-    }
 
-    .footer-links {
-      margin-top: 20px;
-      text-align: center;
-      font-size: 0.84rem;
-      color: var(--color-slate-muted);
-    }
     .footer-links a {
-      color: var(--color-petrol);
+      color: var(--deep-petrol);
       text-decoration: none;
       font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.25s ease;
     }
+
     .footer-links a:hover {
-      text-decoration: underline;
+      color: var(--heritage-navy);
+    }
+
+    /* Bottom Minimal Footer */
+    .hud-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px var(--gutter-x) var(--gutter-y);
+      font-size: 0.64rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(15, 23, 42, 0.56);
+      pointer-events: none;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 960px) {
+      .register-grid {
+        grid-template-columns: 1fr;
+        max-width: 640px;
+        gap: 28px;
+      }
+
+      .editorial-col {
+        position: static;
+      }
+
+      .editorial-pillars {
+        display: none;
+      }
+
+      .hud-footer {
+        position: static;
+        padding: 16px var(--gutter-x) 24px;
+      }
+
+      .frame-line--bottom {
+        display: none;
+      }
     }
 
     @media (max-width: 600px) {
       .register-card {
-        padding: 24px 20px;
+        padding: 22px 18px;
       }
+
       .role-grid {
         grid-template-columns: 1fr 1fr;
       }
+
       .form-row {
         grid-template-columns: 1fr;
         gap: 0;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .editorial-col,
+      .register-card {
+        animation: none;
+      }
+    }
   </style>
 </head>
 <body>
-  <!-- Ambient Atmosphere -->
-  <div class="ambient-glow ambient-glow-1"></div>
-  <div class="ambient-glow ambient-glow-2"></div>
+  <canvas id="heritage-bg" aria-hidden="true"></canvas>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <div class="frame-lines" aria-hidden="true">
+    <span class="frame-line frame-line--top"></span>
+    <span class="frame-line frame-line--bottom"></span>
+  </div>
+
+  <!-- Top Minimal Header -->
+  <header class="hud-header" role="banner">
+    <a id="home-link" href="/Alumni" class="brand-mark" aria-label="By Us, For Us Home">
+      <span class="brand-mark__square" aria-hidden="true"></span>
+      <span class="brand-mark__text">BY US, FOR US</span>
+      <span class="brand-mark__code">BUFU</span>
+    </a>
+
+    <nav class="hud-nav" aria-label="Authentication navigation">
+      <a id="nav-signin-link" href="/Alumni/login" class="hud-nav__link">Sign In</a>
+    </nav>
+  </header>
 
   <!-- Toast notifications -->
-  <div id="toast-container"></div>
+  <div id="toast-container" aria-live="polite"></div>
 
-  <main class="register-card">
-    <div class="brand-header">
-      <div class="brand-emblem">
-        <div class="brand-emblem-inner">
-          <i class="ti ti-sparkles"></i>
-        </div>
-      </div>
-      <h1 class="brand-title">BY US ✦ FOR US</h1>
-      <p class="brand-subtitle">Join the Alumni, Student & Academic Empowerment Network</p>
-    </div>
+  <main class="register-stage">
+    <div class="register-grid">
+      <!-- Left Editorial Column -->
+      <section class="editorial-col" aria-label="Community Overview">
+        <span class="sharp-badge">ALUMNI &amp; ACADEMY ECOSYSTEM</span>
+        <h1 class="editorial-heading">
+          BY US, FOR US
+          <span class="font-display-3d">JOIN THE NETWORK</span>
+        </h1>
+        <div class="editorial-divider" aria-hidden="true"></div>
+        <p class="editorial-copy">
+          Rooted in the past, empowering the future together. Create your account to connect with alumni mentors, faculty members, and fellow students.
+        </p>
 
-    <form id="register-form" onsubmit="handleRegisterSubmit(event)">
-      <!-- Role Selection -->
-      <label class="role-section-label">Select Your Community Role</label>
-      <div class="role-grid">
-        <div class="role-choice-card active" data-role="student" onclick="selectRole('student')">
-          <i class="ti ti-school role-choice-icon"></i>
-          <span class="role-choice-title">Student</span>
-          <span class="role-choice-badge">Enrolled</span>
-        </div>
-        <div class="role-choice-card" data-role="alumni" onclick="selectRole('alumni')">
-          <i class="ti ti-award role-choice-icon"></i>
-          <span class="role-choice-title">Alumni</span>
-          <span class="role-choice-badge">Graduate</span>
-        </div>
-        <div class="role-choice-card" data-role="teacher" onclick="selectRole('teacher')">
-          <i class="ti ti-chalkboard role-choice-icon"></i>
-          <span class="role-choice-title">Teacher</span>
-          <span class="role-choice-badge">Faculty</span>
-        </div>
-        <div class="role-choice-card" data-role="guest" onclick="selectRole('guest')">
-          <i class="ti ti-ticket role-choice-icon"></i>
-          <span class="role-choice-title">Guest</span>
-          <span class="role-choice-badge">Invite Only</span>
-        </div>
-      </div>
-
-      <!-- Core Inputs -->
-      <div class="form-row">
-        <div class="form-group">
-          <label class="field-label" for="reg-name">Full Name *</label>
-          <div class="input-wrap">
-            <i class="ti ti-user input-icon"></i>
-            <input type="text" id="reg-name" class="form-input" placeholder="e.g. Ahmet Yılmaz" required />
+        <div class="editorial-pillars">
+          <div class="pillar-item">
+            <i class="ti ti-compass"></i>
+            <span>1-on-1 Alumni Mentorship &amp; Career Guidance</span>
+          </div>
+          <div class="pillar-item">
+            <i class="ti ti-book-2"></i>
+            <span>Academic Announcements &amp; Classroom Projects</span>
+          </div>
+          <div class="pillar-item">
+            <i class="ti ti-world"></i>
+            <span>Global Alumni Chapters &amp; Job Opportunities</span>
           </div>
         </div>
-        <div class="form-group">
-          <label class="field-label" for="reg-email">Email Address *</label>
-          <div class="input-wrap">
-            <i class="ti ti-mail input-icon"></i>
-            <input type="email" id="reg-email" class="form-input" placeholder="name@domain.edu" required />
-          </div>
-        </div>
-      </div>
+      </section>
 
-      <div class="form-row">
-        <div class="form-group">
-          <label class="field-label" for="reg-password">Password (min 6 chars) *</label>
-          <div class="input-wrap">
-            <i class="ti ti-lock input-icon"></i>
-            <input type="password" id="reg-password" class="form-input" placeholder="••••••••" required />
-          </div>
+      <!-- Right Glassmorphism Registration Card -->
+      <section class="register-card" aria-label="Create Account Form">
+        <div class="card-top">
+          <span class="sharp-tag">COMMUNITY REGISTRATION</span>
+          <span class="diamond-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l9 9l-9 9l-9 -9z" />
+              <path d="M12 8v8" />
+              <path d="M8 12h8" />
+            </svg>
+          </span>
         </div>
-        <div class="form-group">
-          <label class="field-label" for="reg-confirm-password">Confirm Password *</label>
-          <div class="input-wrap">
-            <i class="ti ti-shield-check input-icon"></i>
-            <input type="password" id="reg-confirm-password" class="form-input" placeholder="••••••••" required />
-          </div>
-        </div>
-      </div>
 
-      <!-- DYNAMIC SECTION: STUDENT -->
-      <div id="section-student" class="role-specific-container">
-        <div class="role-banner-header">
-          <i class="ti ti-school"></i>
-          <span>Student Enrolment Details</span>
-        </div>
-        <div class="form-row">
-          <div class="form-group" style="margin-bottom: 0;">
-            <label class="field-label" for="reg-student-id">Student ID Number</label>
-            <div class="input-wrap">
-              <i class="ti ti-id input-icon"></i>
-              <input type="text" id="reg-student-id" class="form-input" placeholder="e.g. 210208045" />
+        <form id="register-form" onsubmit="handleRegisterSubmit(event)">
+          <!-- Role Selection -->
+          <label class="role-section-label">Select Your Community Role</label>
+          <div class="role-grid">
+            <div class="role-choice-card active" data-role="student" onclick="selectRole('student')">
+              <i class="ti ti-school role-choice-icon"></i>
+              <span class="role-choice-title">Student</span>
+              <span class="role-choice-badge">Enrolled</span>
+            </div>
+            <div class="role-choice-card" data-role="alumni" onclick="selectRole('alumni')">
+              <i class="ti ti-award role-choice-icon"></i>
+              <span class="role-choice-title">Alumni</span>
+              <span class="role-choice-badge">Graduate</span>
+            </div>
+            <div class="role-choice-card" data-role="teacher" onclick="selectRole('teacher')">
+              <i class="ti ti-chalkboard role-choice-icon"></i>
+              <span class="role-choice-title">Teacher</span>
+              <span class="role-choice-badge">Faculty</span>
+            </div>
+            <div class="role-choice-card" data-role="guest" onclick="selectRole('guest')">
+              <i class="ti ti-ticket role-choice-icon"></i>
+              <span class="role-choice-title">Guest</span>
+              <span class="role-choice-badge">Invite Only</span>
             </div>
           </div>
-          <div class="form-group" style="margin-bottom: 0;">
-            <label class="field-label" for="reg-student-year">Year of Study</label>
-            <div class="input-wrap">
-              <i class="ti ti-calendar input-icon"></i>
-              <select id="reg-student-year" class="form-input" style="padding-left: 40px;">
-                <option value="1st Year">1st Year (Freshman)</option>
-                <option value="2nd Year">2nd Year (Sophomore)</option>
-                <option value="3rd Year" selected>3rd Year (Junior)</option>
-                <option value="4th Year">4th Year (Senior)</option>
-                <option value="Postgraduate">Master / PhD</option>
-              </select>
-            </div>
-          </div>
-        </div>
-      </div>
 
-      <!-- DYNAMIC SECTION: ALUMNI -->
-      <div id="section-alumni" class="role-specific-container" style="display: none;">
-        <div class="role-banner-header">
-          <i class="ti ti-award"></i>
-          <span>Alumni Graduation & Professional Profile</span>
-        </div>
-        <div class="form-row" style="margin-bottom: 12px;">
-          <div class="form-group" style="margin-bottom: 0;">
-            <label class="field-label" for="reg-alumni-year">Graduation Year</label>
-            <div class="input-wrap">
-              <i class="ti ti-calendar-event input-icon"></i>
-              <input type="number" id="reg-alumni-year" class="form-input" placeholder="e.g. 2018" value="2018" />
+          <!-- Core Inputs -->
+          <div class="form-row">
+            <div class="form-group">
+              <label class="field-label" for="reg-name">Full Name *</label>
+              <div class="input-wrap">
+                <i class="ti ti-user input-icon"></i>
+                <input type="text" id="reg-name" class="form-input" placeholder="e.g. Ahmet Yılmaz" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="reg-email">Email Address *</label>
+              <div class="input-wrap">
+                <i class="ti ti-mail input-icon"></i>
+                <input type="email" id="reg-email" class="form-input" placeholder="name@domain.edu" required />
+              </div>
             </div>
           </div>
-          <div class="form-group" style="margin-bottom: 0;">
-            <label class="field-label" for="reg-alumni-company">Current Organization / Company</label>
-            <div class="input-wrap">
-              <i class="ti ti-building input-icon"></i>
-              <input type="text" id="reg-alumni-company" class="form-input" placeholder="e.g. Trendyol, Stripe, AWS" />
-            </div>
-          </div>
-        </div>
-        <div class="form-row" style="margin-bottom: 14px;">
-          <div class="form-group" style="margin-bottom: 0;">
-            <label class="field-label" for="reg-alumni-job">Job Title / Specialty</label>
-            <div class="input-wrap">
-              <i class="ti ti-briefcase input-icon"></i>
-              <input type="text" id="reg-alumni-job" class="form-input" placeholder="e.g. Senior Backend Engineer" />
-            </div>
-          </div>
-          <div class="form-group" style="margin-bottom: 0;">
-            <label class="field-label" for="reg-alumni-location">City & Country</label>
-            <div class="input-wrap">
-              <i class="ti ti-map-pin input-icon"></i>
-              <input type="text" id="reg-alumni-location" class="form-input" placeholder="e.g. Zurich, Switzerland" />
-            </div>
-          </div>
-        </div>
-        <div class="toggle-row">
-          <div>
-            <div class="toggle-label">Volunteer as Alumni Mentor</div>
-            <div class="toggle-sub">Open your inbox for 1-on-1 guidance and resume review</div>
-          </div>
-          <input type="checkbox" id="reg-alumni-mentor" checked style="width: 20px; height: 20px; accent-color: var(--color-petrol);" />
-        </div>
-      </div>
 
-      <!-- DYNAMIC SECTION: GUEST (INVITATION CODE MANDATORY) -->
-      <div id="section-guest" class="role-specific-container" style="display: none;">
-        <div class="role-banner-header" style="color: #b45309;">
-          <i class="ti ti-ticket"></i>
-          <span>Guest Authorization Gate (Invite Only)</span>
-        </div>
-        <div class="guest-alert-box">
-          <i class="ti ti-alert-triangle" style="font-size: 1.1rem; flex-shrink: 0; margin-top: 1px;"></i>
-          <span>Guest access is restricted to preserve alumni data privacy. You must supply a valid <strong>Admin Invitation Code</strong> to register.</span>
-        </div>
-        <div class="form-row">
-          <div class="form-group" style="margin-bottom: 0;">
-            <label class="field-label" for="reg-guest-code">Admin Invitation Code *</label>
-            <div class="input-wrap">
-              <i class="ti ti-key input-icon"></i>
-              <input type="text" id="reg-guest-code" class="form-input" placeholder="e.g. ALUMNI-GUEST-2026" />
+          <div class="form-row">
+            <div class="form-group">
+              <label class="field-label" for="reg-password">Password (min 6 chars) *</label>
+              <div class="input-wrap">
+                <i class="ti ti-lock input-icon"></i>
+                <input type="password" id="reg-password" class="form-input" placeholder="••••••••" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="field-label" for="reg-confirm-password">Confirm Password *</label>
+              <div class="input-wrap">
+                <i class="ti ti-shield-check input-icon"></i>
+                <input type="password" id="reg-confirm-password" class="form-input" placeholder="••••••••" required />
+              </div>
             </div>
           </div>
-          <div class="form-group" style="margin-bottom: 0;">
-            <label class="field-label" for="reg-guest-affiliation">Affiliation / Purpose</label>
-            <div class="input-wrap">
-              <i class="ti ti-world input-icon"></i>
-              <input type="text" id="reg-guest-affiliation" class="form-input" placeholder="e.g. Tech Recruiter / Guest" />
+
+          <!-- DYNAMIC SECTION: STUDENT -->
+          <div id="section-student" class="role-specific-container">
+            <div class="role-banner-header">
+              <i class="ti ti-school"></i>
+              <span>Student Enrolment Details</span>
+            </div>
+            <div class="form-row">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="field-label" for="reg-student-id">Student ID Number</label>
+                <div class="input-wrap">
+                  <i class="ti ti-id input-icon"></i>
+                  <input type="text" id="reg-student-id" class="form-input" placeholder="e.g. 210208045" />
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="field-label" for="reg-student-year">Year of Study</label>
+                <div class="input-wrap">
+                  <i class="ti ti-calendar input-icon"></i>
+                  <select id="reg-student-year" class="form-input">
+                    <option value="1st Year">1st Year (Freshman)</option>
+                    <option value="2nd Year">2nd Year (Sophomore)</option>
+                    <option value="3rd Year" selected>3rd Year (Junior)</option>
+                    <option value="4th Year">4th Year (Senior)</option>
+                    <option value="Postgraduate">Master / PhD</option>
+                  </select>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
 
-      <!-- DYNAMIC SECTION: TEACHER -->
-      <div id="section-teacher" class="role-specific-container" style="display: none;">
-        <div class="role-banner-header" style="color: var(--color-petrol);">
-          <i class="ti ti-chalkboard"></i>
-          <span>Faculty & Instructor Profile</span>
-        </div>
-        <div class="form-row">
-          <div class="form-group" style="margin-bottom: 0;">
-            <label class="field-label" for="reg-teacher-dept">Department</label>
-            <div class="input-wrap">
-              <i class="ti ti-building-bank input-icon"></i>
-              <input type="text" id="reg-teacher-dept" class="form-input" value="Management Information Systems" placeholder="e.g. Management Information Systems" />
+          <!-- DYNAMIC SECTION: ALUMNI -->
+          <div id="section-alumni" class="role-specific-container" style="display: none;">
+            <div class="role-banner-header">
+              <i class="ti ti-award"></i>
+              <span>Alumni Graduation &amp; Professional Profile</span>
+            </div>
+            <div class="form-row" style="margin-bottom: 12px;">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="field-label" for="reg-alumni-year">Graduation Year</label>
+                <div class="input-wrap">
+                  <i class="ti ti-calendar-event input-icon"></i>
+                  <input type="number" id="reg-alumni-year" class="form-input" placeholder="e.g. 2018" value="2018" />
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="field-label" for="reg-alumni-company">Current Organization</label>
+                <div class="input-wrap">
+                  <i class="ti ti-building input-icon"></i>
+                  <input type="text" id="reg-alumni-company" class="form-input" placeholder="e.g. Trendyol, Stripe, AWS" />
+                </div>
+              </div>
+            </div>
+            <div class="form-row" style="margin-bottom: 14px;">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="field-label" for="reg-alumni-job">Job Title / Specialty</label>
+                <div class="input-wrap">
+                  <i class="ti ti-briefcase input-icon"></i>
+                  <input type="text" id="reg-alumni-job" class="form-input" placeholder="e.g. Senior Backend Engineer" />
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="field-label" for="reg-alumni-location">City &amp; Country</label>
+                <div class="input-wrap">
+                  <i class="ti ti-map-pin input-icon"></i>
+                  <input type="text" id="reg-alumni-location" class="form-input" placeholder="e.g. Zurich, Switzerland" />
+                </div>
+              </div>
+            </div>
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-label">Volunteer as Alumni Mentor</div>
+                <div class="toggle-sub">Open your inbox for 1-on-1 guidance and resume review</div>
+              </div>
+              <input type="checkbox" id="reg-alumni-mentor" checked style="width: 19px; height: 19px; accent-color: var(--deep-petrol);" />
             </div>
           </div>
-          <div class="form-group" style="margin-bottom: 0;">
-            <label class="field-label" for="reg-teacher-title">Academic Title</label>
-            <div class="input-wrap">
-              <i class="ti ti-certificate input-icon"></i>
-              <input type="text" id="reg-teacher-title" class="form-input" placeholder="e.g. Assoc. Prof. / Lecturer" />
+
+          <!-- DYNAMIC SECTION: GUEST (INVITATION CODE MANDATORY) -->
+          <div id="section-guest" class="role-specific-container" style="display: none; border-left-color: #d97706;">
+            <div class="role-banner-header" style="color: #b45309;">
+              <i class="ti ti-ticket"></i>
+              <span>Guest Authorization Gate (Invite Only)</span>
+            </div>
+            <div class="guest-alert-box">
+              <i class="ti ti-alert-triangle" style="font-size: 1.05rem; flex-shrink: 0; margin-top: 1px;"></i>
+              <span>Guest access is restricted to preserve alumni data privacy. Please provide a valid <strong>Admin Invitation Code</strong> to register.</span>
+            </div>
+            <div class="form-row">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="field-label" for="reg-guest-code">Admin Invitation Code *</label>
+                <div class="input-wrap">
+                  <i class="ti ti-key input-icon"></i>
+                  <input type="text" id="reg-guest-code" class="form-input" placeholder="e.g. ALUMNI-GUEST-2026" />
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="field-label" for="reg-guest-affiliation">Affiliation / Purpose</label>
+                <div class="input-wrap">
+                  <i class="ti ti-world input-icon"></i>
+                  <input type="text" id="reg-guest-affiliation" class="form-input" placeholder="e.g. Tech Recruiter / Guest" />
+                </div>
+              </div>
             </div>
           </div>
+
+          <!-- DYNAMIC SECTION: TEACHER -->
+          <div id="section-teacher" class="role-specific-container" style="display: none;">
+            <div class="role-banner-header">
+              <i class="ti ti-chalkboard"></i>
+              <span>Faculty &amp; Instructor Profile</span>
+            </div>
+            <div class="form-row">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="field-label" for="reg-teacher-dept">Department</label>
+                <div class="input-wrap">
+                  <i class="ti ti-building-bank input-icon"></i>
+                  <input type="text" id="reg-teacher-dept" class="form-input" value="Management Information Systems" placeholder="e.g. Management Information Systems" />
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="field-label" for="reg-teacher-title">Academic Title</label>
+                <div class="input-wrap">
+                  <i class="ti ti-certificate input-icon"></i>
+                  <input type="text" id="reg-teacher-title" class="form-input" placeholder="e.g. Assoc. Prof. / Lecturer" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- GOOGLE reCAPTCHA v2 WIDGET -->
+          <div id="register-captcha-container" style="margin: 16px 0; display: flex; justify-content: center;"></div>
+
+          <button type="submit" class="btn-submit" id="btn-submit-reg">
+            <span>Create My Community Account</span>
+            <i class="ti ti-arrow-right"></i>
+          </button>
+        </form>
+
+        <div class="footer-links">
+          <span>Already have an account?</span>
+          <a href="/Alumni/login" id="reg-signin-link"><i class="ti ti-login"></i> Sign In</a>
         </div>
-      </div>
-
-      <!-- GOOGLE reCAPTCHA v2 WIDGET (Rendered dynamically when RECAPTCHA_ENABLED=true) -->
-      <div id="register-captcha-container" style="margin: 18px 0; display: flex; justify-content: center;"></div>
-
-      <button type="submit" class="btn-submit" id="btn-submit-reg">
-        <span>Create My Community Account</span>
-        <i class="ti ti-arrow-right"></i>
-      </button>
-    </form>
-
-    <div class="footer-links">
-      <span>Already have an account?</span>
-      <a href="/Alumni/login" id="reg-signin-link"><i class="ti ti-login"></i> Sign In</a>
+      </section>
     </div>
   </main>
 
+  <footer class="hud-footer" role="contentinfo">
+    <span>COMMUNITY REGISTRATION · HERITAGE EDITION</span>
+    <span>BY US, FOR US</span>
+  </footer>
+
   <script>
+    // 1. Existing Alumni Registration & reCAPTCHA Logic (Preserved)
     const REG_BASE = window.location.pathname.toLowerCase().startsWith('/alumni') ? '/Alumni' : '';
+    document.getElementById('home-link').href = REG_BASE || '/Alumni';
     document.getElementById('reg-signin-link').href = `${REG_BASE}/login`;
+    document.getElementById('nav-signin-link').href = `${REG_BASE}/login`;
 
     let recaptchaEnabled = false;
     (async function initRegisterCaptcha() {
@@ -635,7 +1019,6 @@
         card.classList.toggle('active', card.dataset.role === role);
       });
 
-      // Show / hide conditional sub-forms
       document.getElementById('section-student').style.display = (role === 'student') ? 'block' : 'none';
       document.getElementById('section-alumni').style.display = (role === 'alumni') ? 'block' : 'none';
       document.getElementById('section-guest').style.display = (role === 'guest') ? 'block' : 'none';
@@ -647,11 +1030,11 @@
       const toast = document.createElement('div');
       toast.className = 'toast-msg';
       if (isError) {
-        toast.style.borderLeftColor = '#ef4444';
+        toast.style.borderLeftColor = '#e11d48';
       }
       const icon = isError ? 'ti-alert-circle' : 'ti-check';
-      const iconColor = isError ? '#ef4444' : 'var(--color-petrol)';
-      toast.innerHTML = `<i class="ti ${icon}" style="font-size: 1.25rem; color: ${iconColor};"></i> <span>${message}</span>`;
+      const iconColor = isError ? '#e11d48' : 'var(--deep-petrol)';
+      toast.innerHTML = `<i class="ti ${icon}" style="font-size: 1.15rem; color: ${iconColor};"></i> <span>${message}</span>`;
       container.appendChild(toast);
       setTimeout(() => {
         toast.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
@@ -692,7 +1075,6 @@
         role: currentSelectedRole
       };
 
-      // Collect role-specific attributes
       if (currentSelectedRole === 'student') {
         payload.studentId = document.getElementById('reg-student-id').value.trim();
         payload.yearOfStudy = document.getElementById('reg-student-year').value;
@@ -742,7 +1124,7 @@
         const data = await res.json();
 
         if (res.ok) {
-          showToast('Registration successful! Redirecting to feed...');
+          showToast('Registration successful. Redirecting to the portal…');
           if (data.token) {
             localStorage.setItem('authToken', data.token);
             localStorage.setItem('bufu_token', data.token);
@@ -755,16 +1137,97 @@
           }, 1400);
         } else {
           if (recaptchaEnabled && window.grecaptcha) window.grecaptcha.reset();
-          showToast(data.error || 'Registration failed. Please check inputs.', true);
+          showToast(data.error || 'Registration could not be completed. Please review your details.', true);
           btn.disabled = false;
           btn.innerHTML = `<span>Create My Community Account</span> <i class="ti ti-arrow-right"></i>`;
         }
       } catch (err) {
-        showToast('Network error during registration.', true);
+        showToast('A network error occurred during registration. Please try again.', true);
         btn.disabled = false;
         btn.innerHTML = `<span>Create My Community Account</span> <i class="ti ti-arrow-right"></i>`;
       }
     }
+
+    // 2. Subtle Heritage Blueprint & Airy Mist Canvas Backdrop (Matching index.html & login.html)
+    (function initHeritageBackdrop() {
+      const canvas = document.getElementById('heritage-bg');
+      const ctx = canvas.getContext('2d');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let w = 0, h = 0, mx = 0, my = 0, tx = 0, ty = 0;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resize);
+      if (!reduced) {
+        window.addEventListener('pointermove', (e) => {
+          tx = (e.clientX / window.innerWidth - 0.5) * 24;
+          ty = (e.clientY / window.innerHeight - 0.5) * 14;
+        }, { passive: true });
+      }
+      resize();
+
+      function draw(time) {
+        const t = reduced ? 0 : time * 0.00035;
+        mx += (tx - mx) * 0.05;
+        my += (ty - my) * 0.05;
+
+        const bg = ctx.createLinearGradient(0, 0, w, h);
+        bg.addColorStop(0, '#F8FAFC');
+        bg.addColorStop(0.55, '#E0F2FE');
+        bg.addColorStop(1, '#ECFDF5');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = 'rgba(15, 118, 110, 0.055)';
+        ctx.lineWidth = 1;
+        const step = 72;
+        for (let x = (mx * 0.4) % step; x < w; x += step) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, h);
+          ctx.stroke();
+        }
+        for (let y = (my * 0.4) % step; y < h; y += step) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+
+        const layers = 9;
+        for (let l = 0; l < layers; l++) {
+          ctx.beginPath();
+          const baseY = h * (0.66 + l * 0.042) + my * (0.2 + l * 0.06);
+          ctx.strokeStyle = l % 2 === 0
+            ? `rgba(15, 118, 110, ${0.18 - l * 0.014})`
+            : `rgba(15, 23, 42, ${0.11 - l * 0.008})`;
+          ctx.lineWidth = l === 0 ? 1.3 : 0.9;
+
+          for (let x = -20; x <= w + 20; x += 18) {
+            const nx = (x + mx * (0.4 + l * 0.1)) * 0.0045;
+            const wave =
+              Math.sin(nx * 1.4 + t + l * 0.45) * 28 +
+              Math.cos(nx * 2.7 - t * 0.7 + l) * 14 +
+              Math.abs(Math.cos(nx * 1.1 + l * 0.2)) * 10;
+            const y = baseY - wave;
+            if (x === -20) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+
+        if (!reduced) requestAnimationFrame(draw);
+      }
+
+      requestAnimationFrame(draw);
+    })();
   </script>
 </body>
 </html>

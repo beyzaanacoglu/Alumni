@@ -5,28 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sign In — By Us, For Us Alumni Portal</title>
 
-  <!-- Typography: Montserrat & Righteous (brand.md) -->
+  <!-- Typography: 'Manrope' & 'Orbitron' (brand.md) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700&family=Righteous&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Chakra+Petch:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --pure-white: #ffffff;
-      --off-white: #f8fafc;
-      --soft-sky: #e0f2fe;
-      --clear-sky: #38bdf8;
-      --fresh-mint: #a7f3d0;
-      --vibrant-mint: #10b981;
-      --deep-petrol: #0f766e;
-      --dark-teal: #115e59;
-      --heritage-navy: #0f172a;
-      --midnight-navy: #1e293b;
-      --muted-slate: #64748b;
-      --hud-line: rgba(15, 118, 110, 0.2);
+      --pure-white: #0a1510;
+      --off-white: #0a1510;
+      --soft-sky: #0a1510;
+      --clear-sky: #3a7a54;
+      --fresh-mint: #3a7a54;
+      --vibrant-mint: #3a7a54;
+      --deep-petrol: #3a7a54;
+      --dark-teal: #2c5e41;
+      --heritage-navy: #e4ede6;
+      --midnight-navy: #e4ede6;
+      --muted-slate: #9cb1a1;
+      --hud-line: rgba(75, 139, 99, 0.2);
 
-      --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-display: 'Righteous', 'Montserrat', sans-serif;
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-display: 'Orbitron', 'Manrope', sans-serif;
 
       --gutter-x: clamp(20px, 4vw, 56px);
       --gutter-y: clamp(18px, 3vh, 34px);
@@ -44,7 +44,7 @@
     body {
       width: 100%;
       min-height: 100vh;
-      background-color: var(--off-white);
+      background-color: var(--off-#0a1510);
       color: var(--heritage-navy);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
@@ -154,7 +154,7 @@
 
     .hud-nav__link {
       text-decoration: none;
-      color: rgba(15, 23, 42, 0.68);
+      color: rgba(228, 237, 230, 0.68);
       font-size: 0.72rem;
       font-weight: 500;
       letter-spacing: 0.2em;
@@ -221,10 +221,10 @@
       padding: 7px 13px;
       border-radius: 0;
       color: var(--deep-petrol);
-      background: rgba(255, 255, 255, 0.84);
+      background: rgba(10, 21, 16, 0.84);
       border-left: 4px solid var(--deep-petrol);
       backdrop-filter: blur(8px);
-      box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 4px 14px -4px rgba(36, 96, 63, 0.06);
       margin-bottom: 22px;
     }
 
@@ -243,8 +243,7 @@
       font-family: var(--font-display);
       letter-spacing: 0.06em;
       color: var(--deep-petrol);
-      text-shadow:
-        1px 1px 0px #a7f3d0,
+      text-shadow: 1px 1px 0px rgba(36, 96, 63, 0.6),
         2px 2px 0px #0f766e,
         3px 3px 0px #0f172a,
         4px 6px 14px rgba(15, 23, 42, 0.12);
@@ -270,13 +269,13 @@
       width: 100%;
       max-width: 460px;
       justify-self: end;
-      background: rgba(255, 255, 255, 0.84);
+      background: rgba(10, 21, 16, 0.84);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(157, 184, 160, 0.207);
       border-radius: 16px;
       padding: clamp(26px, 3vw, 38px);
-      box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.08), 0 6px 16px -6px rgba(15, 118, 110, 0.06);
+      box-shadow: 0 18px 40px -12px rgba(36, 96, 63, 0.08), 0 6px 16px -6px rgba(36, 96, 63, 0.06);
       animation: fadeUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
     }
 
@@ -286,7 +285,7 @@
       justify-content: space-between;
       margin-bottom: 24px;
       padding-bottom: 16px;
-      border-bottom: 1px solid rgba(15, 118, 110, 0.12);
+      border-bottom: 1px solid rgba(75, 139, 99, 0.12);
     }
 
     .sharp-tag {
@@ -297,7 +296,7 @@
       padding: 5px 9px;
       border-radius: 0;
       color: var(--deep-petrol);
-      background: rgba(224, 242, 254, 0.8);
+      background: rgba(10, 21, 16, 0.8);
       border-left: 3px solid var(--deep-petrol);
     }
 
@@ -338,8 +337,8 @@
     input {
       width: 100%;
       padding: 12px 14px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(100, 116, 139, 0.26);
+      background: rgba(10, 21, 16, 0.92);
+      border: 1px solid rgba(157, 184, 160, 0.26);
       border-radius: 8px;
       font-family: inherit;
       font-size: 0.92rem;
@@ -348,13 +347,13 @@
     }
 
     input::placeholder {
-      color: rgba(100, 116, 139, 0.6);
+      color: rgba(156, 177, 161, 0.6);
     }
 
     input:focus {
       outline: none;
       border-color: var(--deep-petrol);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+      box-shadow: 0 0 0 3px rgba(36, 96, 63, 0.12);
     }
 
     .btn-primary {
@@ -366,7 +365,7 @@
       gap: 10px;
       padding: 13px 20px;
       background: var(--deep-petrol);
-      color: var(--pure-white);
+      color: var(--pure-#e8f0ea);
       border: 1px solid var(--dark-teal);
       border-radius: 8px;
       font-family: inherit;
@@ -381,7 +380,7 @@
     .btn-primary:hover {
       background: var(--dark-teal);
       transform: translateY(-1px);
-      box-shadow: 0 10px 22px -6px rgba(15, 118, 110, 0.35);
+      box-shadow: 0 10px 22px -6px rgba(36, 96, 63, 0.35);
     }
 
     .btn-primary:disabled {
@@ -398,7 +397,7 @@
     .card-links {
       margin-top: 20px;
       padding-top: 16px;
-      border-top: 1px solid rgba(15, 118, 110, 0.1);
+      border-top: 1px solid rgba(75, 139, 99, 0.1);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -444,7 +443,7 @@
       font-weight: 500;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: rgba(15, 23, 42, 0.56);
+      color: rgba(228, 237, 230, 0.56);
       pointer-events: none;
     }
 
@@ -454,16 +453,16 @@
       top: calc(var(--gutter-y) + 60px);
       right: var(--gutter-x);
       z-index: 50;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(10, 21, 16, 0.96);
       backdrop-filter: blur(12px);
       color: var(--heritage-navy);
-      border: 1px solid rgba(224, 242, 254, 0.9);
+      border: 1px solid rgba(157, 184, 160, 0.198);
       border-left: 4px solid var(--deep-petrol);
       padding: 13px 18px;
       border-radius: 8px;
       font-size: 0.84rem;
       font-weight: 500;
-      box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 12px 28px -6px rgba(36, 96, 63, 0.12);
       display: none;
     }
 
@@ -506,6 +505,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="/Alumni/bufu-cyber.css" data-bufu-theme />
 </head>
 <body>
   <canvas id="heritage-bg" aria-hidden="true"></canvas>
@@ -519,7 +519,7 @@
   <header class="hud-header" role="banner">
     <a id="home-link" href="/Alumni" class="brand-mark" aria-label="By Us, For Us Home">
       <span class="brand-mark__square" aria-hidden="true"></span>
-      <span class="brand-mark__text">BY US, FOR US</span>
+      <img class="bufu-wordmark-img bufu-wordmark-img--nav" src="/Alumni/assets/bufu-wordmark.png" alt="BY US, FOR US" />
       <span class="brand-mark__code">BUFU</span>
     </a>
 
@@ -533,7 +533,7 @@
       <section class="editorial-col" aria-label="By Us, For Us Introduction">
         <span class="sharp-badge">ALUMNI &amp; ACADEMY ECOSYSTEM</span>
         <h1 class="editorial-heading">
-          BY US, FOR US
+          <img class="bufu-wordmark-img bufu-wordmark-img--auth" src="/Alumni/assets/bufu-wordmark.png" alt="BY US, FOR US" />
           <span class="font-display-3d">WELCOME BACK</span>
         </h1>
         <div class="editorial-divider" aria-hidden="true"></div>
@@ -698,14 +698,14 @@
 
         // Airy Off-White -> Soft Sky Blue -> subtle Fresh Mint wash
         const bg = ctx.createLinearGradient(0, 0, w, h);
-        bg.addColorStop(0, '#F8FAFC');
-        bg.addColorStop(0.55, '#E0F2FE');
-        bg.addColorStop(1, '#ECFDF5');
+        bg.addColorStop(0, '#020403');
+        bg.addColorStop(0.55, '#050c08');
+        bg.addColorStop(1, '#0a1a11');
         ctx.fillStyle = bg;
         ctx.fillRect(0, 0, w, h);
 
         // Faint architectural blueprint coordinate grid
-        ctx.strokeStyle = 'rgba(15, 118, 110, 0.055)';
+        ctx.strokeStyle = 'rgba(157, 184, 160, 0.045)';
         ctx.lineWidth = 1;
         const step = 72;
         for (let x = (mx * 0.4) % step; x < w; x += step) {
@@ -727,8 +727,8 @@
           ctx.beginPath();
           const baseY = h * (0.64 + l * 0.042) + my * (0.2 + l * 0.06);
           ctx.strokeStyle = l % 2 === 0
-            ? `rgba(15, 118, 110, ${0.18 - l * 0.014})`
-            : `rgba(15, 23, 42, ${0.11 - l * 0.008})`;
+            ? `rgba(110, 160, 125, ${0.22 - l * 0.018})`
+            : `rgba(157, 184, 160, ${0.12 - l * 0.009})`;
           ctx.lineWidth = l === 0 ? 1.3 : 0.9;
 
           for (let x = -20; x <= w + 20; x += 18) {

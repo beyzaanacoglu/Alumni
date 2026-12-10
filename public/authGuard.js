@@ -95,8 +95,8 @@
 
     if (navTarget) {
       btn.style.cssText =
-        'display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;' +
-        'border:1px solid rgba(225,29,72,0.25);background:rgba(225,29,72,0.08);color:#e11d48;' +
+        'display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius: 10px;' +
+        'border: 1px solid rgba(184, 46, 76, 0.25);background: rgba(182, 32, 65, 0.08);color: #ec6e8a;' +
         'font-weight:600;font-size:0.85rem;cursor:pointer;transition:background 0.2s;';
       btn.onmouseenter = () => (btn.style.background = 'rgba(225,29,72,0.16)');
       btn.onmouseleave = () => (btn.style.background = 'rgba(225,29,72,0.08)');
@@ -104,9 +104,9 @@
     } else {
       btn.style.cssText =
         'position:fixed;top:16px;right:16px;z-index:9999;display:inline-flex;align-items:center;gap:6px;' +
-        'padding:8px 14px;border-radius:10px;border:1px solid rgba(225,29,72,0.3);' +
-        'background:#fff;color:#e11d48;font-weight:600;font-size:0.85rem;cursor:pointer;' +
-        'box-shadow:0 4px 12px rgba(0,0,0,0.1);';
+        'padding:8px 14px;border-radius: 10px;border: 1px solid rgba(184, 46, 76, 0.3);' +
+        'background: #0a1510;color: #ec6e8a;font-weight:600;font-size:0.85rem;cursor:pointer;' +
+        'box-shadow: 0 4px 12px rgba(0, 0, 0, 0.38);';
       document.body.appendChild(btn);
     }
   }

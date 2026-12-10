@@ -6,18 +6,18 @@
   <title>Kullanıcı Düzenle - By Us, For Us</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Chakra+Petch:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary: #6366f1;
-      --primary-hover: #4f46e5;
-      --accent: #06b6d4;
-      --bg: #0b0f19;
-      --card-bg: rgba(23, 32, 53, 0.8);
-      --card-border: rgba(255, 255, 255, 0.08);
-      --input-bg: #111827;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
+      --primary: #3a7a54;
+      --primary-hover: #3a7a54;
+      --accent: #3a7a54;
+      --bg: #0d2618;
+      --card-bg: rgba(13, 38, 24, 0.8);
+      --card-border: rgba(157, 184, 160, 0.08);
+      --input-bg: #0d2618;
+      --text: #e8f0ea;
+      --text-muted: #a9bead;
       --danger: #ef4444;
     }
 
@@ -25,7 +25,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Manrope', sans-serif;
     }
 
     body {
@@ -53,14 +53,14 @@
       left: 15%;
       width: 400px;
       height: 400px;
-      background: rgba(99, 102, 241, 0.2);
+      background: rgba(43, 95, 65, 0.2);
     }
     .glow-2 {
       bottom: 10%;
       right: 15%;
       width: 400px;
       height: 400px;
-      background: rgba(6, 182, 212, 0.15);
+      background: rgba(29, 73, 48, 0.15);
     }
 
     .edit-card {
@@ -73,16 +73,16 @@
       padding: 36px;
       max-width: 580px;
       width: 100%;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.85);
       display: flex;
       flex-direction: column;
       gap: 20px;
     }
 
     .tag {
-      background: rgba(99, 102, 241, 0.15);
-      border: 1px solid rgba(99, 102, 241, 0.3);
-      color: #a5b4fc;
+      background: rgba(43, 95, 65, 0.15);
+      border: 1px solid rgba(75, 139, 99, 0.3);
+      color: #a9bead;
       padding: 4px 12px;
       border-radius: 9999px;
       font-size: 0.82rem;
@@ -93,7 +93,7 @@
     h1 {
       font-size: 1.8rem;
       font-weight: 800;
-      color: #fff;
+      color: #e8f0ea;
     }
 
     .form-group {
@@ -111,8 +111,8 @@
     input {
       width: 100%;
       background: var(--input-bg);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #fff;
+      border: 1px solid rgba(157, 184, 160, 0.08);
+      color: #e8f0ea;
       padding: 11px 14px;
       border-radius: 10px;
       font-size: 0.92rem;
@@ -122,13 +122,13 @@
 
     input:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+      box-shadow: 0 0 0 3px rgba(36, 96, 63, 0.25);
     }
 
     .btn-submit {
       background: linear-gradient(135deg, var(--primary), var(--primary-hover));
       border: none;
-      color: #fff;
+      color: #e8f0ea;
       font-weight: 600;
       font-size: 0.95rem;
       padding: 12px 20px;
@@ -137,7 +137,7 @@
       width: 100%;
       margin-top: 10px;
       transition: transform 0.1s, opacity 0.2s;
-      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3);
+      box-shadow: 0 4px 14px rgba(36, 96, 63, 0.3);
     }
 
     .btn-submit:hover {
@@ -157,19 +157,20 @@
     }
 
     .btn-cancel:hover {
-      color: #fff;
+      color: #e8f0ea;
     }
 
     .alert-error {
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid rgba(239, 68, 68, 0.3);
-      color: #f87171;
+      background: rgba(182, 32, 32, 0.15);
+      border: 1px solid rgba(184, 46, 46, 0.3);
+      color: #f47575;
       padding: 10px 14px;
       border-radius: 10px;
       font-size: 0.88rem;
       font-weight: 600;
     }
   </style>
+  <link rel="stylesheet" href="/Alumni/bufu-cyber.css" data-bufu-theme />
 </head>
 <body>
   <div class="glow glow-1"></div>

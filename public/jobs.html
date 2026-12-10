@@ -6,7 +6,7 @@
   <title>Jobs, Internships & Ventures - By Us, For Us</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Righteous&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Chakra+Petch:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   
   <!-- Tabler Icons Webfont -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
@@ -16,28 +16,28 @@
 
   <style>
     :root {
-      --primary: #0f766e;
-      --primary-hover: #115e59;
-      --accent: #10b981;
-      --bg: #f8fafc;
-      --card-bg: rgba(255, 255, 255, 0.9);
-      --card-border: rgba(226, 232, 240, 0.85);
-      --input-bg: #ffffff;
-      --text: #0f172a;
-      --text-muted: #64748b;
+      --primary: #3a7a54;
+      --primary-hover: #2c5e41;
+      --accent: #3a7a54;
+      --bg: #0a1510;
+      --card-bg: rgba(10, 21, 16, 0.9);
+      --card-border: rgba(157, 184, 160, 0.187);
+      --input-bg: #0a1510;
+      --text: #e4ede6;
+      --text-muted: #9cb1a1;
       
       /* Kullanıcı tercihlerine göre kesin durum renkleri */
-      --status-pending: #fef08a;
-      --status-pending-text: #713f12;
-      --status-closed: #64748b;
+      --status-pending: #12261b;
+      --status-pending-text: #e9aa72;
+      --status-closed: #9cb1a1;
       --status-rejected: #ef4444;
-      --status-open: #10b981;
-      --status-accepted: #10b981;
+      --status-open: #3a7a54;
+      --status-accepted: #3a7a54;
       --status-submitted: #f59e0b;
-      --status-reviewing: #0284c7;
+      --status-reviewing: #3a7a54;
 
-      --font-main: 'Montserrat', system-ui, -apple-system, sans-serif;
-      --font-display: 'Righteous', 'Montserrat', sans-serif;
+      --font-main: 'Manrope', system-ui, -apple-system, sans-serif;
+      --font-display: 'Orbitron', 'Manrope', sans-serif;
     }
 
     * {
@@ -70,14 +70,14 @@
       left: -100px;
       width: 480px;
       height: 480px;
-      background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+      background: linear-gradient(135deg, #0a1510, #12261b);
     }
     .glow-2 {
       bottom: -150px;
       right: -100px;
       width: 520px;
       height: 520px;
-      background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+      background: linear-gradient(135deg, #12261b, #12261b);
     }
 
     /* DOPAMINE BRAND & DOCK STYLES */
@@ -94,9 +94,9 @@
       width: 48px;
       height: 48px;
       border-radius: 16px;
-      background: linear-gradient(135deg, #0f766e 0%, #10b981 50%, #38bdf8 100%);
+      background: linear-gradient(135deg, #1d4930 0%, #1d4930 50%, #2b5f41 100%);
       padding: 2.5px;
-      box-shadow: 0 8px 18px -2px rgba(15, 118, 110, 0.35);
+      box-shadow: 0 8px 18px -2px rgba(36, 96, 63, 0.35);
       position: relative;
       transform: rotate(-2.5deg);
       transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -108,7 +108,7 @@
     .dopamine-brand-emblem-inner {
       width: 100%;
       height: 100%;
-      background: linear-gradient(145deg, #ffffff 0%, #f0fdfa 100%);
+      background: linear-gradient(145deg, #0a1510 0%, #0a1510 100%);
       border-radius: 13px;
       display: flex;
       align-items: center;
@@ -116,7 +116,7 @@
     }
     .dopamine-brand-emblem-inner i {
       font-size: 1.55rem;
-      background: linear-gradient(135deg, #0f766e, #10b981);
+      background: linear-gradient(135deg, #1d4930, #1d4930);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -127,15 +127,15 @@
       font-size: 1.35rem;
       letter-spacing: 0.02em;
       line-height: 1.1;
-      color: #0f172a;
+      color: #e4ede6;
       display: flex;
       align-items: center;
       gap: 4px;
     }
-    .dopamine-brand-title .word-by { color: #0f172a; }
-    .dopamine-brand-title .spark-star { color: #10b981; }
+    .dopamine-brand-title .word-by { color: #e4ede6; }
+    .dopamine-brand-title .spark-star { color: #95c6a5; }
     .dopamine-brand-title .word-for {
-      background: linear-gradient(135deg, #0f766e, #10b981);
+      background: linear-gradient(135deg, #1d4930, #1d4930);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -143,17 +143,17 @@
       font-size: 0.65rem;
       font-weight: 800;
       text-transform: uppercase;
-      background: linear-gradient(135deg, #d1fae5, #a7f3d0);
-      color: #065f46;
+      background: linear-gradient(135deg, #12261b, #12261b);
+      color: #e4ede6;
       padding: 2px 7px;
       border-radius: 9999px;
-      border: 1px solid rgba(16, 185, 129, 0.4);
+      border: 1px solid rgba(75, 139, 99, 0.4);
       transform: rotate(-3deg);
     }
     .dopamine-brand-tagline {
       font-size: 0.73rem;
       font-weight: 600;
-      color: #64748b;
+      color: #9cb1a1;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -162,8 +162,8 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+      background: #1d4930;
+      box-shadow: 0 0 0 2px rgba(36, 96, 63, 0.25);
     }
 
     /* SEGMENTED DOCK CAPSULE */
@@ -172,8 +172,8 @@
       display: flex;
       align-items: center;
       gap: 3px;
-      background: rgba(241, 245, 249, 0.75);
-      border: 1px solid rgba(226, 232, 240, 0.85);
+      background: rgba(10, 21, 16, 0.75);
+      border: 1px solid rgba(157, 184, 160, 0.187);
       padding: 4px;
       border-radius: 9999px;
       backdrop-filter: blur(10px);
@@ -184,26 +184,26 @@
       gap: 7px;
       padding: 7px 16px;
       border-radius: 9999px;
-      color: #64748b;
+      color: #9cb1a1;
       text-decoration: none;
       font-size: 0.84rem;
       font-weight: 600;
       transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .nav-item:hover:not(.active) { color: #0f172a; background: rgba(255, 255, 255, 0.7); }
+    .nav-item:hover:not(.active) { color: #e4ede6; background: rgba(10, 21, 16, 0.7); }
     .nav-item.active {
-      color: #0f766e;
-      background: #ffffff;
+      color: #c3d3c6;
+      background: #0a1510;
       font-weight: 700;
-      box-shadow: 0 4px 12px -2px rgba(15, 118, 110, 0.15);
-      border: 1px solid rgba(15, 118, 110, 0.16);
+      box-shadow: 0 4px 12px -2px rgba(36, 96, 63, 0.15);
+      border: 1px solid rgba(75, 139, 99, 0.16);
     }
-    .nav-item.active i { color: #10b981; }
+    .nav-item.active i { color: #95c6a5; }
 
     .btn-api-console {
-      background: linear-gradient(135deg, #0f766e, #115e59);
+      background: linear-gradient(135deg, #1d4930, #1d4930);
       border: none;
-      color: #ffffff;
+      color: #e8f0ea;
       padding: 8px 18px;
       border-radius: 9999px;
       font-size: 0.83rem;
@@ -213,7 +213,7 @@
       align-items: center;
       gap: 7px;
       text-decoration: none;
-      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.28);
+      box-shadow: 0 4px 12px rgba(36, 96, 63, 0.28);
     }
 
     .container {
@@ -243,7 +243,7 @@
     .logo {
       font-size: 1.35rem;
       font-weight: 800;
-      background: linear-gradient(135deg, #818cf8, #38bdf8);
+      background: linear-gradient(135deg, #2b5f41, #2b5f41);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       display: flex;
@@ -271,8 +271,8 @@
     }
 
     .nav-link:hover, .nav-link.active {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.05);
+      color: #e8f0ea;
+      background: rgba(10, 21, 16, 0.05);
       border-color: var(--card-border);
     }
 
@@ -281,7 +281,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(17, 24, 39, 0.7);
+      background: rgba(13, 38, 24, 0.7);
       border: 1px solid var(--card-border);
       padding: 10px 18px;
       border-radius: 12px;
@@ -301,7 +301,7 @@
     .role-pills {
       display: flex;
       gap: 6px;
-      background: rgba(0, 0, 0, 0.3);
+      background: rgba(5, 8, 6, 0.3);
       padding: 4px;
       border-radius: 10px;
     }
@@ -320,8 +320,8 @@
 
     .role-btn.active {
       background: var(--primary);
-      color: #ffffff;
-      box-shadow: 0 0 12px rgba(99, 102, 241, 0.4);
+      color: #e8f0ea;
+      box-shadow: 0 0 12px rgba(36, 96, 63, 0.4);
     }
 
     /* Navigation Tabs */
@@ -349,18 +349,18 @@
     }
 
     .tab-btn:hover {
-      color: #fff;
+      color: #e8f0ea;
     }
 
     .tab-btn.active {
-      color: #fff;
-      background: rgba(99, 102, 241, 0.12);
+      color: #e8f0ea;
+      background: rgba(43, 95, 65, 0.12);
       border: 1px solid var(--card-border);
       border-bottom: 2px solid var(--primary);
     }
 
     .tab-badge {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(10, 21, 16, 0.1);
       font-size: 0.75rem;
       padding: 2px 7px;
       border-radius: 999px;
@@ -445,7 +445,7 @@
 
     .filter-input:focus, .filter-select:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+      box-shadow: 0 0 0 3px rgba(36, 96, 63, 0.2);
     }
 
     /* Content Area */
@@ -475,7 +475,7 @@
       font-weight: 500;
     }
     .results-count strong {
-      color: #fff;
+      color: #e8f0ea;
     }
 
     .toolbar-actions {
@@ -486,9 +486,9 @@
 
     /* Soru 5: Leaflet Harita Toggle Butonu */
     .toggle-view-btn {
-      background: rgba(99, 102, 241, 0.15);
-      border: 1px solid rgba(99, 102, 241, 0.3);
-      color: #a5b4fc;
+      background: rgba(43, 95, 65, 0.15);
+      border: 1px solid rgba(75, 139, 99, 0.3);
+      color: #a9bead;
       padding: 8px 14px;
       border-radius: 10px;
       font-size: 0.85rem;
@@ -501,7 +501,7 @@
     }
     .toggle-view-btn:hover {
       background: var(--primary);
-      color: #fff;
+      color: #e8f0ea;
     }
 
     /* Leaflet Harita Konteyneri */
@@ -512,7 +512,7 @@
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid var(--card-border);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
     }
 
     /* Soru 1: A - Kart Izgarası (Card Grid) */
@@ -540,8 +540,8 @@
     .job-card:hover {
       transform: scale(1.025);
       z-index: 5;
-      border-color: rgba(99, 102, 241, 0.5);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45), 0 0 20px rgba(99, 102, 241, 0.15);
+      border-color: rgba(75, 139, 99, 0.5);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.85), 0 0 20px rgba(36, 96, 63, 0.15);
     }
 
     .card-head {
@@ -555,14 +555,14 @@
       width: 44px;
       height: 44px;
       border-radius: 12px;
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(6, 182, 212, 0.25));
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: linear-gradient(135deg, rgba(43, 95, 65, 0.25), rgba(29, 73, 48, 0.25));
+      border: 1px solid rgba(157, 184, 160, 0.08);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 1.15rem;
       font-weight: 800;
-      color: #fff;
+      color: #e8f0ea;
       flex-shrink: 0;
     }
 
@@ -581,43 +581,43 @@
       background: var(--status-pending);
       color: var(--status-pending-text);
       font-weight: 800;
-      box-shadow: 0 0 10px rgba(251, 255, 168, 0.4);
+      box-shadow: 0 0 10px rgba(36, 96, 63, 0.4);
     }
     /* closed: nötr gri */
     .status-closed {
-      background: rgba(100, 116, 139, 0.2);
+      background: rgba(26, 42, 33, 0.2);
       color: var(--status-closed);
-      border: 1px solid rgba(100, 116, 139, 0.35);
+      border: 1px solid rgba(157, 184, 160, 0.35);
     }
     /* rejected: ef4444 */
     .status-rejected {
-      background: rgba(239, 68, 68, 0.18);
+      background: rgba(182, 32, 32, 0.18);
       color: var(--status-rejected);
-      border: 1px solid rgba(239, 68, 68, 0.35);
+      border: 1px solid rgba(184, 46, 46, 0.35);
     }
     /* open & accepted: #10b981 */
     .status-open, .status-accepted {
-      background: rgba(16, 185, 129, 0.18);
+      background: rgba(29, 73, 48, 0.18);
       color: var(--status-open);
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      border: 1px solid rgba(75, 139, 99, 0.35);
     }
     /* submitted: #f59e0b */
     .status-submitted {
-      background: rgba(245, 158, 11, 0.18);
+      background: rgba(182, 126, 32, 0.18);
       color: var(--status-submitted);
-      border: 1px solid rgba(245, 158, 11, 0.35);
+      border: 1px solid rgba(184, 132, 46, 0.35);
     }
     /* reviewing: #38bdf8 */
     .status-reviewing {
-      background: rgba(56, 189, 248, 0.18);
+      background: rgba(43, 95, 65, 0.18);
       color: var(--status-reviewing);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid rgba(75, 139, 99, 0.35);
     }
 
     .card-title {
       font-size: 1.15rem;
       font-weight: 700;
-      color: #fff;
+      color: #e8f0ea;
       line-height: 1.35;
       margin-bottom: 4px;
     }
@@ -642,8 +642,8 @@
       font-size: 0.75rem;
       padding: 3px 8px;
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(10, 21, 16, 0.05);
+      border: 1px solid rgba(157, 184, 160, 0.08);
       color: var(--text-muted);
       font-weight: 500;
       display: flex;
@@ -669,9 +669,9 @@
 
     .skill-pill {
       font-size: 0.72rem;
-      background: rgba(99, 102, 241, 0.1);
-      border: 1px solid rgba(99, 102, 241, 0.25);
-      color: #c7d2fe;
+      background: rgba(43, 95, 65, 0.1);
+      border: 1px solid rgba(75, 139, 99, 0.25);
+      color: #e8f0ea;
       padding: 2px 7px;
       border-radius: 6px;
     }
@@ -681,7 +681,7 @@
       justify-content: space-between;
       align-items: center;
       padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      border-top: 1px solid rgba(157, 184, 160, 0.08);
       gap: 8px;
       flex-wrap: wrap;
     }
@@ -716,31 +716,31 @@
 
     .btn-primary {
       background: var(--primary);
-      color: #fff;
+      color: #e8f0ea;
     }
     .btn-primary:hover {
       background: var(--primary-hover);
-      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+      box-shadow: 0 4px 12px rgba(36, 96, 63, 0.35);
     }
 
     .btn-external {
-      background: rgba(6, 182, 212, 0.15);
+      background: rgba(29, 73, 48, 0.15);
       color: var(--accent);
-      border: 1px solid rgba(6, 182, 212, 0.3);
+      border: 1px solid rgba(75, 139, 99, 0.3);
     }
     .btn-external:hover {
       background: var(--accent);
-      color: #0b0f19;
-      box-shadow: 0 4px 12px rgba(6, 182, 212, 0.35);
+      color: #e4ede6;
+      box-shadow: 0 4px 12px rgba(36, 96, 63, 0.35);
     }
 
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(10, 21, 16, 0.06);
       color: var(--text);
       border: 1px solid var(--card-border);
     }
     .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(10, 21, 16, 0.12);
     }
 
     /* Soru 3: A - Modal / Popup Pencere (Karartılmış arka plan yerine BLURLANMIŞ ekran) */
@@ -748,7 +748,7 @@
       position: fixed;
       inset: 0;
       /* İstenen: karartılmış arka plan yerine blurlanmış ekran */
-      background: rgba(11, 15, 25, 0.65);
+      background: rgba(13, 38, 24, 0.65);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       display: none;
@@ -766,15 +766,15 @@
     }
 
     .modal-box {
-      background: #111827;
-      border: 1px solid rgba(99, 102, 241, 0.3);
+      background: #0d2618;
+      border: 1px solid rgba(75, 139, 99, 0.3);
       border-radius: 20px;
       width: 100%;
       max-width: 580px;
       max-height: 90vh;
       overflow-y: auto;
       padding: 28px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(99, 102, 241, 0.15);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 40px rgba(36, 96, 63, 0.15);
       position: relative;
       transform: scale(0.95);
       transition: transform 0.25s ease;
@@ -788,7 +788,7 @@
       position: absolute;
       top: 18px;
       right: 18px;
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(10, 21, 16, 0.07);
       border: 1px solid var(--card-border);
       color: var(--text-muted);
       width: 32px;
@@ -802,9 +802,9 @@
       transition: all 0.2s ease;
     }
     .modal-close:hover {
-      background: rgba(239, 68, 68, 0.2);
-      color: #ef4444;
-      border-color: rgba(239, 68, 68, 0.3);
+      background: rgba(182, 32, 32, 0.2);
+      color: #f26969;
+      border-color: rgba(184, 46, 46, 0.3);
     }
 
     .modal-header {
@@ -814,7 +814,7 @@
     .modal-header h2 {
       font-size: 1.35rem;
       font-weight: 700;
-      color: #fff;
+      color: #e8f0ea;
     }
 
     .modal-header p {
@@ -837,7 +837,7 @@
     }
 
     .form-control {
-      background: #080c14;
+      background: #0d2618;
       border: 1px solid var(--card-border);
       color: var(--text);
       padding: 11px 14px;
@@ -849,7 +849,7 @@
 
     .form-control:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+      box-shadow: 0 0 0 3px rgba(36, 96, 63, 0.25);
     }
 
     textarea.form-control {
@@ -874,7 +874,7 @@
     }
 
     th {
-      background: rgba(0, 0, 0, 0.25);
+      background: rgba(5, 8, 6, 0.25);
       color: var(--text-muted);
       font-size: 0.78rem;
       text-transform: uppercase;
@@ -885,12 +885,12 @@
 
     td {
       padding: 14px 18px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(157, 184, 160, 0.08);
       color: var(--text);
     }
 
     tr:hover td {
-      background: rgba(255, 255, 255, 0.02);
+      background: rgba(10, 21, 16, 0.02);
     }
 
     /* Toast Bildirimleri */
@@ -902,11 +902,11 @@
       border-radius: 12px;
       font-size: 0.9rem;
       font-weight: 600;
-      color: #fff;
+      color: #e8f0ea;
       display: flex;
       align-items: center;
       gap: 10px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
       z-index: 2000;
       transform: translateY(100px);
       opacity: 0;
@@ -919,12 +919,12 @@
     }
 
     .toast-success {
-      background: #065f46;
-      border: 1px solid #10b981;
+      background: #0d2618;
+      border: 1px solid rgba(75, 139, 99, 0.7);
     }
     .toast-error {
-      background: #881337;
-      border: 1px solid #f43f5e;
+      background: #841739;
+      border: 1px solid rgba(184, 46, 69, 0.6);
     }
 
     .empty-state {
@@ -963,9 +963,10 @@
       justify-content: center;
     }
     .leaflet-control-zoom-reset:hover {
-      background-color: #f1f5f9 !important;
+      background-color: #0a1510 !important;
     }
   </style>
+  <link rel="stylesheet" href="/Alumni/bufu-cyber.css" data-bufu-theme />
 </head>
 <body>
   <div class="glow glow-1"></div>
@@ -1002,8 +1003,8 @@
       <button class="tab-btn active" id="tab-btn-jobs" onclick="switchTab('jobs')">
         📌 All Opportunities <span class="tab-badge" id="badge-jobs-count">0</span>
       </button>
-      <button class="tab-btn" id="tab-btn-map" onclick="switchTab('map')" style="background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(99, 102, 241, 0.35);">
-        🗺️ Opportunity Map (Leaflet) <span class="tab-badge" id="badge-map-count" style="background: var(--primary); color: #fff;">0</span>
+      <button class="tab-btn" id="tab-btn-map" onclick="switchTab('map')" style="background: rgba(43, 95, 65, 0.15); border: 1px solid rgba(75, 139, 99, 0.35);">
+        🗺️ Opportunity Map (Leaflet) <span class="tab-badge" id="badge-map-count" style="background: var(--primary); color: #e8f0ea;">0</span>
       </button>
       <button class="tab-btn" id="tab-btn-my-apps" onclick="switchTab('my-apps')">
         📋 My Applications <span class="tab-badge" id="badge-my-apps-count">0</span>
@@ -1109,7 +1110,7 @@
     <div id="tab-content-map" style="display: none;">
       <div style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 18px 22px; backdrop-filter: blur(16px); margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
         <div>
-          <h3 style="font-size: 1.15rem; color: #fff; display: flex; align-items: center; gap: 8px;">
+          <h3 style="font-size: 1.15rem; color: #e8f0ea; display: flex; align-items: center; gap: 8px;">
             🗺️ İnteraktif İlan & Kariyer Haritası (Leaflet.js)
           </h3>
           <p style="color: var(--text-muted); font-size: 0.86rem; margin-top: 3px;">
@@ -1123,11 +1124,11 @@
 
       <div style="display: grid; grid-template-columns: 1fr 340px; gap: 20px; align-items: start;" class="map-view-grid">
         <!-- Harita Alanı -->
-        <div id="dedicated-leaflet-map" style="height: 600px; width: 100%; border-radius: 16px; overflow: hidden; border: 1px solid var(--card-border); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); z-index: 1;"></div>
+        <div id="dedicated-leaflet-map" style="height: 600px; width: 100%; border-radius: 16px; overflow: hidden; border: 1px solid var(--card-border); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85); z-index: 1;"></div>
 
         <!-- Haritadaki İlanların Listesi -->
         <div style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 18px; backdrop-filter: blur(16px); max-height: 600px; overflow-y: auto;">
-          <h4 style="font-size: 0.95rem; color: #fff; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;">
+          <h4 style="font-size: 0.95rem; color: #e8f0ea; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;">
             <span>📍 Haritadaki İlanlar</span>
             <span class="tab-badge" id="map-sidebar-count">0</span>
           </h4>
@@ -1163,7 +1164,7 @@
     <div id="tab-content-manage" style="display: none;">
       <!-- Yeni İlan Yayınlama Formu -->
       <div class="create-job-card">
-        <h3 style="margin-bottom: 14px; font-size: 1.15rem; color: #fff;">➕ Yeni İlan / Staj / Proje Yayınla</h3>
+        <h3 style="margin-bottom: 14px; font-size: 1.15rem; color: #e8f0ea;">➕ Yeni İlan / Staj / Proje Yayınla</h3>
         <form id="create-job-form" onsubmit="handleCreateJob(event)">
           <div class="form-grid-2">
             <div class="form-group">
@@ -1231,7 +1232,7 @@
       </div>
 
       <!-- Yayınlanan İlanlar ve Başvuru İnceleme Tablosu -->
-      <h3 style="margin-bottom: 12px; font-size: 1.15rem; color: #fff;">📂 Yayınlanan İlanlar ve Aday Başvuruları</h3>
+      <h3 style="margin-bottom: 12px; font-size: 1.15rem; color: #e8f0ea;">📂 Yayınlanan İlanlar ve Aday Başvuruları</h3>
       <div id="manage-postings-list">
         <div class="empty-state">İlanlar yükleniyor...</div>
       </div>
@@ -1282,16 +1283,16 @@
 
       <div style="display: flex; flex-direction: column; gap: 16px; font-size: 0.9rem;">
         <div>
-          <h4 style="color: #fff; margin-bottom: 6px;">İş Tanımı & Detaylar</h4>
+          <h4 style="color: #e8f0ea; margin-bottom: 6px;">İş Tanımı & Detaylar</h4>
           <p id="detail-modal-desc" style="color: var(--text-muted); line-height: 1.6; white-space: pre-wrap;"></p>
         </div>
 
         <div>
-          <h4 style="color: #fff; margin-bottom: 6px;">Aranan Beceriler</h4>
+          <h4 style="color: #e8f0ea; margin-bottom: 6px;">Aranan Beceriler</h4>
           <div id="detail-modal-skills" class="skills-pills"></div>
         </div>
 
-        <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--card-border); padding: 12px; border-radius: 10px; font-size: 0.82rem; color: var(--text-muted);">
+        <div style="background: rgba(10, 21, 16, 0.03); border: 1px solid var(--card-border); padding: 12px; border-radius: 10px; font-size: 0.82rem; color: var(--text-muted);">
           <div>📍 <strong>Konum:</strong> <span id="detail-modal-location">-</span></div>
           <div style="margin-top: 4px;">⏳ <strong>Son Başvuru:</strong> <span id="detail-modal-deadline">-</span></div>
           <div style="margin-top: 4px;" id="detail-modal-contact-row">✉️ <strong>İletişim:</strong> <span id="detail-modal-contact">-</span></div>
@@ -1518,7 +1519,7 @@
               <div class="card-meta-tags">
                 <span class="meta-tag">💼 ${typeLabel}</span>
                 <span class="meta-tag">🌐 ${modeLabel}</span>
-                ${p.city ? `<span class="meta-tag" style="cursor: pointer; color: var(--accent); border-color: rgba(6, 182, 212, 0.35); background: rgba(6, 182, 212, 0.08);" onclick="goToJobOnMap(${p.id})" title="Bu ilanın haritadaki konumuna git">📍 ${escapeHtml(p.city)} (Haritada Gör) ↗</span>` : ''}
+                ${p.city ? `<span class="meta-tag" style="cursor: pointer; color: var(--accent); border-color: rgba(75, 139, 99, 0.35); background: rgba(29, 73, 48, 0.08);" onclick="goToJobOnMap(${p.id})" title="Bu ilanın haritadaki konumuna git">📍 ${escapeHtml(p.city)} (Haritada Gör) ↗</span>` : ''}
               </div>
 
               <p class="card-desc" style="margin-top: 10px;">${escapeHtml(p.description)}</p>
@@ -1599,11 +1600,11 @@
           sidebarList.innerHTML = `<div class="empty-state">Haritada gösterilecek koordinatlı ilan bulunamadı.</div>`;
         } else {
           sidebarList.innerHTML = mappedPostings.map(p => `
-            <div style="background: rgba(255, 255, 255, 0.04); border: 1px solid var(--card-border); border-radius: 10px; padding: 12px; cursor: pointer; transition: all 0.2s ease;"
+            <div style="background: rgba(10, 21, 16, 0.04); border: 1px solid var(--card-border); border-radius: 10px; padding: 12px; cursor: pointer; transition: all 0.2s ease;"
                  onmouseover="this.style.borderColor='var(--primary)'"
                  onmouseout="this.style.borderColor='var(--card-border)'"
                  onclick="focusDedicatedMarker(${p.id})">
-              <strong style="color: #fff; font-size: 0.88rem; display: block;">${escapeHtml(p.title)}</strong>
+              <strong style="color: #e8f0ea; font-size: 0.88rem; display: block;">${escapeHtml(p.title)}</strong>
               <div style="color: var(--accent); font-size: 0.78rem; margin: 2px 0;">🏢 ${escapeHtml(p.companyName)} (${escapeHtml(p.city || '')})</div>
               <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px;">
                 <span class="meta-tag" style="font-size: 0.7rem;">${TYPE_LABELS[p.employmentType] || p.employmentType}</span>
@@ -1623,13 +1624,13 @@
         dedicatedMarkers[p.id] = marker;
 
         const popupContent = `
-          <div style="font-family: sans-serif; color: #0f172a; min-width: 220px; line-height: 1.4;">
-            <strong style="font-size: 14px; color: #1e293b; display: block; margin-bottom: 3px;">${escapeHtml(p.title)}</strong>
-            <div style="font-size: 12px; color: #4338ca; font-weight: 600;">🏢 ${escapeHtml(p.companyName)} (${escapeHtml(p.city || '')})</div>
-            <div style="font-size: 11px; color: #64748b; margin: 4px 0;">Çalışma: <strong>${TYPE_LABELS[p.employmentType] || p.employmentType}</strong> (${MODE_LABELS[p.workMode] || p.workMode})</div>
+          <div style="font-family: sans-serif; color: #e4ede6; min-width: 220px; line-height: 1.4;">
+            <strong style="font-size: 14px; color: #e4ede6; display: block; margin-bottom: 3px;">${escapeHtml(p.title)}</strong>
+            <div style="font-size: 12px; color: #95c6a5; font-weight: 600;">🏢 ${escapeHtml(p.companyName)} (${escapeHtml(p.city || '')})</div>
+            <div style="font-size: 11px; color: #9cb1a1; margin: 4px 0;">Çalışma: <strong>${TYPE_LABELS[p.employmentType] || p.employmentType}</strong> (${MODE_LABELS[p.workMode] || p.workMode})</div>
             <div style="margin-top: 8px; display: flex; gap: 6px;">
-              <button onclick="openDetailModal(${p.id})" style="background: #4f46e5; color: #fff; border: none; padding: 5px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600;">İlan Detayı</button>
-              ${p.externalApplicationLink ? '' : `<button onclick="openApplyModal(${p.id})" style="background: #10b981; color: #fff; border: none; padding: 5px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600;">Başvur</button>`}
+              <button onclick="openDetailModal(${p.id})" style="background: #2b5f41; color: #e8f0ea; border: none; padding: 5px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600;">İlan Detayı</button>
+              ${p.externalApplicationLink ? '' : `<button onclick="openApplyModal(${p.id})" style="background: #1d4930; color: #e8f0ea; border: none; padding: 5px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600;">Başvur</button>`}
             </div>
           </div>
         `;
@@ -1871,7 +1872,7 @@
             <td><span class="status-badge ${statusClass}">${statusLabel}</span></td>
             <td>
               ${canWithdraw ? `
-                <button class="btn btn-secondary" style="color: #f87171; padding: 4px 10px; font-size: 0.78rem;" onclick="withdrawApplication(${app.id})">
+                <button class="btn btn-secondary" style="color: #f47575; padding: 4px 10px; font-size: 0.78rem;" onclick="withdrawApplication(${app.id})">
                   Geri Çek
                 </button>` : `<span style="font-size: 0.75rem; color: var(--text-muted);">-</span>`}
             </td>
@@ -2006,17 +2007,17 @@
           <div style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; padding: 18px; margin-bottom: 16px; backdrop-filter: blur(12px);">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;">
               <div>
-                <h4 style="font-size: 1.05rem; color: #fff;">${escapeHtml(job.title)}</h4>
+                <h4 style="font-size: 1.05rem; color: #e8f0ea;">${escapeHtml(job.title)}</h4>
                 <div style="font-size: 0.86rem; color: var(--accent);">🏢 ${escapeHtml(job.companyName)} | ${job.city || '-'} | ${TYPE_LABELS[job.employmentType] || job.employmentType}</div>
               </div>
               <div style="display: flex; gap: 8px;">
                 <span class="status-badge status-${job.status || 'open'}">${STATUS_LABELS[job.status] || job.status}</span>
-                <button class="btn btn-secondary" style="padding: 4px 10px; font-size: 0.76rem; color: #f87171;" onclick="deleteJob(${job.id})">Sil</button>
+                <button class="btn btn-secondary" style="padding: 4px 10px; font-size: 0.76rem; color: #f47575;" onclick="deleteJob(${job.id})">Sil</button>
               </div>
             </div>
 
-            <div style="margin-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 12px;">
-              <strong style="font-size: 0.88rem; color: #fff;">📥 Gelen Başvurular:</strong>
+            <div style="margin-top: 14px; border-top: 1px solid rgba(157, 184, 160, 0.08); padding-top: 12px;">
+              <strong style="font-size: 0.88rem; color: #e8f0ea;">📥 Gelen Başvurular:</strong>
               ${appsHtml}
             </div>
           </div>

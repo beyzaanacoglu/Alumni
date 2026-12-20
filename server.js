@@ -76,6 +76,7 @@ async function requestHandler(req, res) {
     const isPublicAuthRoute =
       lowerPath === '/api/login' ||
       lowerPath === '/login' ||
+      lowerPath === '/signin' ||
       lowerPath === '/api/register' ||
       lowerPath === '/register' ||
       lowerPath === '/api/logout' ||
@@ -195,8 +196,10 @@ async function requestHandler(req, res) {
       return sendText(res, 404, 'Register page not found.');
     }
 
-    // 1c. Login Page (zaten giriş yaptıysa /Alumni/portal.html'e yönlendir)
-    if (pathWithoutPrefix.toLowerCase() === '/login' || pathWithoutPrefix.toLowerCase() === '/login.html') {
+    // 1c. Login / Sign In Page (zaten giriş yaptıysa /Alumni/portal.html'e yönlendir)
+    if (pathWithoutPrefix.toLowerCase() === '/login' ||
+        pathWithoutPrefix.toLowerCase() === '/login.html' ||
+        pathWithoutPrefix.toLowerCase() === '/signin') {
       if (verifyToken(extractTokenFromRequest(req))) {
         res.writeHead(302, { Location: '/Alumni/portal.html' });
         return res.end();

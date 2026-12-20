@@ -13,6 +13,7 @@
 
   <!-- Leaflet.js CSS (Harita Görünümü) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/Alumni/portalTheme.css" />
 
   <style>
     :root {
@@ -971,18 +972,47 @@
   <div class="glow glow-1"></div>
   <div class="glow glow-2"></div>
 
-  <div class="container">
-    <!-- Header -->
-    <header>
-      <a href="/" class="logo">🎓 By Us, For Us</a>
-      <div class="nav-links">
-        <a href="/" class="nav-link">Home</a>
-        <a href="/jobs" class="nav-link active">💼 Jobs & Internships</a>
-        <a href="/users" class="nav-link">👥 Members Directory</a>
-        <a href="/announcements" class="nav-link">📢 Announcements</a>
-        <a href="/Alumni/chat" class="nav-link" style="color: var(--accent);">💬 Chat</a>
+  <nav class="portal-navbar">
+    <div class="portal-nav-container">
+      <a href="/Alumni" class="portal-brand" title="By Us, For Us Alumni Portal">
+        <div class="portal-brand-icon"><i class="ti ti-sparkles"></i></div>
+        <div>
+          <div class="portal-brand-title">BY US ✦ FOR US</div>
+          <div class="portal-brand-sub">Jobs & Internships</div>
+        </div>
+      </a>
+      <div class="portal-nav-dock">
+        <a href="/Alumni/portal.html" class="portal-nav-link"><i class="ti ti-home"></i><span>Live Feed</span></a>
+        <a href="/Alumni/classroom" class="portal-nav-link"><i class="ti ti-school"></i><span>Classroom & Projects</span></a>
+        <a href="/Alumni/jobs" class="portal-nav-link active"><i class="ti ti-briefcase"></i><span>Jobs</span></a>
+        <a href="/Alumni/announcements" class="portal-nav-link"><i class="ti ti-speakerphone"></i><span>Announcements</span></a>
+        <a href="/Alumni/users" class="portal-nav-link"><i class="ti ti-users"></i><span>Directory</span></a>
+        <a href="/Alumni/chat" class="portal-nav-link"><i class="ti ti-messages"></i><span>Chat</span></a>
       </div>
-    </header>
+      <a href="/Alumni/logout" class="portal-nav-logout" data-logout="true"><i class="ti ti-logout"></i><span>Log Out</span></a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- UNIFIED HERO BANNER -->
+    <section class="portal-hero" style="margin-top: 8px;">
+      <div>
+        <div class="portal-hero-pill">
+          <i class="ti ti-user-check"></i>
+          <span data-portal-user-pill>Yükleniyor...</span>
+        </div>
+        <h1 class="portal-hero-title">Jobs, Internships & Ventures</h1>
+        <p class="portal-hero-sub">
+          Mezun şirketlerinden güncel iş ve staj fırsatlarını keşfet, harita üzerinden incele ve tek tıkla başvurunu takip et.
+        </p>
+      </div>
+      <div class="portal-hero-actions">
+        <button type="button" class="portal-hero-btn" onclick="switchTab('manage')">
+          <i class="ti ti-plus"></i>
+          <span>Post Opportunity</span>
+        </button>
+      </div>
+    </section>
 
     <!-- Role / Persona Simulator Bar -->
     <div class="role-bar">
@@ -997,19 +1027,19 @@
       </div>
     </div>
 
-    <!-- Tabs Nav -->
-    <div class="tabs-nav">
-      <button class="tab-btn active" id="tab-btn-jobs" onclick="switchTab('jobs')">
-        📌 All Opportunities <span class="tab-badge" id="badge-jobs-count">0</span>
+    <!-- Tabs Nav (Unified Pill Tabs Bar) -->
+    <div class="portal-tabs-bar tabs-nav">
+      <button class="portal-tab-btn tab-btn active" id="tab-btn-jobs" onclick="switchTab('jobs')">
+        <i class="ti ti-briefcase"></i> All Opportunities <span class="portal-tab-count tab-badge" id="badge-jobs-count">0</span>
       </button>
-      <button class="tab-btn" id="tab-btn-map" onclick="switchTab('map')" style="background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(99, 102, 241, 0.35);">
-        🗺️ Opportunity Map (Leaflet) <span class="tab-badge" id="badge-map-count" style="background: var(--primary); color: #fff;">0</span>
+      <button class="portal-tab-btn tab-btn" id="tab-btn-map" onclick="switchTab('map')">
+        <i class="ti ti-map-2"></i> Opportunity Map (Leaflet) <span class="portal-tab-count tab-badge" id="badge-map-count">0</span>
       </button>
-      <button class="tab-btn" id="tab-btn-my-apps" onclick="switchTab('my-apps')">
-        📋 My Applications <span class="tab-badge" id="badge-my-apps-count">0</span>
+      <button class="portal-tab-btn tab-btn" id="tab-btn-my-apps" onclick="switchTab('my-apps')">
+        <i class="ti ti-clipboard-list"></i> My Applications <span class="portal-tab-count tab-badge" id="badge-my-apps-count">0</span>
       </button>
-      <button class="tab-btn" id="tab-btn-manage" onclick="switchTab('manage')">
-        💼 İlan Yönetimi & Başvuranlar <span class="tab-badge" id="badge-manage-count">0</span>
+      <button class="portal-tab-btn tab-btn" id="tab-btn-manage" onclick="switchTab('manage')">
+        <i class="ti ti-settings"></i> İlan Yönetimi & Başvuranlar <span class="portal-tab-count tab-badge" id="badge-manage-count">0</span>
       </button>
     </div>
 

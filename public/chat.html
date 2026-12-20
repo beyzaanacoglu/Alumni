@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Righteous&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="/Alumni/portalTheme.css" />
 
   <style>
     :root {
@@ -445,25 +446,46 @@
   <div class="ambient-glow glow-1"></div>
   <div class="ambient-glow glow-2"></div>
 
-  <nav class="top-navbar">
-    <div class="nav-container">
-      <a href="/Alumni" class="brand-link" id="brand-home-link">
-        <div class="brand-badge"><i class="ti ti-sparkles"></i></div>
-        <span>BY US ✦ FOR US</span>
+  <nav class="portal-navbar">
+    <div class="portal-nav-container">
+      <a href="/Alumni" class="portal-brand" id="brand-home-link">
+        <div class="portal-brand-icon"><i class="ti ti-sparkles"></i></div>
+        <div>
+          <div class="portal-brand-title">BY US ✦ FOR US</div>
+          <div class="portal-brand-sub">Direct Messaging & Network</div>
+        </div>
       </a>
-      <div class="nav-links">
-        <a href="/Alumni" class="nav-item" data-nav-path=""><i class="ti ti-home"></i><span>Live Feed</span></a>
-        <a href="/Alumni/jobs" class="nav-item" data-nav-path="/jobs"><i class="ti ti-briefcase"></i><span>Jobs</span></a>
-        <a href="/Alumni/announcements" class="nav-item" data-nav-path="/announcements"><i class="ti ti-speakerphone"></i><span>Announcements</span></a>
-        <a href="/Alumni/users" class="nav-item" data-nav-path="/users"><i class="ti ti-users"></i><span>Directory</span></a>
-        <a href="/Alumni/chat" class="nav-item active" data-nav-path="/chat"><i class="ti ti-messages"></i><span>Chat</span></a>
-        <a href="/Alumni/logout" class="nav-item" data-logout="true"><i class="ti ti-logout"></i><span>Log Out</span></a>
+      <div class="portal-nav-dock">
+        <a href="/Alumni/portal.html" class="portal-nav-link" data-nav-path="/portal.html"><i class="ti ti-home"></i><span>Live Feed</span></a>
+        <a href="/Alumni/classroom" class="portal-nav-link" data-nav-path="/classroom"><i class="ti ti-school"></i><span>Classroom & Projects</span></a>
+        <a href="/Alumni/jobs" class="portal-nav-link" data-nav-path="/jobs"><i class="ti ti-briefcase"></i><span>Jobs</span></a>
+        <a href="/Alumni/announcements" class="portal-nav-link" data-nav-path="/announcements"><i class="ti ti-speakerphone"></i><span>Announcements</span></a>
+        <a href="/Alumni/users" class="portal-nav-link" data-nav-path="/users"><i class="ti ti-users"></i><span>Directory</span></a>
+        <a href="/Alumni/chat" class="portal-nav-link active" data-nav-path="/chat"><i class="ti ti-messages"></i><span>Chat</span></a>
       </div>
+      <a href="/Alumni/logout" class="portal-nav-logout" data-logout="true"><i class="ti ti-logout"></i><span>Log Out</span></a>
     </div>
   </nav>
 
   <main class="chat-shell">
-    <section class="chat-card">
+    <section class="portal-hero" style="padding: 18px 26px; margin-bottom: 16px;">
+      <div>
+        <div class="portal-hero-pill">
+          <i class="ti ti-user-check"></i>
+          <span data-portal-user-pill>Yükleniyor...</span>
+        </div>
+        <h1 class="portal-hero-title" style="font-size: 1.55rem;">Direct Messaging & Chat</h1>
+        <p class="portal-hero-sub">Kayıtlı tüm mezun, öğrenci ve akademisyenleri aratıp doğrudan birebir mesajlaşmaya başla.</p>
+      </div>
+      <div class="portal-hero-actions">
+        <button type="button" class="portal-hero-btn" onclick="document.getElementById('user-search-input')?.focus()">
+          <i class="ti ti-search"></i>
+          <span>Kişi Ara</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="chat-card" style="height: calc(100vh - 250px); min-height: 460px;">
       <!-- LEFT SIDEBAR -->
       <aside class="chat-sidebar">
         <div class="sidebar-header">

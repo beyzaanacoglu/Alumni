@@ -36,6 +36,11 @@
         return null;
       }
       window.__CURRENT_USER__ = data.user;
+      const roleLabels = { student: 'Student', alumni: 'Alumni', graduate: 'Alumni', admin: 'Admin', guest: 'Guest' };
+      const roleLabel = roleLabels[(data.user?.role || '').toLowerCase()] || (data.user?.role || 'Member');
+      document.querySelectorAll('[data-portal-user-pill]').forEach((el) => {
+        el.textContent = `${data.user?.name || data.user?.email || 'Member'} (${roleLabel})`;
+      });
       return data.user;
     } catch {
       redirectToLogin();

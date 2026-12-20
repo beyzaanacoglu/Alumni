@@ -12,6 +12,7 @@
 
   <!-- Tabler Icons Webfont -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="/Alumni/portalTheme.css" />
 
   <style>
     :root {
@@ -525,75 +526,47 @@
   <div class="ambient-glow ambient-glow-1"></div>
   <div class="ambient-glow ambient-glow-2"></div>
 
-  <!-- TOP NAVBAR -->
-  <nav class="top-navbar">
-    <div class="nav-container">
-      <a href="/" class="dopamine-brand-lockup" title="By Us, For Us Alumni Portal">
-        <div class="dopamine-brand-emblem">
-          <div class="dopamine-brand-emblem-inner">
-            <i class="ti ti-sparkles"></i>
-          </div>
-        </div>
-        <div class="dopamine-brand-text">
-          <div class="dopamine-brand-title-row">
-            <span class="dopamine-brand-title">
-              <span class="word-by">BY US</span>
-              <span class="spark-star">✦</span>
-              <span class="word-for">FOR US</span>
-            </span>
-            <span class="dopamine-sticker-badge">EST. 2026</span>
-          </div>
-          <span class="dopamine-brand-tagline">
-            <span class="dopamine-live-dot"></span>
-            <span>Rooted in the Past, Empowering the Future</span>
-          </span>
+  <!-- UNIFIED TOP NAVBAR -->
+  <nav class="portal-navbar">
+    <div class="portal-nav-container">
+      <a href="/Alumni" class="portal-brand" title="By Us, For Us Alumni Portal">
+        <div class="portal-brand-icon"><i class="ti ti-sparkles"></i></div>
+        <div>
+          <div class="portal-brand-title">BY US ✦ FOR US</div>
+          <div class="portal-brand-sub">Official Announcements</div>
         </div>
       </a>
-
-      <div class="nav-links-wrapper">
-        <div class="nav-dock-capsule">
-          <a href="/" class="nav-item">
-            <i class="ti ti-home"></i>
-            <span>Live Feed</span>
-          </a>
-          <a href="/jobs" class="nav-item">
-            <i class="ti ti-briefcase"></i>
-            <span>Jobs & Internships</span>
-          </a>
-          <a href="/announcements" class="nav-item active">
-            <i class="ti ti-speakerphone"></i>
-            <span>Announcements</span>
-          </a>
-          <a href="/users" class="nav-item">
-            <i class="ti ti-users"></i>
-            <span>Alumni Directory</span>
-          </a>
-          <a href="/Alumni/chat" class="nav-item">
-            <i class="ti ti-messages"></i>
-            <span>Chat</span>
-          </a>
-        </div>
-
-        <a href="/" class="btn-api-console">
-          <i class="ti ti-arrow-left"></i>
-          <span>Back to Feed</span>
-        </a>
+      <div class="portal-nav-dock">
+        <a href="/Alumni/portal.html" class="portal-nav-link"><i class="ti ti-home"></i><span>Live Feed</span></a>
+        <a href="/Alumni/classroom" class="portal-nav-link"><i class="ti ti-school"></i><span>Classroom & Projects</span></a>
+        <a href="/Alumni/jobs" class="portal-nav-link"><i class="ti ti-briefcase"></i><span>Jobs</span></a>
+        <a href="/Alumni/announcements" class="portal-nav-link active"><i class="ti ti-speakerphone"></i><span>Announcements</span></a>
+        <a href="/Alumni/users" class="portal-nav-link"><i class="ti ti-users"></i><span>Directory</span></a>
+        <a href="/Alumni/chat" class="portal-nav-link"><i class="ti ti-messages"></i><span>Chat</span></a>
       </div>
+      <a href="/Alumni/logout" class="portal-nav-logout" data-logout="true"><i class="ti ti-logout"></i><span>Log Out</span></a>
     </div>
   </nav>
 
   <div class="container">
-    <div class="page-header-card">
-      <div class="page-header-text">
-        <h1 class="font-display-3d">Resmi Üniversite & Mezun Duyuruları</h1>
-        <p>Akademik takvim, mezun buluşmaları, seminerler ve vefa projeleri duyuru merkezi</p>
-      </div>
+    <section class="portal-hero">
       <div>
-        <span class="badge" style="font-size: 0.85rem; padding: 6px 14px; border-radius: 9999px;">
-          <i class="ti ti-shield-check"></i> Doğrulanmış Kurumsal Akış
-        </span>
+        <div class="portal-hero-pill">
+          <i class="ti ti-user-check"></i>
+          <span data-portal-user-pill>Yükleniyor...</span>
+        </div>
+        <h1 class="portal-hero-title">Resmi Üniversite & Mezun Duyuruları</h1>
+        <p class="portal-hero-sub">
+          Akademik takvim, mezun buluşmaları, seminerler ve kurumsal topluluk duyurularını tek merkezden takip et veya yeni duyuru yayınla.
+        </p>
       </div>
-    </div>
+      <div class="portal-hero-actions">
+        <a href="#create-announcement-form" class="portal-hero-btn" onclick="document.getElementById('title')?.focus()">
+          <i class="ti ti-plus"></i>
+          <span>Yeni Duyuru</span>
+        </a>
+      </div>
+    </section>
 
     <!-- NOTIFICATION_BANNER -->
 

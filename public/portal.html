@@ -12,6 +12,7 @@
 
   <!-- Tabler Icons Webfont -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="/Alumni/portalTheme.css" />
 
   <style>
     /* ==========================================================================
@@ -1884,108 +1885,56 @@
   <!-- TOAST CONTAINER -->
   <div id="toast-container"></div>
 
-  <!-- ==================== ÜST GEZİNME ÇUBUĞU (NAVBAR) ==================== -->
-  <nav class="top-navbar">
-    <div class="nav-container">
-      <a href="/" class="dopamine-brand-lockup" title="By Us, For Us Alumni Portal">
-        <div class="dopamine-brand-emblem">
-          <div class="dopamine-brand-emblem-inner">
-            <i class="ti ti-sparkles"></i>
-          </div>
-        </div>
-        <div class="dopamine-brand-text">
-          <div class="dopamine-brand-title-row">
-            <span class="dopamine-brand-title">
-              <span class="word-by">BY US</span>
-              <span class="spark-star">✦</span>
-              <span class="word-for">FOR US</span>
-            </span>
-            <span class="dopamine-sticker-badge">EST. 2026</span>
-          </div>
-          <span class="dopamine-brand-tagline">
-            <span class="dopamine-live-dot"></span>
-            <span>Rooted in the Past, Empowering the Future</span>
-          </span>
+  <!-- ==================== UNIFIED TOP NAVBAR ==================== -->
+  <nav class="portal-navbar">
+    <div class="portal-nav-container">
+      <a href="/Alumni" class="portal-brand" title="By Us, For Us Alumni Portal">
+        <div class="portal-brand-icon"><i class="ti ti-sparkles"></i></div>
+        <div>
+          <div class="portal-brand-title">BY US ✦ FOR US</div>
+          <div class="portal-brand-sub">Community Live Feed</div>
         </div>
       </a>
 
-      <div class="nav-search">
-        <span class="nav-search-icon"><i class="ti ti-search"></i></span>
-        <input type="text" id="feed-search-input" placeholder="Search alumni, announcements, or topics..." oninput="handleFeedSearch(this.value)" />
+      <div class="portal-nav-dock">
+        <a href="/Alumni/portal.html" class="portal-nav-link active"><i class="ti ti-home"></i><span>Live Feed</span></a>
+        <a href="/Alumni/classroom" class="portal-nav-link"><i class="ti ti-school"></i><span>Classroom & Projects</span></a>
+        <a href="/Alumni/jobs" class="portal-nav-link"><i class="ti ti-briefcase"></i><span>Jobs</span></a>
+        <a href="/Alumni/announcements" class="portal-nav-link"><i class="ti ti-speakerphone"></i><span>Announcements</span></a>
+        <a href="/Alumni/users" class="portal-nav-link"><i class="ti ti-users"></i><span>Directory</span></a>
+        <a href="/Alumni/chat" class="portal-nav-link"><i class="ti ti-messages"></i><span>Chat</span></a>
       </div>
 
-      <div class="nav-links-wrapper">
-        <div class="nav-dock-capsule">
-          <a href="/" class="nav-item active">
-            <i class="ti ti-home"></i>
-            <span>Live Feed</span>
-          </a>
-          <a href="/Alumni/classroom" class="nav-item">
-            <i class="ti ti-school"></i>
-            <span>Classroom & Projects</span>
-          </a>
-          <a href="/jobs" class="nav-item">
-            <i class="ti ti-briefcase"></i>
-            <span>Jobs & Internships</span>
-          </a>
-          <a href="/announcements" class="nav-item">
-            <i class="ti ti-speakerphone"></i>
-            <span>Announcements</span>
-          </a>
-          <a href="/users" class="nav-item">
-            <i class="ti ti-users"></i>
-            <span>Alumni Directory</span>
-          </a>
-          <a href="/Alumni/chat" class="nav-item">
-            <i class="ti ti-messages"></i>
-            <span>Chat</span>
-          </a>
-        </div>
-
-        <a href="/logout.html" class="nav-item" title="Log out of the portal"><i class="ti ti-logout"></i><span>Log Out</span></a>
-      </div>
+      <a href="/Alumni/logout" class="portal-nav-logout" data-logout="true" title="Log out of the portal">
+        <i class="ti ti-logout"></i><span>Log Out</span>
+      </a>
     </div>
   </nav>
 
-  <!-- ==================== DOPAMINE AESTHETIC HERO SHOWCASE ==================== -->
-  <div class="hero-banner-container">
-    <div class="dopamine-hero-banner">
-      <div class="dopamine-hero-content">
-        <div class="dopamine-eyebrow-chip">
-          <i class="ti ti-sparkles"></i>
-          <span>✦ ALUMNI, STUDENT & ACADEMIC EMPOWERMENT NETWORK ✦</span>
+  <!-- ==================== UNIFIED HERO BANNER ==================== -->
+  <div class="portal-hero-wrap">
+    <section class="portal-hero">
+      <div>
+        <div class="portal-hero-pill">
+          <i class="ti ti-user-check"></i>
+          <span data-portal-user-pill>Yükleniyor...</span>
         </div>
-
-        <h1 class="dopamine-hero-title">
-          <span class="dopamine-title-by">BY US,</span>
-          <span class="dopamine-title-for">FOR US</span>
-          <span class="dopamine-title-spark">✦</span>
-        </h1>
-
-        <p class="dopamine-hero-subtitle">
-          <strong>"Rooted in the Past, Empowering the Future Together."</strong> — 
-          A next-generation community uniting alumni expertise, student drive, and academic excellence with institutional loyalty.
+        <h1 class="portal-hero-title">Community Live Feed</h1>
+        <p class="portal-hero-sub">
+          Mezunların kariyer adımlarını, öğrenci proje vitrinlerini, mentörlük paylaşımlarını ve topluluk fırsatlarını tek akışta takip et.
         </p>
-
-        <div class="dopamine-stickers-row">
-          <span class="dopamine-sticker sticker-mint"><i class="ti ti-award"></i> Heritage & Loyalty</span>
-          <span class="dopamine-sticker sticker-sky"><i class="ti ti-briefcase"></i> 100+ Jobs & Internships</span>
-          <span class="dopamine-sticker sticker-peach"><i class="ti ti-users"></i> Active Mentorship Network</span>
-          <span class="dopamine-sticker sticker-navy"><i class="ti ti-rosette-discount-check"></i> 100% Community-Driven</span>
-        </div>
       </div>
-
-      <div class="dopamine-hero-actions">
-        <button class="btn-dopamine-primary" onclick="openCreatePostModal('general')">
-          <i class="ti ti-pencil-plus"></i>
+      <div class="portal-hero-actions">
+        <button type="button" class="portal-hero-btn" onclick="openCreatePostModal('general')">
+          <i class="ti ti-plus"></i>
           <span>Share an Update</span>
         </button>
-        <a href="/jobs" class="btn-dopamine-ghost">
+        <a href="/Alumni/jobs" class="portal-hero-btn portal-hero-btn--ghost">
           <i class="ti ti-compass"></i>
-          <span>Explore Opportunities →</span>
+          <span>Opportunities</span>
         </a>
       </div>
-    </div>
+    </section>
   </div>
 
   <!-- ==================== APP LAYOUT ==================== -->
@@ -2078,6 +2027,12 @@
 
     <!-- CENTER COLUMN: FEED -->
     <section class="feed-rail">
+      <!-- CLEAN FEED SEARCH BAR (Moved out of navbar for uncluttered header) -->
+      <div class="glass-card" style="padding: 12px 16px; display: flex; align-items: center; gap: 10px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px;">
+        <i class="ti ti-search" style="color: #64748b; font-size: 1.05rem;"></i>
+        <input type="text" id="feed-search-input" placeholder="Search alumni, announcements, or topics..." oninput="handleFeedSearch(this.value)" style="flex: 1; border: none; outline: none; font-size: 0.88rem; color: #0f172a; background: transparent;" />
+      </div>
+
       <!-- POST CREATOR TRIGGER BOX -->
       <div class="glass-card post-creator-box">
         <div class="creator-header-row">
@@ -2110,9 +2065,9 @@
         </div>
       </div>
 
-      <!-- FEED CATEGORY FILTER BAR -->
-      <div class="feed-filter-bar">
-        <div class="filter-pills">
+      <!-- FEED CATEGORY FILTER BAR (Unified White Pill Tabs) -->
+      <div class="portal-tabs-bar feed-filter-bar" style="padding: 7px;">
+        <div class="filter-pills" style="display:flex; gap:6px; flex-wrap:nowrap; overflow-x:auto; width:100%;">
           <button class="filter-pill active" data-cat="all" onclick="selectCategoryFilter('all')">
             <i class="ti ti-layout-grid"></i> All
           </button>

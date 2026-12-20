@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Righteous&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="/Alumni/portalTheme.css" />
   <style>
     :root {
       --color-canvas: #f8fafc;
@@ -229,24 +230,24 @@
   <div class="ambient-glow glow-1"></div>
   <div class="ambient-glow glow-2"></div>
 
-  <nav class="top-navbar">
-    <div class="nav-container">
-      <a href="/Alumni" class="brand-link">
-        <div class="brand-icon"><i class="ti ti-sparkles"></i></div>
+  <nav class="portal-navbar">
+    <div class="portal-nav-container">
+      <a href="/Alumni" class="portal-brand">
+        <div class="portal-brand-icon"><i class="ti ti-sparkles"></i></div>
         <div>
-          <div class="brand-title">BY US ✦ FOR US</div>
-          <div style="font-size: 0.7rem; color: var(--color-slate-muted); font-weight: 600;">Classroom & Project Hub</div>
+          <div class="portal-brand-title">BY US ✦ FOR US</div>
+          <div class="portal-brand-sub">Classroom & Project Hub</div>
         </div>
       </a>
-      <div class="nav-dock">
-        <a href="/Alumni" class="nav-item"><i class="ti ti-home"></i><span>Live Feed</span></a>
-        <a href="/Alumni/classroom" class="nav-item active"><i class="ti ti-school"></i><span>Classroom & Projects</span></a>
-        <a href="/Alumni/jobs" class="nav-item"><i class="ti ti-briefcase"></i><span>Jobs</span></a>
-        <a href="/Alumni/announcements" class="nav-item"><i class="ti ti-speakerphone"></i><span>Announcements</span></a>
-        <a href="/Alumni/users" class="nav-item"><i class="ti ti-users"></i><span>Directory</span></a>
-        <a href="/Alumni/chat" class="nav-item"><i class="ti ti-messages"></i><span>Chat</span></a>
+      <div class="portal-nav-dock">
+        <a href="/Alumni/portal.html" class="portal-nav-link"><i class="ti ti-home"></i><span>Live Feed</span></a>
+        <a href="/Alumni/classroom" class="portal-nav-link active"><i class="ti ti-school"></i><span>Classroom & Projects</span></a>
+        <a href="/Alumni/jobs" class="portal-nav-link"><i class="ti ti-briefcase"></i><span>Jobs</span></a>
+        <a href="/Alumni/announcements" class="portal-nav-link"><i class="ti ti-speakerphone"></i><span>Announcements</span></a>
+        <a href="/Alumni/users" class="portal-nav-link"><i class="ti ti-users"></i><span>Directory</span></a>
+        <a href="/Alumni/chat" class="portal-nav-link"><i class="ti ti-messages"></i><span>Chat</span></a>
       </div>
-      <a href="/Alumni/logout" class="nav-item" style="background: #fff; border: 1px solid var(--color-slate-border);">
+      <a href="/Alumni/logout" class="portal-nav-logout" data-logout="true">
         <i class="ti ti-logout"></i><span>Log Out</span>
       </a>
     </div>

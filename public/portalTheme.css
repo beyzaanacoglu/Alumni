@@ -1,0 +1,368 @@
+/* ==========================================================================
+   BY US, FOR US — UNIFIED PORTAL DESIGN SYSTEM (Classroom Reference Language)
+   Shared across: Live Feed (portal.html), Classroom, Jobs, Announcements, Directory, Chat
+   ========================================================================== */
+
+:root {
+  --portal-canvas: #f8fafc;
+  --portal-surface: #ffffff;
+  --portal-teal: #0b5d56;
+  --portal-teal-hover: #084843;
+  --portal-teal-hero-start: #0b4c46;
+  --portal-teal-hero-end: #0f1f2e;
+  --portal-teal-soft: #f0fdfa;
+  --portal-mint: #10b981;
+  --portal-mint-bg: #d1fae5;
+  --portal-mint-text: #065f46;
+  --portal-sky-bg: #e0f2fe;
+  --portal-sky-text: #0369a1;
+  --portal-slate-bg: #f1f5f9;
+  --portal-navy: #0f172a;
+  --portal-slate: #334155;
+  --portal-muted: #64748b;
+  --portal-border: #e2e8f0;
+  --portal-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05), 0 6px 10px -6px rgba(15, 23, 42, 0.02);
+}
+
+/* ---------- 1. UNIFIED SINGLE-ROW TOP NAVBAR ---------- */
+nav.portal-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--portal-border);
+  padding: 10px 20px;
+}
+
+.portal-nav-container {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.portal-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--portal-navy);
+  flex-shrink: 0;
+}
+
+.portal-brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #0b5d56, #10b981, #38bdf8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.portal-brand-title {
+  font-family: 'Righteous', 'Montserrat', sans-serif;
+  font-size: 1.08rem;
+  color: var(--portal-teal);
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+}
+
+.portal-brand-sub {
+  font-size: 0.69rem;
+  color: var(--portal-muted);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.portal-nav-dock {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #f1f5f9;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--portal-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  max-width: 100%;
+}
+
+.portal-nav-dock::-webkit-scrollbar {
+  display: none;
+}
+
+.portal-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--portal-slate);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.portal-nav-link:hover {
+  background: #ffffff;
+  color: var(--portal-teal);
+}
+
+.portal-nav-link.active {
+  background: var(--portal-teal);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(11, 93, 86, 0.25);
+}
+
+.portal-nav-logout {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--portal-slate);
+  background: #ffffff;
+  border: 1px solid var(--portal-border);
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.portal-nav-logout:hover {
+  border-color: #fda4af;
+  color: #e11d48;
+  background: #fff1f2;
+}
+
+/* ---------- 2. UNIFIED HERO BANNER (#0B4C46 -> #0F1F2E) ---------- */
+.portal-hero-wrap {
+  max-width: 1320px;
+  margin: 22px auto 0;
+  padding: 0 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.portal-hero {
+  background: linear-gradient(135deg, var(--portal-teal-hero-start) 0%, var(--portal-teal-hero-end) 100%);
+  color: #ffffff;
+  border-radius: 22px;
+  padding: 26px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  box-shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.24);
+  margin-bottom: 22px;
+}
+
+.portal-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #f8fafc;
+  margin-bottom: 10px;
+}
+
+.portal-hero-title {
+  font-family: 'Righteous', 'Montserrat', sans-serif;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  line-height: 1.18;
+  margin-bottom: 8px;
+  color: #ffffff;
+  font-weight: 400;
+}
+
+.portal-hero-sub {
+  font-size: 0.9rem;
+  color: rgba(248, 250, 252, 0.86);
+  max-width: 680px;
+  line-height: 1.55;
+}
+
+.portal-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.portal-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  background: var(--portal-mint);
+  color: #ffffff;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.portal-hero-btn:hover {
+  background: #059669;
+  transform: translateY(-1px);
+}
+
+.portal-hero-btn--ghost {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.portal-hero-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* ---------- 3. UNIFIED PILL TABS BAR ---------- */
+.portal-tabs-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-bottom: 20px;
+  background: var(--portal-surface);
+  padding: 7px;
+  border-radius: 15px;
+  border: 1px solid var(--portal-border);
+  box-shadow: var(--portal-shadow);
+}
+
+.portal-tabs-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.portal-tab-btn {
+  flex: 1 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 15px;
+  border-radius: 11px;
+  border: none;
+  cursor: pointer;
+  background: transparent;
+  color: var(--portal-muted);
+  font-size: 0.83rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.portal-tab-btn:hover {
+  background: var(--portal-slate-bg);
+  color: var(--portal-navy);
+}
+
+.portal-tab-btn.active {
+  background: var(--portal-teal);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(11, 93, 86, 0.24);
+}
+
+.portal-tab-count {
+  background: rgba(15, 23, 42, 0.08);
+  color: inherit;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.portal-tab-btn.active .portal-tab-count {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* ---------- 4. CLEAN WHITE CARDS & SOFT BADGES ---------- */
+.portal-card-clean {
+  background: var(--portal-surface) !important;
+  border: 1px solid var(--portal-border) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--portal-shadow) !important;
+}
+
+.portal-badge-mint {
+  background: var(--portal-mint-bg);
+  color: var(--portal-mint-text);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.portal-badge-sky {
+  background: var(--portal-sky-bg);
+  color: var(--portal-sky-text);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.portal-badge-slate {
+  background: var(--portal-slate-bg);
+  color: var(--portal-slate);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* ---------- 5. RESPONSIVE ---------- */
+@media (max-width: 1080px) {
+  .portal-nav-container {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+  .portal-nav-dock {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  nav.portal-navbar {
+    padding: 10px 14px;
+  }
+  .portal-hero-wrap {
+    padding: 0 14px;
+  }
+  .portal-hero {
+    padding: 20px 18px;
+    border-radius: 18px;
+  }
+  .portal-brand-sub {
+    display: none;
+  }
+}

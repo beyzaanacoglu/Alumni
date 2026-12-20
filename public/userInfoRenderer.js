@@ -108,12 +108,12 @@ async function runAdminAiClassify() {
   if (!preview) return;
   if (!sender || !subject || !body) {
     preview.style.display = 'block';
-    preview.textContent = 'Lütfen gönderen, konu ve içerik alanlarını doldurun.';
+    preview.textContent = 'Please fill in sender, subject, and body.';
     return;
   }
   const base = window.location.pathname.toLowerCase().startsWith('/alumni') ? '/Alumni' : '';
   preview.style.display = 'block';
-  preview.textContent = 'Gemini ile sınıflandırılıyor...';
+  preview.textContent = 'Classifying with Gemini...';
   try {
     const headers = { 'Content-Type': 'application/json' };
     const token = localStorage.getItem('authToken');
@@ -134,7 +134,7 @@ async function runAdminAiClassify() {
       autoReplyDraft: data.autoReplyDraft
     }, null, 2);
   } catch {
-    preview.textContent = 'Sunucuya bağlanılamadı.';
+    preview.textContent = 'Could not connect to the server.';
   }
 }
 window.runAdminAiClassify = runAdminAiClassify;
@@ -144,11 +144,11 @@ async function sendAdminTestMail() {
   const statusEl = document.getElementById('admin-test-mail-status');
   const to = input ? input.value.trim() : '';
   if (!to) {
-    if (statusEl) statusEl.textContent = 'Lütfen geçerli bir alıcı e-posta adresi girin.';
+    if (statusEl) statusEl.textContent = 'Please enter a valid recipient email address.';
     return;
   }
   const base = window.location.pathname.toLowerCase().startsWith('/alumni') ? '/Alumni' : '';
-  if (statusEl) statusEl.textContent = 'Gönderiliyor...';
+  if (statusEl) statusEl.textContent = 'Sending...';
   try {
     const headers = { 'Content-Type': 'application/json' };
     const token = localStorage.getItem('authToken');
@@ -162,12 +162,12 @@ async function sendAdminTestMail() {
     const data = await res.json();
     if (statusEl) {
       statusEl.style.color = res.ok ? '#0f766e' : '#e11d48';
-      statusEl.textContent = res.ok ? (data.message || 'Test maili gönderildi.') : (data.error || 'Hata oluştu.');
+      statusEl.textContent = res.ok ? (data.message || 'Test email sent.') : (data.error || 'An error occurred.');
     }
   } catch {
     if (statusEl) {
       statusEl.style.color = '#e11d48';
-      statusEl.textContent = 'Sunucuya bağlanılamadı.';
+      statusEl.textContent = 'Could not connect to the server.';
     }
   }
 }

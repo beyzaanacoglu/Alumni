@@ -88,8 +88,8 @@
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.setAttribute('data-logout', 'true');
-    btn.title = 'Oturumu Kapat';
-    btn.innerHTML = '<i class="ti ti-logout"></i> <span>Çıkış Yap</span>';
+    btn.title = 'Log Out';
+    btn.innerHTML = '<i class="ti ti-logout"></i> <span>Log Out</span>';
     btn.addEventListener('click', logoutUser);
 
     const navTarget =

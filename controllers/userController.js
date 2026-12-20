@@ -61,10 +61,10 @@ const UserController = {
             <td>${u.email}</td>
             <td style="color: var(--text-muted); font-size: 0.85rem;">${date}</td>
             <td style="text-align: right; white-space: nowrap;">
-              <a href="${prefix}/users/${u.id}" style="color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 0.85rem; margin-right: 12px;">👁️ Detay</a>
-              <a href="${prefix}/users/${u.id}/edit" style="color: #a5b4fc; text-decoration: none; font-weight: 600; font-size: 0.85rem; margin-right: 12px;">✏️ Düzenle</a>
-              <form method="POST" action="${prefix}/users/${u.id}/delete" style="display: inline;" onsubmit="return confirm('Bu kullanıcıyı silmek istediğinize emin misiniz?');">
-                <button type="submit" style="background: none; border: none; color: #f87171; cursor: pointer; font-weight: 600; font-size: 0.85rem;">🗑️ Sil</button>
+              <a href="${prefix}/users/${u.id}" style="color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 0.85rem; margin-right: 12px;">👁️ Details</a>
+              <a href="${prefix}/users/${u.id}/edit" style="color: #a5b4fc; text-decoration: none; font-weight: 600; font-size: 0.85rem; margin-right: 12px;">✏️ Edit</a>
+              <form method="POST" action="${prefix}/users/${u.id}/delete" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this member?');">
+                <button type="submit" style="background: none; border: none; color: #f87171; cursor: pointer; font-weight: 600; font-size: 0.85rem;">🗑️ Delete</button>
               </form>
             </td>
           </tr>`;

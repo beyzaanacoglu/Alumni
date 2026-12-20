@@ -553,17 +553,17 @@
       <div>
         <div class="portal-hero-pill">
           <i class="ti ti-user-check"></i>
-          <span data-portal-user-pill>Yükleniyor...</span>
+          <span data-portal-user-pill>Loading...</span>
         </div>
-        <h1 class="portal-hero-title">Resmi Üniversite & Mezun Duyuruları</h1>
+        <h1 class="portal-hero-title">Official University & Alumni Announcements</h1>
         <p class="portal-hero-sub">
-          Akademik takvim, mezun buluşmaları, seminerler ve kurumsal topluluk duyurularını tek merkezden takip et veya yeni duyuru yayınla.
+          Follow the academic calendar, alumni reunions, seminars, and institutional community updates or publish a new announcement.
         </p>
       </div>
       <div class="portal-hero-actions">
         <a href="#create-announcement-form" class="portal-hero-btn" onclick="document.getElementById('title')?.focus()">
           <i class="ti ti-plus"></i>
-          <span>Yeni Duyuru</span>
+          <span>New Announcement</span>
         </a>
       </div>
     </section>
@@ -575,22 +575,22 @@
       <div class="glass-card">
         <div class="card-title">
           <i class="ti ti-pencil-plus"></i>
-          <span>Yeni Duyuru Yayınlayın</span>
+          <span>Publish New Announcement</span>
         </div>
         <form id="create-announcement-form" method="POST" action="/announcements">
           <div class="form-group">
-            <label for="title">Duyuru Başlığı</label>
-            <input type="text" id="title" name="title" placeholder="Örn: 2026 Geleneksel Mezun Buluşması" required />
+            <label for="title">Announcement Title</label>
+            <input type="text" id="title" name="title" placeholder="e.g. 2026 Annual Alumni Reunion" required />
           </div>
 
           <div class="form-group">
-            <label for="content">Duyuru İçeriği</label>
-            <textarea id="content" name="content" placeholder="Duyuru metnini saygılı ve açıklayıcı bir dille yazınız..." required></textarea>
+            <label for="content">Announcement Content</label>
+            <textarea id="content" name="content" placeholder="Write a clear and informative announcement..." required></textarea>
           </div>
 
           <button type="submit" class="btn-submit">
             <i class="ti ti-send"></i>
-            <span>Duyuruyu Yayınla</span>
+            <span>Publish Announcement</span>
           </button>
         </form>
       </div>
@@ -599,7 +599,7 @@
       <div class="glass-card">
         <div class="card-title">
           <i class="ti ti-list"></i>
-          <span>Yayınlanan Duyurular</span>
+          <span>Published Announcements</span>
         </div>
         <div class="announcements-list">
           <!-- ANNOUNCEMENT_LIST -->
@@ -608,8 +608,8 @@
     </div>
 
     <footer>
-      <p>© 2026 By Us, For Us • Mezun, Öğrenci & Akademi Ekosistemi</p>
-      <p><a href="/docs" style="color: var(--color-petrol); text-decoration: none; font-weight: 700;">API Dokümantasyonu (Swagger) →</a></p>
+      <p>© 2026 By Us, For Us • Alumni, Student & Academy Ecosystem</p>
+      <p><a href="/docs" style="color: var(--color-petrol); text-decoration: none; font-weight: 700;">API Documentation (Swagger) →</a></p>
     </footer>
   </div>
 

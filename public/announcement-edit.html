@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Duyuru Düzenle - By Us, For Us</title>
+  <title>Edit Announcement - By Us, For Us</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -183,24 +183,24 @@
   <div class="glow glow-2"></div>
 
   <div class="edit-card">
-    <span class="tag">Duyuru Düzenleme</span>
-    <h1>Duyuruyu Güncelle</h1>
+    <span class="tag">Edit Announcement</span>
+    <h1>Update Announcement</h1>
 
     <!-- ERROR_BANNER -->
 
     <form method="POST" action="/announcements/{{ANNOUNCEMENT_ID}}/update">
       <div class="form-group">
-        <label for="title">Duyuru Başlığı</label>
+        <label for="title">Announcement Title</label>
         <input type="text" id="title" name="title" value="{{ANNOUNCEMENT_TITLE}}" required />
       </div>
 
       <div class="form-group" style="margin-top: 14px;">
-        <label for="content">Duyuru İçeriği</label>
+        <label for="content">Announcement Content</label>
         <textarea id="content" name="content" required>{{ANNOUNCEMENT_CONTENT}}</textarea>
       </div>
 
-      <button type="submit" class="btn-submit">Değişiklikleri Kaydet</button>
-      <a href="/announcements" class="btn-cancel">İptal</a>
+      <button type="submit" class="btn-submit">Save Changes</button>
+      <a href="/announcements" class="btn-cancel">Cancel</a>
     </form>
   </div>
 

@@ -51,7 +51,7 @@ function guardian404Middleware(req, res, path) {
 
   // 2. HTML Yanıtı (Tarayıcı gezintisi için)
   const htmlResponse = `<!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -73,13 +73,13 @@ function guardian404Middleware(req, res, path) {
   <div class="card">
     <div class="code">404</div>
     <span class="badge">404 Guardian Protected</span>
-    <h2>Aradığınız Kaynak Bulunamadı</h2>
+    <h2>Resource Not Found</h2>
     <div class="reason-box">
-      <div class="reason-title">Gerekçe (Reason):</div>
+      <div class="reason-title">Reason:</div>
       <div>${reason}</div>
     </div>
-    <div class="suggestion">💡 <strong>Öneri:</strong> ${suggestion}</div>
-    <a href="/" class="btn">Ana Sayfaya Dön</a>
+    <div class="suggestion"><strong>Suggestion:</strong> ${suggestion}</div>
+    <a href="/" class="btn">Back to Home</a>
   </div>
 </body>
 </html>`;

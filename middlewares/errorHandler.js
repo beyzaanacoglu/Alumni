@@ -11,14 +11,14 @@ function errorHandler(err, req, res, next) {
   // 1. HTTP Statü Kodunu Belirle (Varsayılan: 500 Internal Server Error)
   let statusCode = err.statusCode || 500;
   let errorName = err.name || 'InternalServerError';
-  let message = err.message || 'Sunucu tarafında beklenmeyen bir hata meydana geldi.';
+  let message = err.message || 'An unexpected server error occurred.';
 
   // Özel / Veritabanı Hata Tiplerini Normalize Et
   if (err.name === 'DuplicateError' || err.code === '23505') {
     // PostgreSQL unique constraint ihlali
     statusCode = 409;
     errorName = 'DuplicateError';
-    message = err.message || 'Bu kayıt zaten mevcut veya benzersizlik kısıtı ihlal edildi.';
+    message = err.message || 'This record already exists or violates a uniqueness constraint.';
   } else if (err.name === 'NotFoundError') {
     statusCode = 404;
     errorName = 'NotFoundError';
@@ -29,7 +29,7 @@ function errorHandler(err, req, res, next) {
     // JSON body parse hatası
     statusCode = 400;
     errorName = 'BadJsonFormat';
-    message = 'Gönderilen JSON verisi geçersiz sözdizimine (syntax) sahip.';
+    message = 'The submitted JSON payload has invalid syntax.';
   }
 
   // 2. Hata Detayını logs/error.log Dosyasına Kaydet (gerçek mesaj ve stack her zaman loglanır)
@@ -48,7 +48,7 @@ function errorHandler(err, req, res, next) {
   // Production ortamında 5xx iç hata detaylarını istemciye sızdırma
   const isProd = process.env.NODE_ENV === 'production';
   const clientMessage = (isProd && statusCode >= 500)
-    ? 'Sunucu tarafında beklenmeyen bir hata meydana geldi.'
+    ? 'An unexpected server error occurred.'
     : message;
 
   // 4. Yanıt Başlığı ve Formatı
@@ -74,7 +74,7 @@ function errorHandler(err, req, res, next) {
   // HTML Yanıtı (Tarayıcı için - 5xx Guardian)
   const htmlBody = `
     <!DOCTYPE html>
-    <html lang="tr">
+    <html lang="en">
     <head>
       <meta charset="UTF-8">
       <title>${statusCode} - ${errorName}</title>
@@ -91,7 +91,7 @@ function errorHandler(err, req, res, next) {
         <h1>${statusCode}</h1>
         <h3>${errorName}</h3>
         <p>${clientMessage}</p>
-        <a href="/">Ana Sayfaya Dön</a>
+        <a href="/">Back to Home</a>
       </div>
     </body>
     </html>

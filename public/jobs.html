@@ -999,11 +999,11 @@
       <div>
         <div class="portal-hero-pill">
           <i class="ti ti-user-check"></i>
-          <span data-portal-user-pill>Yükleniyor...</span>
+          <span data-portal-user-pill>Loading...</span>
         </div>
         <h1 class="portal-hero-title">Jobs, Internships & Ventures</h1>
         <p class="portal-hero-sub">
-          Mezun şirketlerinden güncel iş ve staj fırsatlarını keşfet, harita üzerinden incele ve tek tıkla başvurunu takip et.
+          Discover current jobs and internships from alumni companies, explore them on the map, and track your applications in one click.
         </p>
       </div>
       <div class="portal-hero-actions">
@@ -1039,7 +1039,7 @@
         <i class="ti ti-clipboard-list"></i> My Applications <span class="portal-tab-count tab-badge" id="badge-my-apps-count">0</span>
       </button>
       <button class="portal-tab-btn tab-btn" id="tab-btn-manage" onclick="switchTab('manage')">
-        <i class="ti ti-settings"></i> İlan Yönetimi & Başvuranlar <span class="portal-tab-count tab-badge" id="badge-manage-count">0</span>
+        <i class="ti ti-settings"></i> Manage Postings & Applicants <span class="portal-tab-count tab-badge" id="badge-manage-count">0</span>
       </button>
     </div>
 
@@ -1049,65 +1049,65 @@
         <!-- Soru 2: B - Sol Kenar Çubuğu (Sidebar Filters) -->
         <aside class="sidebar">
           <div class="sidebar-title">
-            <span>Filtreler</span>
-            <button class="clear-filters-btn" onclick="resetFilters()">Temizle</button>
+            <span>Filters</span>
+            <button class="clear-filters-btn" onclick="resetFilters()">Clear</button>
           </div>
 
           <div class="filter-group">
-            <label class="filter-label" for="search-input">Arama</label>
-            <input type="text" id="search-input" class="filter-input" placeholder="Pozisyon, şirket veya yetenek..." oninput="handleFilterChange()">
+            <label class="filter-label" for="search-input">Search</label>
+            <input type="text" id="search-input" class="filter-input" placeholder="Role, company, or skill..." oninput="handleFilterChange()">
           </div>
 
           <div class="filter-group">
-            <label class="filter-label" for="filter-type">Çalışma Türü</label>
+            <label class="filter-label" for="filter-type">Employment Type</label>
             <select id="filter-type" class="filter-select" onchange="handleFilterChange()">
-              <option value="">Tümü</option>
-              <option value="full_time">Tam Zamanlı (Full-Time)</option>
-              <option value="internship">Staj (Internship)</option>
-              <option value="volunteer">Gönüllü (Volunteer)</option>
+              <option value="">All</option>
+              <option value="full_time">Full-Time</option>
+              <option value="internship">Internship</option>
+              <option value="volunteer">Volunteer</option>
               <option value="project">Proje (Project)</option>
-              <option value="part_time">Yarı Zamanlı (Part-Time)</option>
-              <option value="contract">Sözleşmeli (Contract)</option>
+              <option value="part_time">Part-Time</option>
+              <option value="contract">Contract</option>
             </select>
           </div>
 
           <div class="filter-group">
-            <label class="filter-label" for="filter-mode">Çalışma Modeli</label>
+            <label class="filter-label" for="filter-mode">Work Mode</label>
             <select id="filter-select-mode" class="filter-select" onchange="handleFilterChange()">
-              <option value="">Tümü</option>
-              <option value="hybrid">Hibrit (Hybrid)</option>
-              <option value="remote">Uzaktan (Remote)</option>
+              <option value="">All</option>
+              <option value="hybrid">Hybrid</option>
+              <option value="remote">Remote</option>
               <option value="onsite">Ofiste (Onsite)</option>
             </select>
           </div>
 
           <div class="filter-group">
-            <label class="filter-label" for="filter-city">Şehir</label>
+            <label class="filter-label" for="filter-city">City</label>
             <select id="filter-city" class="filter-select" onchange="handleFilterChange()">
-              <option value="">Tüm Şehirler</option>
-              <option value="Istanbul">İstanbul</option>
+              <option value="">All Cities</option>
+              <option value="Istanbul">Istanbul</option>
               <option value="Ankara">Ankara</option>
-              <option value="Izmir">İzmir</option>
+              <option value="Izmir">Izmir</option>
               <option value="Bursa">Bursa</option>
               <option value="Berlin">Berlin</option>
             </select>
           </div>
 
           <div class="filter-group">
-            <label class="filter-label" for="filter-status">İlan Durumu</label>
+            <label class="filter-label" for="filter-status">Status</label>
             <select id="filter-status" class="filter-select" onchange="handleFilterChange()">
-              <option value="">Tümü</option>
-              <option value="open" selected>Sadece Açık İlanlar</option>
-              <option value="closed">Kapalı İlanlar</option>
+              <option value="">All</option>
+              <option value="open" selected>Open Postings Only</option>
+              <option value="closed">Closed Postings</option>
             </select>
           </div>
 
           <div class="filter-group">
-            <label class="filter-label" for="filter-app-mode">Başvuru Kanalı</label>
+            <label class="filter-label" for="filter-app-mode">Application Channel</label>
             <select id="filter-app-mode" class="filter-select" onchange="handleFilterChange()">
-              <option value="">Tümü</option>
-              <option value="internal">Dahili Başvuru (Portal Üzerinden)</option>
-              <option value="external">Harici Yönlendirme (Şirket Sitesi)</option>
+              <option value="">All</option>
+              <option value="internal">Internal Application (Portal)</option>
+              <option value="external">External Link (Company Site)</option>
             </select>
           </div>
         </aside>
@@ -1115,11 +1115,11 @@
         <!-- Sağ Alan: Toolbar + Card Grid + Harita -->
         <main class="content-area">
           <div class="toolbar">
-            <div class="results-count" id="results-count-text">İlanlar yükleniyor...</div>
+            <div class="results-count" id="results-count-text">Loading opportunities...</div>
             <div class="toolbar-actions">
               <!-- Soru 5: Haritada Göster Butonu -->
               <button class="toggle-view-btn" id="toggle-map-btn" onclick="toggleMapView()">
-                🗺️ Haritada Göster
+                View on Map
               </button>
             </div>
           </div>
@@ -1129,7 +1129,7 @@
 
           <!-- Soru 1: A - Kart Izgarası (Card Grid) -->
           <div class="jobs-grid" id="jobs-grid">
-            <div class="empty-state">İlanlar taranıyor...</div>
+            <div class="empty-state">Loading opportunities...</div>
           </div>
         </main>
       </div>
@@ -1140,14 +1140,14 @@
       <div style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 18px 22px; backdrop-filter: blur(16px); margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
         <div>
           <h3 style="font-size: 1.15rem; color: #fff; display: flex; align-items: center; gap: 8px;">
-            🗺️ İnteraktif İlan & Kariyer Haritası (Leaflet.js)
+            Interactive Opportunities & Career Map (Leaflet.js)
           </h3>
           <p style="color: var(--text-muted); font-size: 0.86rem; margin-top: 3px;">
-            Lokasyon koordinatları olan iş, staj ve proje fırsatları haritada işaretlenmiştir. İlan detayına gitmek veya başvurmak için pinlere tıklayabilirsiniz.
+            Opportunities with location coordinates are pinned on the map. Click any marker to view details or apply.
           </p>
         </div>
         <div style="display: flex; gap: 8px;">
-          <button class="btn btn-primary" onclick="switchTab('jobs')">📋 Kart Listesine Geç</button>
+          <button class="btn btn-primary" onclick="switchTab('jobs')">Switch to Card View</button>
         </div>
       </div>
 
@@ -1158,11 +1158,11 @@
         <!-- Haritadaki İlanların Listesi -->
         <div style="background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 18px; backdrop-filter: blur(16px); max-height: 600px; overflow-y: auto;">
           <h4 style="font-size: 0.95rem; color: #fff; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;">
-            <span>📍 Haritadaki İlanlar</span>
+            <span>Pinned Opportunities</span>
             <span class="tab-badge" id="map-sidebar-count">0</span>
           </h4>
           <div id="map-sidebar-list" style="display: flex; flex-direction: column; gap: 10px;">
-            <div class="empty-state">İlanlar taranıyor...</div>
+            <div class="empty-state">Loading opportunities...</div>
           </div>
         </div>
       </div>
@@ -1174,16 +1174,16 @@
         <table>
           <thead>
             <tr>
-              <th>İlan Başlığı & Şirket</th>
-              <th>Başvuru Tipi</th>
-              <th>Ön Yazı (Cover Letter)</th>
-              <th>Başvuru Tarihi</th>
-              <th>Durum</th>
-              <th>İşlem</th>
+              <th>Role & Company</th>
+              <th>Application Type</th>
+              <th>Cover Letter</th>
+              <th>Applied Date</th>
+              <th>Status</th>
+              <th>Action</th>
             </tr>
           </thead>
           <tbody id="my-apps-tbody">
-            <tr><td colspan="6" class="empty-state">Başvurularınız yükleniyor...</td></tr>
+            <tr><td colspan="6" class="empty-state">Loading your applications...</td></tr>
           </tbody>
         </table>
       </div>
@@ -1193,36 +1193,36 @@
     <div id="tab-content-manage" style="display: none;">
       <!-- Yeni İlan Yayınlama Formu -->
       <div class="create-job-card">
-        <h3 style="margin-bottom: 14px; font-size: 1.15rem; color: #fff;">➕ Yeni İlan / Staj / Proje Yayınla</h3>
+        <h3 style="margin-bottom: 14px; font-size: 1.15rem; color: #fff;">Publish New Job / Internship / Project</h3>
         <form id="create-job-form" onsubmit="handleCreateJob(event)">
           <div class="form-grid-2">
             <div class="form-group">
-              <label>İlan Başlığı *</label>
-              <input type="text" class="form-control" id="new-title" placeholder="Örn: Junior Frontend React Geliştirici" required>
+              <label>Job Title *</label>
+              <input type="text" class="form-control" id="new-title" placeholder="e.g. Junior Frontend React Developer" required>
             </div>
             <div class="form-group">
-              <label>Şirket / Kurum Adı *</label>
-              <input type="text" class="form-control" id="new-company" placeholder="Örn: Trendyol veya Mezunlar Kulübü" required>
+              <label>Company / Organization *</label>
+              <input type="text" class="form-control" id="new-company" placeholder="e.g. Acme Corp or Alumni Club" required>
             </div>
           </div>
 
           <div class="form-grid-2">
             <div class="form-group">
-              <label>Çalışma Türü *</label>
+              <label>Employment Type *</label>
               <select class="form-control" id="new-type" required>
-                <option value="full_time">Tam Zamanlı (Full-Time)</option>
-                <option value="internship">Staj (Internship)</option>
-                <option value="volunteer">Gönüllü Topluluk Projesi (Volunteer)</option>
-                <option value="project">Ar-Ge / Mezun Projesi (Project)</option>
-                <option value="part_time">Yarı Zamanlı (Part-Time)</option>
-                <option value="contract">Sözleşmeli (Contract)</option>
+                <option value="full_time">Full-Time</option>
+                <option value="internship">Internship</option>
+                <option value="volunteer">Volunteer Community Project</option>
+                <option value="project">Ar-Ge / Alumni Project</option>
+                <option value="part_time">Part-Time</option>
+                <option value="contract">Contract</option>
               </select>
             </div>
             <div class="form-group">
-              <label>Çalışma Modeli *</label>
+              <label>Work Mode *</label>
               <select class="form-control" id="new-mode" required>
                 <option value="hybrid">Hibrit</option>
-                <option value="remote">Uzaktan (Remote)</option>
+                <option value="remote">Remote</option>
                 <option value="onsite">Ofiste (Onsite)</option>
               </select>
             </div>
@@ -1230,40 +1230,40 @@
 
           <div class="form-grid-2">
             <div class="form-group">
-              <label>Şehir</label>
-              <input type="text" class="form-control" id="new-city" placeholder="Örn: İstanbul">
+              <label>City</label>
+              <input type="text" class="form-control" id="new-city" placeholder="e.g. Istanbul">
             </div>
             <div class="form-group">
-              <label>Son Başvuru Tarihi</label>
+              <label>Application Deadline</label>
               <input type="date" class="form-control" id="new-deadline">
             </div>
           </div>
 
           <div class="form-group">
-            <label>Harici Başvuru Bağlantısı (Varsa dış link, yoksa boş bırakın)</label>
-            <input type="url" class="form-control" id="new-external-link" placeholder="https://careers.company.com/job/123 (Boş bırakırsanız adaylar portal içi başvurur)">
+            <label>External Application Link (Optional — leave blank for internal portal applications)</label>
+            <input type="url" class="form-control" id="new-external-link" placeholder="https://careers.company.com/job/123 (leave blank for portal applications)">
           </div>
 
           <div class="form-group">
-            <label>Aranan Yetkinlikler (Virgülle ayırın)</label>
-            <input type="text" class="form-control" id="new-skills" placeholder="Örn: Node.js, PostgreSQL, Docker, Git">
+            <label>Required Skills (comma-separated)</label>
+            <input type="text" class="form-control" id="new-skills" placeholder="e.g. Node.js, PostgreSQL, Docker, Git">
           </div>
 
           <div class="form-group">
-            <label>İlan Detaylı Açıklaması *</label>
-            <textarea class="form-control" id="new-description" rows="3" placeholder="Pozisyon görev tanımı, aranan nitelikler..." required></textarea>
+            <label>Detailed Description *</label>
+            <textarea class="form-control" id="new-description" rows="3" placeholder="Role responsibilities, qualifications..." required></textarea>
           </div>
 
           <div style="display: flex; justify-content: flex-end;">
-            <button type="submit" class="btn btn-primary" id="btn-submit-job">🚀 İlanı Yayınla</button>
+            <button type="submit" class="btn btn-primary" id="btn-submit-job">Publish Opportunity</button>
           </div>
         </form>
       </div>
 
       <!-- Yayınlanan İlanlar ve Başvuru İnceleme Tablosu -->
-      <h3 style="margin-bottom: 12px; font-size: 1.15rem; color: #fff;">📂 Yayınlanan İlanlar ve Aday Başvuruları</h3>
+      <h3 style="margin-bottom: 12px; font-size: 1.15rem; color: #fff;">Published Postings & Candidate Applications</h3>
       <div id="manage-postings-list">
-        <div class="empty-state">İlanlar yükleniyor...</div>
+        <div class="empty-state">Loading opportunities...</div>
       </div>
     </div>
   </div>
@@ -1274,8 +1274,8 @@
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal('apply-modal')">✕</button>
       <div class="modal-header">
-        <h2 id="apply-modal-job-title">İlana Başvur</h2>
-        <p id="apply-modal-company-info">Şirket bilgisi</p>
+        <h2 id="apply-modal-job-title">Apply for Opportunity</h2>
+        <p id="apply-modal-company-info">Company info</p>
       </div>
 
       <form id="apply-form" onsubmit="submitApplication(event)">
@@ -1283,18 +1283,18 @@
         <input type="hidden" id="apply-job-type">
 
         <div class="form-group">
-          <label>Başvuru Yapan Aday:</label>
+          <label>Applicant:</label>
           <input type="text" class="form-control" id="apply-candidate-display" readonly style="opacity: 0.8; cursor: not-allowed;">
         </div>
 
         <div class="form-group">
-          <label>Ön Yazı (Cover Letter) - <small style="color: var(--accent); cursor: pointer;" onclick="insertSampleCoverLetter()">Örnek Yazı Ekle</small></label>
-          <textarea class="form-control" id="apply-cover-letter" rows="5" placeholder="Kendinizi, yeteneklerinizi ve bu pozisyona neden uygun olduğunuzu anlatan kısa bir not yazın..." required></textarea>
+          <label>Cover Letter - <small style="color: var(--accent); cursor: pointer;" onclick="insertSampleCoverLetter()">Insert Sample</small></label>
+          <textarea class="form-control" id="apply-cover-letter" rows="5" placeholder="Write a short note about yourself, your skills, and why you are a great fit for this role..." required></textarea>
         </div>
 
         <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
-          <button type="button" class="btn btn-secondary" onclick="closeModal('apply-modal')">İptal</button>
-          <button type="submit" class="btn btn-primary" id="btn-submit-app">📩 Başvuruyu Gönder</button>
+          <button type="button" class="btn btn-secondary" onclick="closeModal('apply-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btn-submit-app">Submit Application</button>
         </div>
       </form>
     </div>
@@ -1306,13 +1306,13 @@
       <button class="modal-close" onclick="closeModal('detail-modal')">✕</button>
       <div class="modal-header">
         <div style="display: flex; gap: 8px; margin-bottom: 6px;" id="detail-modal-badges"></div>
-        <h2 id="detail-modal-title">İlan Detayı</h2>
+        <h2 id="detail-modal-title">View Details</h2>
         <p id="detail-modal-company" style="color: var(--accent); font-weight: 600;"></p>
       </div>
 
       <div style="display: flex; flex-direction: column; gap: 16px; font-size: 0.9rem;">
         <div>
-          <h4 style="color: #fff; margin-bottom: 6px;">İş Tanımı & Detaylar</h4>
+          <h4 style="color: #fff; margin-bottom: 6px;">Job Description & Details</h4>
           <p id="detail-modal-desc" style="color: var(--text-muted); line-height: 1.6; white-space: pre-wrap;"></p>
         </div>
 
@@ -1323,13 +1323,13 @@
 
         <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--card-border); padding: 12px; border-radius: 10px; font-size: 0.82rem; color: var(--text-muted);">
           <div>📍 <strong>Konum:</strong> <span id="detail-modal-location">-</span></div>
-          <div style="margin-top: 4px;">⏳ <strong>Son Başvuru:</strong> <span id="detail-modal-deadline">-</span></div>
-          <div style="margin-top: 4px;" id="detail-modal-contact-row">✉️ <strong>İletişim:</strong> <span id="detail-modal-contact">-</span></div>
+          <div style="margin-top: 4px;">⏳ <strong>Deadline:</strong> <span id="detail-modal-deadline">-</span></div>
+          <div style="margin-top: 4px;" id="detail-modal-contact-row">✉️ <strong>Contact:</strong> <span id="detail-modal-contact">-</span></div>
         </div>
       </div>
 
       <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px;" id="detail-modal-actions">
-        <button type="button" class="btn btn-secondary" onclick="closeModal('detail-modal')">Kapat</button>
+        <button type="button" class="btn btn-secondary" onclick="closeModal('detail-modal')">Close</button>
       </div>
     </div>
   </div>
@@ -1354,12 +1354,12 @@
 
     // Çeviri Tablosu
     const TYPE_LABELS = {
-      full_time: 'Tam Zamanlı',
-      part_time: 'Yarı Zamanlı',
+      full_time: 'Full-Time',
+      part_time: 'Part-Time',
       internship: 'Staj',
-      volunteer: 'Gönüllü Proje',
+      volunteer: 'Volunteer Project',
       project: 'Ar-Ge Projesi',
-      contract: 'Sözleşmeli'
+      contract: 'Contract'
     };
 
     const MODE_LABELS = {
@@ -1369,13 +1369,13 @@
     };
 
     const STATUS_LABELS = {
-      open: 'Açık',
-      closed: 'Kapalı',
-      pending: 'Beklemede',
-      submitted: 'İletildi',
-      reviewing: 'İnceleniyor',
-      accepted: 'Kabul Edildi',
-      rejected: 'Reddedildi'
+      open: 'Open',
+      closed: 'Closed',
+      pending: 'Pending',
+      submitted: 'Submitted',
+      reviewing: 'Reviewing',
+      accepted: 'Accepted',
+      rejected: 'Rejected'
     };
 
     // DOM Ready
@@ -1404,7 +1404,7 @@
         renderManagePostings();
       }
 
-      showToast(`Aktif rol değiştirildi: ${displayName}`, 'success');
+      showToast(`Active role switched to: ${displayName}`, 'success');
     }
 
     // Sekme Değiştirme
@@ -1432,7 +1432,7 @@
     async function fetchJobs() {
       try {
         const res = await fetch('/api/job-postings');
-        if (!res.ok) throw new Error('İlanlar alınamadı');
+        if (!res.ok) throw new Error('Could not load opportunities');
         allPostings = await res.json();
         
         document.getElementById('badge-jobs-count').textContent = allPostings.length;
@@ -1448,7 +1448,7 @@
       } catch (err) {
         document.getElementById('jobs-grid').innerHTML = `
           <div class="empty-state" style="color: var(--status-rejected);">
-            ❌ İlanlar yüklenirken bir hata oluştu: ${err.message}
+            Error loading opportunities: ${err.message}
           </div>`;
       }
     }
@@ -1503,10 +1503,10 @@
     // Kart Izgarasını Render Et (Soru 1: A)
     function renderJobs(postings) {
       const grid = document.getElementById('jobs-grid');
-      document.getElementById('results-count-text').innerHTML = `<strong>${postings.length}</strong> ilan listeleniyor`;
+      document.getElementById('results-count-text').innerHTML = `<strong>${postings.length}</strong> opportunities found`;
 
       if (!postings || postings.length === 0) {
-        grid.innerHTML = `<div class="empty-state">Kriterlerinize uygun iş veya staj ilanı bulunamadı.</div>`;
+        grid.innerHTML = `<div class="empty-state">No jobs or internships match your current filters.</div>`;
         return;
       }
 
@@ -1520,16 +1520,16 @@
         const statusLabel = STATUS_LABELS[p.status] || p.status;
 
         const skills = (p.requiredSkills || '').split(',').map(s => s.trim()).filter(Boolean);
-        const deadline = p.applicationDeadline ? new Date(p.applicationDeadline).toLocaleDateString('tr-TR') : 'Süresiz';
+        const deadline = p.applicationDeadline ? new Date(p.applicationDeadline).toLocaleDateString('tr-TR') : 'No Deadline';
 
         // Başvuru Butonu
         let actionBtn = '';
         if (p.externalApplicationLink) {
-          actionBtn = `<a href="${p.externalApplicationLink}" target="_blank" rel="noopener" class="btn btn-external">🔗 Şirket Sitesinden Başvur</a>`;
+          actionBtn = `<a href="${p.externalApplicationLink}" target="_blank" rel="noopener" class="btn btn-external">Apply on Company Website</a>`;
         } else if (p.status === 'open') {
-          actionBtn = `<button class="btn btn-primary" onclick="openApplyModal(${p.id})">📝 Başvur</button>`;
+          actionBtn = `<button class="btn btn-primary" onclick="openApplyModal(${p.id})">Apply</button>`;
         } else {
-          actionBtn = `<button class="btn btn-secondary" disabled style="opacity: 0.5;">Kapalı</button>`;
+          actionBtn = `<button class="btn btn-secondary" disabled style="opacity: 0.5;">Closed</button>`;
         }
 
         return `
@@ -1548,7 +1548,7 @@
               <div class="card-meta-tags">
                 <span class="meta-tag">💼 ${typeLabel}</span>
                 <span class="meta-tag">🌐 ${modeLabel}</span>
-                ${p.city ? `<span class="meta-tag" style="cursor: pointer; color: var(--accent); border-color: rgba(6, 182, 212, 0.35); background: rgba(6, 182, 212, 0.08);" onclick="goToJobOnMap(${p.id})" title="Bu ilanın haritadaki konumuna git">📍 ${escapeHtml(p.city)} (Haritada Gör) ↗</span>` : ''}
+                ${p.city ? `<span class="meta-tag" style="cursor: pointer; color: var(--accent); border-color: rgba(6, 182, 212, 0.35); background: rgba(6, 182, 212, 0.08);" onclick="goToJobOnMap(${p.id})" title="View this posting on the map">📍 ${escapeHtml(p.city)} (View on Map) ↗</span>` : ''}
               </div>
 
               <p class="card-desc" style="margin-top: 10px;">${escapeHtml(p.description)}</p>
@@ -1563,7 +1563,7 @@
             <div class="card-footer">
               <span class="deadline-text">⏳ ${deadline}</span>
               <div class="card-actions">
-                <button class="btn btn-secondary" onclick="openDetailModal(${p.id})">Detay</button>
+                <button class="btn btn-secondary" onclick="openDetailModal(${p.id})">Details</button>
                 ${actionBtn}
               </div>
             </div>
@@ -1581,7 +1581,7 @@
       if (!window.L) {
         mapDiv.innerHTML = `
           <div class="empty-state" style="padding: 60px 20px; color: var(--status-rejected);">
-            ❌ Leaflet.js kütüphanesi yüklenemedi. Lütfen internet bağlantınızı kontrol edip sayfayı yenileyin.
+            Leaflet.js library could not be loaded. Please check your internet connection and refresh the page.
           </div>`;
         return;
       }
@@ -1626,7 +1626,7 @@
       const sidebarList = document.getElementById('map-sidebar-list');
       if (sidebarList) {
         if (mappedPostings.length === 0) {
-          sidebarList.innerHTML = `<div class="empty-state">Haritada gösterilecek koordinatlı ilan bulunamadı.</div>`;
+          sidebarList.innerHTML = `<div class="empty-state">No opportunities with map coordinates found.</div>`;
         } else {
           sidebarList.innerHTML = mappedPostings.map(p => `
             <div style="background: rgba(255, 255, 255, 0.04); border: 1px solid var(--card-border); border-radius: 10px; padding: 12px; cursor: pointer; transition: all 0.2s ease;"
@@ -1637,7 +1637,7 @@
               <div style="color: var(--accent); font-size: 0.78rem; margin: 2px 0;">🏢 ${escapeHtml(p.companyName)} (${escapeHtml(p.city || '')})</div>
               <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px;">
                 <span class="meta-tag" style="font-size: 0.7rem;">${TYPE_LABELS[p.employmentType] || p.employmentType}</span>
-                <span style="color: var(--text-muted); font-size: 0.72rem;">📍 Pini Aç →</span>
+                <span style="color: var(--text-muted); font-size: 0.72rem;">Open Pin →</span>
               </div>
             </div>
           `).join('');
@@ -1656,10 +1656,10 @@
           <div style="font-family: sans-serif; color: #0f172a; min-width: 220px; line-height: 1.4;">
             <strong style="font-size: 14px; color: #1e293b; display: block; margin-bottom: 3px;">${escapeHtml(p.title)}</strong>
             <div style="font-size: 12px; color: #4338ca; font-weight: 600;">🏢 ${escapeHtml(p.companyName)} (${escapeHtml(p.city || '')})</div>
-            <div style="font-size: 11px; color: #64748b; margin: 4px 0;">Çalışma: <strong>${TYPE_LABELS[p.employmentType] || p.employmentType}</strong> (${MODE_LABELS[p.workMode] || p.workMode})</div>
+            <div style="font-size: 11px; color: #64748b; margin: 4px 0;">Type: <strong>${TYPE_LABELS[p.employmentType] || p.employmentType}</strong> (${MODE_LABELS[p.workMode] || p.workMode})</div>
             <div style="margin-top: 8px; display: flex; gap: 6px;">
-              <button onclick="openDetailModal(${p.id})" style="background: #4f46e5; color: #fff; border: none; padding: 5px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600;">İlan Detayı</button>
-              ${p.externalApplicationLink ? '' : `<button onclick="openApplyModal(${p.id})" style="background: #10b981; color: #fff; border: none; padding: 5px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600;">Başvur</button>`}
+              <button onclick="openDetailModal(${p.id})" style="background: #4f46e5; color: #fff; border: none; padding: 5px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600;">View Details</button>
+              ${p.externalApplicationLink ? '' : `<button onclick="openApplyModal(${p.id})" style="background: #10b981; color: #fff; border: none; padding: 5px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600;">Apply</button>`}
             </div>
           </div>
         `;
@@ -1690,9 +1690,9 @@
       if (zoomContainer && !zoomContainer.querySelector('.leaflet-control-zoom-reset')) {
         const resetBtn = L.DomUtil.create('a', 'leaflet-control-zoom-reset leaflet-bar-part', zoomContainer);
         resetBtn.href = '#';
-        resetBtn.title = 'Tüm Pinleri Odakla (Haritayı Yenile)';
+        resetBtn.title = 'Fit All Markers (Reset Map)';
         resetBtn.setAttribute('role', 'button');
-        resetBtn.setAttribute('aria-label', 'Tüm Pinleri Odakla');
+        resetBtn.setAttribute('aria-label', 'Fit All Markers');
         resetBtn.innerHTML = '🔄';
         resetBtn.style.fontSize = '14px';
         resetBtn.style.display = 'flex';
@@ -1734,7 +1734,7 @@
 
       document.getElementById('apply-job-id').value = job.id;
       document.getElementById('apply-job-type').value = job.employmentType || 'job';
-      document.getElementById('apply-modal-job-title').textContent = `${job.title} - Başvuru`;
+      document.getElementById('apply-modal-job-title').textContent = `${job.title} - Application`;
       document.getElementById('apply-modal-company-info').textContent = `🏢 ${job.companyName} | ${TYPE_LABELS[job.employmentType] || job.employmentType}`;
       document.getElementById('apply-candidate-display').value = `${currentUserName} (ID: ${currentUserId})`;
       document.getElementById('apply-cover-letter').value = '';
@@ -1747,13 +1747,13 @@
       const textarea = document.getElementById('apply-cover-letter');
 
       if (type === 'internship') {
-        textarea.value = 'Merhaba, lisans eğitimim kapsamında şirketinizin dinamik ekibinde stajyer mühendis olarak yer almak ve gerçek dünya projelerinde pratik tecrübe edinmek istiyorum.';
+        textarea.value = 'Hello, I would love to join your team as an intern to gain hands-on experience on real-world projects.';
       } else if (type === 'volunteer') {
-        textarea.value = 'Merhaba, mezunlarımızın başlattığı bu açık kaynak gönüllü topluluk projesine kodlama, dokümantasyon ve test süreçlerinde gönüllü destek vermek istiyorum.';
+        textarea.value = 'Hello, I would like to volunteer on this open-source alumni community project in coding, documentation, and testing.';
       } else if (type === 'project') {
-        textarea.value = 'Merhaba, duyurulan mezun projesinin gereksinimlerini inceledim. Mimari tasarım ve veri tabanı entegrasyonu aşamalarında katkı sunmak istiyorum.';
+        textarea.value = 'Hello, I reviewed the alumni project requirements and would love to contribute to architecture and database integration.';
       } else {
-        textarea.value = 'Merhaba, ilanınızda belirtilen yetkinlikler yazılım geliştirme alanındaki hedeflerimle ve üniversitede geliştirdiğim projelerle birebir örtüşüyor. Ekibinize katılarak hızla katma değer üretmek isterim.';
+        textarea.value = 'Hello, the skills listed in your posting closely match my software engineering goals and university projects. I would love to contribute to your team.';
       }
     }
 
@@ -1765,7 +1765,7 @@
       document.getElementById('detail-modal-company').textContent = `🏢 ${job.companyName}`;
       document.getElementById('detail-modal-desc').textContent = job.description;
       document.getElementById('detail-modal-location').textContent = `${job.city || '-'}, ${job.country || 'TR'} (${MODE_LABELS[job.workMode] || job.workMode})`;
-      document.getElementById('detail-modal-deadline').textContent = job.applicationDeadline ? new Date(job.applicationDeadline).toLocaleDateString('tr-TR') : 'Süresiz';
+      document.getElementById('detail-modal-deadline').textContent = job.applicationDeadline ? new Date(job.applicationDeadline).toLocaleDateString('tr-TR') : 'No Deadline';
       
       const contactRow = document.getElementById('detail-modal-contact-row');
       if (job.contactEmail) {
@@ -1791,12 +1791,12 @@
       const actionsBox = document.getElementById('detail-modal-actions');
       let applyBtn = '';
       if (job.externalApplicationLink) {
-        applyBtn = `<a href="${job.externalApplicationLink}" target="_blank" class="btn btn-external">🔗 Şirket Sitesinden Başvur</a>`;
+        applyBtn = `<a href="${job.externalApplicationLink}" target="_blank" class="btn btn-external">Apply on Company Website</a>`;
       } else if (job.status === 'open') {
-        applyBtn = `<button class="btn btn-primary" onclick="closeModal('detail-modal'); openApplyModal(${job.id});">📝 Hemen Başvur</button>`;
+        applyBtn = `<button class="btn btn-primary" onclick="closeModal('detail-modal'); openApplyModal(${job.id});">Apply Now</button>`;
       }
       actionsBox.innerHTML = `
-        <button type="button" class="btn btn-secondary" onclick="closeModal('detail-modal')">Kapat</button>
+        <button type="button" class="btn btn-secondary" onclick="closeModal('detail-modal')">Close</button>
         ${applyBtn}
       `;
 
@@ -1829,7 +1829,7 @@
       const btn = document.getElementById('btn-submit-app');
 
       btn.disabled = true;
-      btn.textContent = 'Gönderiliyor...';
+      btn.textContent = 'Submitting...';
 
       try {
         const res = await fetch(`/api/job-postings/${jobId}/applications`, {
@@ -1843,17 +1843,17 @@
 
         const data = await res.json();
         if (!res.ok) {
-          throw new Error(data.error || 'Başvuru yapılamadı.');
+          throw new Error(data.error || 'Could not submit application.');
         }
 
         closeModal('apply-modal');
-        showToast('✅ Başvurunuz başarıyla iletildi!', 'success');
+        showToast('Application submitted successfully!', 'success');
         fetchMyApplications();
       } catch (err) {
         showToast(`❌ ${err.message}`, 'error');
       } finally {
         btn.disabled = false;
-        btn.textContent = '📩 Başvuruyu Gönder';
+        btn.textContent = 'Submit Application';
       }
     }
 
@@ -1861,29 +1861,29 @@
     async function fetchMyApplications() {
       try {
         const res = await fetch(`/api/applications?userId=${currentUserId}`);
-        if (!res.ok) throw new Error('Başvurular alınamadı');
+        if (!res.ok) throw new Error('Could not load applications');
         myApplications = await res.json();
 
         document.getElementById('badge-my-apps-count').textContent = myApplications.length;
         renderMyApplications();
       } catch (err) {
-        console.error('Başvurular alınırken hata:', err);
+        console.error('Error loading applications:', err);
       }
     }
 
     function renderMyApplications() {
       const tbody = document.getElementById('my-apps-tbody');
       if (!myApplications || myApplications.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="empty-state">Henüz herhangi bir ilana başvuruda bulunmadınız.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="empty-state">You have not applied to any opportunities yet.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = myApplications.map(app => {
-        const posting = allPostings.find(p => p.id === app.jobPostingId) || { title: `İlan #${app.jobPostingId}`, companyName: 'Bilinmiyor' };
+        const posting = allPostings.find(p => p.id === app.jobPostingId) || { title: `Posting #${app.jobPostingId}`, companyName: 'Unknown' };
         const statusClass = `status-${app.status || 'pending'}`;
         const statusLabel = STATUS_LABELS[app.status] || app.status;
         const createdDate = app.createdAt ? new Date(app.createdAt).toLocaleDateString('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '-';
-        const typeLabel = TYPE_LABELS[app.type] || app.type || 'İş Başvurusu';
+        const typeLabel = TYPE_LABELS[app.type] || app.type || 'Job Application';
 
         const canWithdraw = app.status === 'pending' || app.status === 'submitted';
 
@@ -1895,14 +1895,14 @@
             </td>
             <td><span class="meta-tag">${typeLabel}</span></td>
             <td style="max-width: 280px; font-size: 0.82rem; color: var(--text-muted); line-height: 1.4;">
-              ${escapeHtml(app.coverLetter || 'Ön yazı eklenmedi.')}
+              ${escapeHtml(app.coverLetter || 'No cover letter provided.')}
             </td>
             <td>${createdDate}</td>
             <td><span class="status-badge ${statusClass}">${statusLabel}</span></td>
             <td>
               ${canWithdraw ? `
                 <button class="btn btn-secondary" style="color: #f87171; padding: 4px 10px; font-size: 0.78rem;" onclick="withdrawApplication(${app.id})">
-                  Geri Çek
+                  Withdraw
                 </button>` : `<span style="font-size: 0.75rem; color: var(--text-muted);">-</span>`}
             </td>
           </tr>
@@ -1911,11 +1911,11 @@
     }
 
     async function withdrawApplication(appId) {
-      if (!confirm('Bu başvurunuzu geri çekmek istediğinizden emin misiniz?')) return;
+      if (!confirm('Are you sure you want to withdraw this application?')) return;
       try {
         const res = await fetch(`/api/applications/${appId}`, { method: 'DELETE' });
-        if (!res.ok) throw new Error('Başvuru silinemedi');
-        showToast('Başvuru başarıyla geri çekildi.', 'success');
+        if (!res.ok) throw new Error('Could not withdraw application');
+        showToast('Application withdrawn successfully.', 'success');
         fetchMyApplications();
       } catch (err) {
         showToast(`Hata: ${err.message}`, 'error');
@@ -1927,7 +1927,7 @@
       e.preventDefault();
       const btn = document.getElementById('btn-submit-job');
       btn.disabled = true;
-      btn.textContent = 'Yayınlanıyor...';
+      btn.textContent = 'Publishing...';
 
       const jobData = {
         alumniId: currentUserId,
@@ -1950,9 +1950,9 @@
         });
 
         const created = await res.json();
-        if (!res.ok) throw new Error(created.error || 'İlan oluşturulamadı');
+        if (!res.ok) throw new Error(created.error || 'Could not publish posting');
 
-        showToast('🚀 İlan başarıyla yayınlandı!', 'success');
+        showToast('Opportunity published successfully!', 'success');
         document.getElementById('create-job-form').reset();
         await fetchJobs();
         renderManagePostings();
@@ -1960,7 +1960,7 @@
         showToast(`❌ ${err.message}`, 'error');
       } finally {
         btn.disabled = false;
-        btn.textContent = '🚀 İlanı Yayınla';
+        btn.textContent = 'Publish Opportunity';
       }
     }
 
@@ -1976,11 +1976,11 @@
       document.getElementById('badge-manage-count').textContent = myJobs.length;
 
       if (!myJobs || myJobs.length === 0) {
-        box.innerHTML = `<div class="empty-state">Henüz oluşturduğunuz bir ilan bulunmuyor. Yukarıdaki formu kullanarak yeni bir iş veya staj ilanı yayınlayabilirsiniz.</div>`;
+        box.innerHTML = `<div class="empty-state">You have not published any postings yet. Use the form above to publish a new job or internship.</div>`;
         return;
       }
 
-      box.innerHTML = '<div style="text-align: center; color: var(--text-muted); padding: 20px;">Başvurular taranıyor...</div>';
+      box.innerHTML = '<div style="text-align: center; color: var(--text-muted); padding: 20px;">Loading applications...</div>';
 
       const itemsHtml = await Promise.all(myJobs.map(async job => {
         let appsHtml = '';
@@ -1990,7 +1990,7 @@
             const apps = res.ok ? await res.json() : [];
 
             if (apps.length === 0) {
-              appsHtml = `<div style="font-size: 0.84rem; color: var(--text-muted); padding: 8px 0;">Henüz bu ilana başvuran aday bulunmuyor.</div>`;
+              appsHtml = `<div style="font-size: 0.84rem; color: var(--text-muted); padding: 8px 0;">No candidates have applied to this posting yet.</div>`;
             } else {
               appsHtml = `
                 <div style="margin-top: 10px; overflow-x: auto;">
@@ -1998,23 +1998,23 @@
                     <thead>
                       <tr>
                         <th>Aday ID</th>
-                        <th>Tür</th>
-                        <th>Ön Yazı</th>
+                        <th>Type</th>
+                        <th>Cover Letter</th>
                         <th>Mevcut Durum</th>
-                        <th>Durum Güncelle</th>
+                        <th>Update Status</th>
                       </tr>
                     </thead>
                     <tbody>
                       ${apps.map(a => `
                         <tr>
                           <td><strong>Aday #${a.applicantUserId}</strong></td>
-                          <td><span class="meta-tag">${TYPE_LABELS[a.type] || a.type || 'İş'}</span></td>
+                          <td><span class="meta-tag">${TYPE_LABELS[a.type] || a.type || 'Job'}</span></td>
                           <td style="max-width: 240px; color: var(--text-muted);">${escapeHtml(a.coverLetter || '-')}</td>
                           <td><span class="status-badge status-${a.status}">${STATUS_LABELS[a.status] || a.status}</span></td>
                           <td>
                             <div style="display: flex; gap: 4px;">
-                              <button class="btn btn-secondary" style="padding: 2px 8px; font-size: 0.72rem; color: var(--status-reviewing);" onclick="updateAppStatus(${job.id}, ${a.id}, 'reviewing')">İncele</button>
-                              <button class="btn btn-secondary" style="padding: 2px 8px; font-size: 0.72rem; color: var(--status-accepted);" onclick="updateAppStatus(${job.id}, ${a.id}, 'accepted')">Kabul</button>
+                              <button class="btn btn-secondary" style="padding: 2px 8px; font-size: 0.72rem; color: var(--status-reviewing);" onclick="updateAppStatus(${job.id}, ${a.id}, 'reviewing')">Review</button>
+                              <button class="btn btn-secondary" style="padding: 2px 8px; font-size: 0.72rem; color: var(--status-accepted);" onclick="updateAppStatus(${job.id}, ${a.id}, 'accepted')">Accept</button>
                               <button class="btn btn-secondary" style="padding: 2px 8px; font-size: 0.72rem; color: var(--status-rejected);" onclick="updateAppStatus(${job.id}, ${a.id}, 'rejected')">Ret</button>
                             </div>
                           </td>
@@ -2026,10 +2026,10 @@
               `;
             }
           } catch (e) {
-            appsHtml = '<div style="color: var(--status-rejected); font-size: 0.8rem;">Başvurular yüklenemedi.</div>';
+            appsHtml = '<div style="color: var(--status-rejected); font-size: 0.8rem;">Could not load applications.</div>';
           }
         } else {
-          appsHtml = `<div style="font-size: 0.84rem; color: var(--accent); padding: 6px 0;">🔗 Bu ilanın başvuruları şirket dış linki (${job.externalApplicationLink}) üzerinden toplanmaktadır.</div>`;
+          appsHtml = `<div style="font-size: 0.84rem; color: var(--accent); padding: 6px 0;">Applications for this role are collected via external company link (${job.externalApplicationLink}).</div>`;
         }
 
         return `
@@ -2041,12 +2041,12 @@
               </div>
               <div style="display: flex; gap: 8px;">
                 <span class="status-badge status-${job.status || 'open'}">${STATUS_LABELS[job.status] || job.status}</span>
-                <button class="btn btn-secondary" style="padding: 4px 10px; font-size: 0.76rem; color: #f87171;" onclick="deleteJob(${job.id})">Sil</button>
+                <button class="btn btn-secondary" style="padding: 4px 10px; font-size: 0.76rem; color: #f87171;" onclick="deleteJob(${job.id})">Delete</button>
               </div>
             </div>
 
             <div style="margin-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 12px;">
-              <strong style="font-size: 0.88rem; color: #fff;">📥 Gelen Başvurular:</strong>
+              <strong style="font-size: 0.88rem; color: #fff;">Incoming Applications:</strong>
               ${appsHtml}
             </div>
           </div>
@@ -2065,8 +2065,8 @@
           body: JSON.stringify({ status: newStatus })
         });
 
-        if (!res.ok) throw new Error('Durum güncellenemedi');
-        showToast(`Aday durumu güncellendi: ${STATUS_LABELS[newStatus]}`, 'success');
+        if (!res.ok) throw new Error('Could not update status');
+        showToast(`Candidate status updated: ${STATUS_LABELS[newStatus]}`, 'success');
         renderManagePostings();
         fetchMyApplications();
       } catch (err) {
@@ -2076,11 +2076,11 @@
 
     // İlanı Sil (DELETE /api/job-postings/:id)
     async function deleteJob(jobId) {
-      if (!confirm('Bu ilanı ve ilana bağlı tüm başvuruları silmek istediğinizden emin misiniz?')) return;
+      if (!confirm('Are you sure you want to delete this posting and all its applications?')) return;
       try {
         const res = await fetch(`/api/job-postings/${jobId}`, { method: 'DELETE' });
-        if (!res.ok) throw new Error('İlan silinemedi');
-        showToast('İlan başarıyla silindi.', 'success');
+        if (!res.ok) throw new Error('Could not delete posting');
+        showToast('Posting deleted successfully.', 'success');
         await fetchJobs();
         renderManagePostings();
       } catch (err) {

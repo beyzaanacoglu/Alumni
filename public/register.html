@@ -961,8 +961,8 @@
             </div>
           </div>
 
-          <!-- GOOGLE reCAPTCHA v2 WIDGET -->
-          <div id="register-captcha-container" style="margin: 16px 0; display: flex; justify-content: center;"></div>
+          <!-- GOOGLE reCAPTCHA v2 WIDGET (Blueprint & Mist aligned, non-overflowing) -->
+          <div id="register-captcha-container" style="margin: 18px 0; width: 100%; display: flex; justify-content: center; align-items: center; overflow: hidden;"></div>
 
           <button type="submit" class="btn-submit" id="btn-submit-reg">
             <span>Create My Community Account</span>
@@ -1105,6 +1105,7 @@
           showToast('Please complete the Google reCAPTCHA verification.', true);
           return;
         }
+        payload['g-recaptcha-response'] = captchaToken;
         payload.captchaToken = captchaToken;
       }
 

@@ -459,9 +459,10 @@ const ApiUserController = {
         profile.adminBranch = adminBranch === 'academician' ? 'Academician (Faculty)' : 'Representer Student';
       }
 
-      // 6. Verify Google reCAPTCHA (enforced when RECAPTCHA_ENABLED=true, bypassed in dev mode)
+      // 6. Verify Google reCAPTCHA (accepts both 'g-recaptcha-response' and 'captchaToken')
       const remoteIp = req.headers['x-forwarded-for'] || req.socket?.remoteAddress || null;
-      const captchaResult = await captchaService.verifyCaptcha(parsed.captchaToken, remoteIp);
+      const incomingCaptchaToken = parsed['g-recaptcha-response'] || parsed.captchaToken || '';
+      const captchaResult = await captchaService.verifyCaptcha(incomingCaptchaToken, remoteIp);
       if (!captchaResult.success) {
         return sendJson(res, 400, {
           error: captchaResult.message || 'reCAPTCHA verification failed.',

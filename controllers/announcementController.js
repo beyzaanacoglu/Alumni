@@ -63,10 +63,10 @@ const AnnouncementController = {
                 <h3 class="announcement-title">${a.title}</h3>
               </div>
               <div class="announcement-actions">
-                <a href="${prefix}/announcements/${a.id}" class="action-btn action-view">👁️ Detay</a>
-                <a href="${prefix}/announcements/${a.id}/edit" class="action-btn action-edit">✏️ Düzenle</a>
-                <form method="POST" action="${prefix}/announcements/${a.id}/delete" style="display:inline;" onsubmit="return confirm('Bu duyuruyu silmek istediğinize emin misiniz?');">
-                  <button type="submit" class="action-btn action-delete">🗑️ Sil</button>
+                <a href="${prefix}/announcements/${a.id}" class="action-btn action-view">👁️ Details</a>
+                <a href="${prefix}/announcements/${a.id}/edit" class="action-btn action-edit">✏️ Edit</a>
+                <form method="POST" action="${prefix}/announcements/${a.id}/delete" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this announcement?');">
+                  <button type="submit" class="action-btn action-delete">🗑️ Delete</button>
                 </form>
               </div>
             </div>

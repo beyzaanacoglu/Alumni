@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Duyuru Detayı - By Us, For Us</title>
+  <title>Announcement Details - By Us, For Us</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -201,7 +201,7 @@
 
   <div class="detail-card">
     <div class="header-row">
-      <span class="tag">📢 Duyuru Detayı</span>
+      <span class="tag">Announcement Details</span>
       <span style="color: var(--text-muted); font-size: 0.85rem;">ID: #{{ANNOUNCEMENT_ID}}</span>
     </div>
 
@@ -211,18 +211,18 @@
 
     <div class="info-list">
       <div class="info-item">
-        <span class="info-label">Oluşturulma Tarihi:</span>
+        <span class="info-label">Created At:</span>
         <span class="info-value">{{ANNOUNCEMENT_CREATED}}</span>
       </div>
       {{ANNOUNCEMENT_UPDATED_SECTION}}
     </div>
 
     <div class="actions">
-      <a href="/announcements/{{ANNOUNCEMENT_ID}}/edit" class="btn btn-edit">✏️ Düzenle</a>
-      <form method="POST" action="/announcements/{{ANNOUNCEMENT_ID}}/delete" style="display: inline;" onsubmit="return confirm('Bu duyuruyu silmek istediğinize emin misiniz?');">
-        <button type="submit" class="btn btn-delete">🗑️ Sil</button>
+      <a href="/announcements/{{ANNOUNCEMENT_ID}}/edit" class="btn btn-edit">Edit</a>
+      <form method="POST" action="/announcements/{{ANNOUNCEMENT_ID}}/delete" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this announcement?');">
+        <button type="submit" class="btn btn-delete">Delete</button>
       </form>
-      <a href="/announcements" class="btn btn-back">← Duyuru Listesine Dön</a>
+      <a href="/announcements" class="btn btn-back">← Back to Announcements</a>
     </div>
   </div>
 </body>

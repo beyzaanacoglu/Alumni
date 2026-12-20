@@ -65,14 +65,22 @@
       font-family: var(--font-main);
     }
 
+    html {
+      overflow-x: clip;
+      overflow-y: auto;
+      height: auto;
+    }
+
     body {
       background-color: var(--color-canvas);
       color: var(--color-navy-muted);
       min-height: 100vh;
+      height: auto;
       display: flex;
       flex-direction: column;
       position: relative;
-      overflow-x: hidden;
+      overflow-x: clip;
+      overflow-y: visible;
       line-height: 1.5;
     }
 
@@ -848,8 +856,9 @@
       display: flex;
       flex-direction: column;
       gap: 20px;
-      position: sticky;
-      top: 86px;
+      position: static;
+      height: auto;
+      overflow: visible;
     }
 
     .profile-card {
@@ -1010,6 +1019,9 @@
       display: flex;
       flex-direction: column;
       gap: 20px;
+      height: auto;
+      max-height: none;
+      overflow: visible;
     }
 
     /* Post Creator Box */
@@ -1368,8 +1380,9 @@
       display: flex;
       flex-direction: column;
       gap: 20px;
-      position: sticky;
-      top: 86px;
+      position: static;
+      height: auto;
+      overflow: visible;
     }
 
     .widget-card {
@@ -1539,6 +1552,7 @@
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       display: none;
+      pointer-events: none;
       align-items: center;
       justify-content: center;
       z-index: 200;
@@ -1547,6 +1561,14 @@
 
     .modal-backdrop.show {
       display: flex;
+      pointer-events: auto;
+    }
+
+    #toast-container {
+      pointer-events: none;
+    }
+    #toast-container > * {
+      pointer-events: auto;
     }
 
     .modal-box {
@@ -1917,11 +1939,11 @@
       <div>
         <div class="portal-hero-pill">
           <i class="ti ti-user-check"></i>
-          <span data-portal-user-pill>Yükleniyor...</span>
+          <span data-portal-user-pill>Loading...</span>
         </div>
         <h1 class="portal-hero-title">Community Live Feed</h1>
         <p class="portal-hero-sub">
-          Mezunların kariyer adımlarını, öğrenci proje vitrinlerini, mentörlük paylaşımlarını ve topluluk fırsatlarını tek akışta takip et.
+          Follow alumni career milestones, student project showcases, mentorship notes, and community opportunities in one live stream.
         </p>
       </div>
       <div class="portal-hero-actions">
@@ -1978,7 +2000,7 @@
         </div>
         <input type="email" id="admin-test-mail-to" placeholder="test@example.com" style="width:100%;padding:8px 10px;border:1px solid var(--color-slate-border);border-radius:8px;font-size:0.84rem;margin-bottom:8px;" />
         <button type="button" id="admin-test-mail-btn" onclick="sendAdminTestMail()" style="width:100%;padding:8px 12px;background:linear-gradient(135deg,#0f766e,#10b981);color:#fff;border:none;border-radius:8px;font-weight:600;font-size:0.84rem;cursor:pointer;">
-          <i class="ti ti-send"></i> Test Maili Gönder
+          <i class="ti ti-send"></i> Send Test Email
         </button>
         <div id="admin-test-mail-status" style="margin-top:8px;font-size:0.78rem;color:var(--color-slate-muted);"></div>
       </div>
@@ -1987,13 +2009,13 @@
       <div class="glass-card" id="admin-ai-classify-card" style="display:none; padding:16px; margin-bottom:16px;">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;color:var(--color-petrol);font-weight:700;font-size:0.9rem;">
           <i class="ti ti-sparkles"></i>
-          <span>Admin • Gemini AI Sınıflandırıcı</span>
+          <span>Admin • Gemini AI Classifier</span>
         </div>
-        <input type="email" id="ai-inbound-sender" placeholder="Gönderen (ör. mezun@firma.com)" style="width:100%;padding:7px 10px;border:1px solid var(--color-slate-border);border-radius:8px;font-size:0.82rem;margin-bottom:6px;" />
-        <input type="text" id="ai-inbound-subject" placeholder="Konu (ör. Junior Backend İş İlanı)" style="width:100%;padding:7px 10px;border:1px solid var(--color-slate-border);border-radius:8px;font-size:0.82rem;margin-bottom:6px;" />
-        <textarea id="ai-inbound-body" rows="3" placeholder="E-posta içeriği..." style="width:100%;padding:7px 10px;border:1px solid var(--color-slate-border);border-radius:8px;font-size:0.82rem;margin-bottom:8px;resize:vertical;"></textarea>
+        <input type="email" id="ai-inbound-sender" placeholder="Sender (e.g. alumni@company.com)" style="width:100%;padding:7px 10px;border:1px solid var(--color-slate-border);border-radius:8px;font-size:0.82rem;margin-bottom:6px;" />
+        <input type="text" id="ai-inbound-subject" placeholder="Subject (e.g. Junior Backend Job Offer)" style="width:100%;padding:7px 10px;border:1px solid var(--color-slate-border);border-radius:8px;font-size:0.82rem;margin-bottom:6px;" />
+        <textarea id="ai-inbound-body" rows="3" placeholder="Email content..." style="width:100%;padding:7px 10px;border:1px solid var(--color-slate-border);border-radius:8px;font-size:0.82rem;margin-bottom:8px;resize:vertical;"></textarea>
         <button type="button" onclick="runAdminAiClassify()" style="width:100%;padding:8px 12px;background:linear-gradient(135deg,#0284c7,#0f766e);color:#fff;border:none;border-radius:8px;font-weight:600;font-size:0.84rem;cursor:pointer;">
-          <i class="ti ti-brain"></i> Gemini ile Sınıflandır
+          <i class="ti ti-brain"></i> Classify with Gemini
         </button>
         <pre id="ai-inbound-preview" style="display:none;margin-top:8px;padding:8px;background:#f1f5f9;border-radius:8px;font-size:0.72rem;color:#0f172a;white-space:pre-wrap;max-height:200px;overflow:auto;"></pre>
       </div>
@@ -2308,36 +2330,36 @@
   <div class="modal-backdrop" id="api-console-modal">
     <div class="modal-box" style="max-width: 760px; max-height: 90vh; overflow-y: auto;">
       <div class="modal-header">
-        <h3><i class="ti ti-bolt"></i> Canlı Test Konsolu (REST API Doğrulama)</h3>
+        <h3><i class="ti ti-bolt"></i> Live Test Console (REST API Verification)</h3>
         <button class="modal-close-btn" onclick="closeApiConsoleModal()">✕</button>
       </div>
       <div class="modal-body" style="gap: 18px;">
         <p style="color: var(--color-slate-body); font-size: 0.86rem; line-height: 1.5;">
-          Bu konsol, arka uç API rotalarının (Clean Architecture Middleware, hata yakalama, doğrulama) canlı olarak test edilebilmesi amacıyla entegre edilmiştir.
+          This console is integrated for live verification of backend API routes (Clean Architecture Middleware, error handling, validation).
         </p>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
           <!-- 1. Durum Kontrolü -->
           <div style="background: var(--color-canvas); border: 1px solid var(--color-slate-border); border-radius: 12px; padding: 16px;">
             <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-              <strong style="color: var(--color-navy); font-size: 0.88rem;">Durum Kontrolü</strong>
+              <strong style="color: var(--color-navy); font-size: 0.88rem;">Root Status Check</strong>
               <span class="badge-sharp badge-sharp-mint">GET /</span>
             </div>
-            <button class="btn-primary" style="width: 100%; padding: 8px;" onclick="testConsoleRoute('/alumni', 'res-root')">Kök Testi Gönder</button>
-            <div id="res-root" style="margin-top: 8px; font-family: monospace; font-size: 0.78rem; color: #0f766e; background: #ffffff; border: 1px solid var(--color-slate-border); padding: 8px; border-radius: 6px; min-height: 28px;">Sonuç bekleniyor...</div>
+            <button class="btn-primary" style="width: 100%; padding: 8px;" onclick="testConsoleRoute('/alumni', 'res-root')">Run Root Test</button>
+            <div id="res-root" style="margin-top: 8px; font-family: monospace; font-size: 0.78rem; color: #0f766e; background: #ffffff; border: 1px solid var(--color-slate-border); padding: 8px; border-radius: 6px; min-height: 28px;">Waiting for result...</div>
           </div>
 
           <!-- 2. Dinamik Selamla -->
           <div style="background: var(--color-canvas); border: 1px solid var(--color-slate-border); border-radius: 12px; padding: 16px;">
             <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-              <strong style="color: var(--color-navy); font-size: 0.88rem;">Dinamik Karşılama</strong>
+              <strong style="color: var(--color-navy); font-size: 0.88rem;">Dynamic Greeting</strong>
               <span class="badge-sharp badge-sharp-petrol">GET /hello</span>
             </div>
             <div style="display: flex; gap: 6px;">
               <input type="text" id="console-name" value="Beyza" class="modal-input" style="padding: 6px;" />
               <button class="btn-primary" style="padding: 6px 14px;" onclick="testConsoleHello()">Selamla</button>
             </div>
-            <div id="res-hello" style="margin-top: 8px; font-family: monospace; font-size: 0.78rem; color: #0f766e; background: #ffffff; border: 1px solid var(--color-slate-border); padding: 8px; border-radius: 6px; min-height: 28px;">Sonuç bekleniyor...</div>
+            <div id="res-hello" style="margin-top: 8px; font-family: monospace; font-size: 0.78rem; color: #0f766e; background: #ffffff; border: 1px solid var(--color-slate-border); padding: 8px; border-radius: 6px; min-height: 28px;">Waiting for result...</div>
           </div>
 
           <!-- 3. Matematiksel İşlem -->
@@ -2357,17 +2379,17 @@
               </select>
             </div>
             <button class="btn-primary" style="width: 100%; padding: 8px;" onclick="testConsoleMath()">Hesapla</button>
-            <div id="res-math" style="margin-top: 8px; font-family: monospace; font-size: 0.78rem; color: #0f766e; background: #ffffff; border: 1px solid var(--color-slate-border); padding: 8px; border-radius: 6px; min-height: 28px;">Sonuç bekleniyor...</div>
+            <div id="res-math" style="margin-top: 8px; font-family: monospace; font-size: 0.78rem; color: #0f766e; background: #ffffff; border: 1px solid var(--color-slate-border); padding: 8px; border-radius: 6px; min-height: 28px;">Waiting for result...</div>
           </div>
 
           <!-- 4. Health Check -->
           <div style="background: var(--color-canvas); border: 1px solid var(--color-slate-border); border-radius: 12px; padding: 16px;">
             <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-              <strong style="color: var(--color-navy); font-size: 0.88rem;">API Sağlık Durumu</strong>
+              <strong style="color: var(--color-navy); font-size: 0.88rem;">API Health Status</strong>
               <span class="badge-sharp badge-sharp-mint">GET /api/health</span>
             </div>
-            <button class="btn-primary" style="width: 100%; padding: 8px;" onclick="testConsoleRoute('/api/health', 'res-health')">Sağlık Sorgula</button>
-            <div id="res-health" style="margin-top: 8px; font-family: monospace; font-size: 0.78rem; color: #0f766e; background: #ffffff; border: 1px solid var(--color-slate-border); padding: 8px; border-radius: 6px; min-height: 28px;">Sonuç bekleniyor...</div>
+            <button class="btn-primary" style="width: 100%; padding: 8px;" onclick="testConsoleRoute('/api/health', 'res-health')">Check Health</button>
+            <div id="res-health" style="margin-top: 8px; font-family: monospace; font-size: 0.78rem; color: #0f766e; background: #ffffff; border: 1px solid var(--color-slate-border); padding: 8px; border-radius: 6px; min-height: 28px;">Waiting for result...</div>
           </div>
         </div>
       </div>
@@ -2677,19 +2699,19 @@
     }
 
     async function deleteFeedPost(postId) {
-      if (!confirm('Bu gönderiyi silmek istediğinize emin misiniz?')) return;
+      if (!confirm('Are you sure you want to delete this post?')) return;
       try {
         const res = await fetch(`/api/feed/${postId}`, { method: 'DELETE', credentials: 'same-origin' });
         if (res.ok) {
           allFeedPosts = allFeedPosts.filter(p => p.id !== postId);
           renderFeed();
-          showToast('Gönderi silindi.');
+          showToast('Post deleted.');
         } else {
           const data = await res.json().catch(() => ({}));
-          showToast(data.error || 'Gönderi silinemedi.', 'error');
+          showToast(data.error || 'Could not delete post.', 'error');
         }
       } catch {
-        showToast('Ağ hatası oluştu.', 'error');
+        showToast('Network error occurred.', 'error');
       }
     }
 
@@ -2741,7 +2763,7 @@
       post.comments.push(newComment);
       input.value = '';
       renderFeed();
-      showToast('Yorumunuz başarıyla iletildi.');
+      showToast('Your comment has been posted.');
 
       try {
         await fetch(`/api/feed/${postId}/comments`, {
@@ -2755,17 +2777,17 @@
     function sharePost(postId) {
       const url = `${window.location.origin}/#post-${postId}`;
       navigator.clipboard?.writeText(url);
-      showToast('Gönderi bağlantısı panoya kopyalandı.');
+      showToast('Post link copied to clipboard.');
     }
 
     function toggleSavePost(postId) {
       const idStr = String(postId);
       if (savedPostIds.has(idStr)) {
         savedPostIds.delete(idStr);
-        showToast('Gönderi kayıtlı listenizden kaldırıldı.');
+        showToast('Post removed from your saved list.');
       } else {
         savedPostIds.add(idStr);
-        showToast('Gönderi listenize kaydedildi.');
+        showToast('Post saved to your bookmarks.');
       }
       localStorage.setItem('bufu_saved_posts', JSON.stringify([...savedPostIds]));
       updateSavedCountUI();
@@ -2788,7 +2810,7 @@
     function filterFeedByTag(tag) {
       const filtered = allFeedPosts.filter(p => p.content.toLowerCase().includes(tag.toLowerCase()));
       renderFeed(filtered);
-      showToast(`'${tag}' etiketine göre filtrelendi.`);
+      showToast(`Filtered by '${tag}'.`);
     }
 
     function handleFeedSearch(keyword) {
@@ -3024,11 +3046,11 @@
 
     async function testConsoleRoute(path, targetId) {
       const el = document.getElementById(targetId);
-      el.textContent = 'İstek gönderiliyor...';
+      el.textContent = 'Sending request...';
       try {
         const res = await fetch(path);
         const text = await res.text();
-        el.textContent = text.slice(0, 200) || `Statü: ${res.status} ${res.statusText}`;
+        el.textContent = text.slice(0, 200) || `Status: ${res.status} ${res.statusText}`;
       } catch (err) {
         el.textContent = `Hata: ${err.message}`;
       }

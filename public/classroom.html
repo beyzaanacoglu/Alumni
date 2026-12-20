@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -259,12 +259,12 @@
       <div>
         <div class="hero-eyebrow" id="user-role-pill">
           <i class="ti ti-user-check"></i>
-          <span>Yükleniyor...</span>
+          <span>Loading...</span>
         </div>
         <h1 class="hero-title">Classroom, Tasks & Student Showcase</h1>
         <p class="hero-sub">
-          Ödevlerini Google Classroom'a gerek kalmadan burada teslim et, yaratıcı task'lere katıl, projelerini yayınla.
-          Öğretmenlerin öne çıkardığı projeler öğrencinin credit'i ile Ana Feed'de tüm mezunlar ve ziyaretçilerle buluşur!
+          Submit your assignments right here without external tools, join creative challenges, and publish your projects.
+          Teacher-featured projects appear on the Live Feed with full student credit for all alumni and visitors!
         </p>
       </div>
       <div class="hero-actions" id="hero-action-buttons"></div>
@@ -274,7 +274,7 @@
     <div class="tabs-bar">
       <button class="tab-btn active" data-tab="assignments" onclick="switchTab('assignments')">
         <i class="ti ti-notebook"></i>
-        <span>Ödevler (Classroom)</span>
+        <span>Assignments (Classroom)</span>
         <span class="tab-count" id="count-assignments">0</span>
       </button>
       <button class="tab-btn" data-tab="tasks" onclick="switchTab('tasks')">
@@ -284,12 +284,12 @@
       </button>
       <button class="tab-btn" data-tab="projects" onclick="switchTab('projects')">
         <i class="ti ti-rocket"></i>
-        <span>Öğrenci Proje Vitrini</span>
+        <span>Student Project Showcase</span>
         <span class="tab-count" id="count-projects">0</span>
       </button>
       <button class="tab-btn" data-tab="admins" onclick="switchTab('admins')">
         <i class="ti ti-shield-check"></i>
-        <span>Admin Yönetimi</span>
+        <span>Admin Management</span>
         <span class="tab-count" id="count-admins">1+2</span>
       </button>
     </div>
@@ -305,42 +305,42 @@
   <div class="modal-backdrop" id="modal-create-item">
     <div class="modal-card">
       <div class="modal-header">
-        <div class="modal-title" id="create-item-modal-title">Yeni Ödev Oluştur</div>
+        <div class="modal-title" id="create-item-modal-title">Create New Assignment</div>
         <button class="modal-close" onclick="closeModal('modal-create-item')">&times;</button>
       </div>
       <form onsubmit="submitCreateItem(event)">
         <input type="hidden" id="item-type" value="assignment" />
         <div class="form-group">
-          <label class="form-label">Başlık *</label>
-          <input type="text" id="item-title" class="form-control" placeholder="Örn: En Değişik Oyun Tasarımı veya Hafta 6 REST API Ödevi" required />
+          <label class="form-label">Title *</label>
+          <input type="text" id="item-title" class="form-control" placeholder="e.g. Most Creative Game Design or Week 6 REST API Assignment" required />
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label">Ders / Kategori Adı</label>
-            <input type="text" id="item-course" class="form-control" placeholder="Örn: MIS 304 • Web Programming" />
+            <label class="form-label">Course / Category</label>
+            <input type="text" id="item-course" class="form-control" placeholder="e.g. MIS 304 • Web Programming" />
           </div>
           <div class="form-group">
-            <label class="form-label">Son Teslim Tarihi</label>
+            <label class="form-label">Son Due Date</label>
             <input type="datetime-local" id="item-due" class="form-control" />
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label">Maksimum Puan</label>
+            <label class="form-label">Maksimum Score</label>
             <input type="number" id="item-points" class="form-control" value="100" min="1" max="1000" />
           </div>
           <div class="form-group">
-            <label class="form-label">Etiketler (virgülle)</label>
+            <label class="form-label">Tags (comma-separated)</label>
             <input type="text" id="item-tags" class="form-control" placeholder="Game Design, Node.js, UI" />
           </div>
         </div>
         <div class="form-group">
-          <label class="form-label">Açıklama & Yönergeler *</label>
-          <textarea id="item-desc" class="form-control" rows="4" placeholder="Öğrencilerden beklenen teslim detaylarını yazın..." required></textarea>
+          <label class="form-label">Description & Guidelines *</label>
+          <textarea id="item-desc" class="form-control" rows="4" placeholder="Describe the expected deliverables and guidelines..." required></textarea>
         </div>
         <div style="display: flex; justify-content: flex-end; gap: 10px;">
-          <button type="button" class="btn btn-outline" onclick="closeModal('modal-create-item')">İptal</button>
-          <button type="submit" class="btn btn-primary"><i class="ti ti-check"></i> Yayınla</button>
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-create-item')">Cancel</button>
+          <button type="submit" class="btn btn-primary"><i class="ti ti-check"></i> Publish</button>
         </div>
       </form>
     </div>
@@ -350,22 +350,22 @@
   <div class="modal-backdrop" id="modal-submit-work">
     <div class="modal-card">
       <div class="modal-header">
-        <div class="modal-title" id="submit-modal-title">Ödev / Task Teslim Et</div>
+        <div class="modal-title" id="submit-modal-title">Submit Assignment / Task</div>
         <button class="modal-close" onclick="closeModal('modal-submit-work')">&times;</button>
       </div>
       <form onsubmit="submitWorkForm(event)">
         <input type="hidden" id="sub-assignment-id" />
         <div class="form-group">
-          <label class="form-label">Proje / Teslim Başlığı *</label>
-          <input type="text" id="sub-title" class="form-control" placeholder="Örn: Reverse Gravity Sound Maze" required />
+          <label class="form-label">Project / Submission Title *</label>
+          <input type="text" id="sub-title" class="form-control" placeholder="e.g. Reverse Gravity Sound Maze" required />
         </div>
         <div class="form-group">
-          <label class="form-label">Açıklama / Ne Yaptın? *</label>
-          <textarea id="sub-desc" class="form-control" rows="4" placeholder="Projenin fikrini, mekaniklerini veya ödev çözümünü anlat..." required></textarea>
+          <label class="form-label">Description / What Did You Build? *</label>
+          <textarea id="sub-desc" class="form-control" rows="4" placeholder="Explain your project idea, mechanics, or assignment solution..." required></textarea>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label">Canlı Demo / Video URL</label>
+            <label class="form-label">Live Demo / Video URL</label>
             <input type="url" id="sub-demo" class="form-control" placeholder="https://..." />
           </div>
           <div class="form-group">
@@ -375,17 +375,17 @@
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label">Kapak Görseli URL</label>
+            <label class="form-label">Cover Image URL</label>
             <input type="url" id="sub-image" class="form-control" placeholder="https://images.unsplash.com/..." />
           </div>
           <div class="form-group">
-            <label class="form-label">Teknolojiler (virgülle)</label>
+            <label class="form-label">Technologies (comma-separated)</label>
             <input type="text" id="sub-tech" class="form-control" placeholder="Unity, React, Node.js" />
           </div>
         </div>
         <div style="display: flex; justify-content: flex-end; gap: 10px;">
-          <button type="button" class="btn btn-outline" onclick="closeModal('modal-submit-work')">İptal</button>
-          <button type="submit" class="btn btn-mint"><i class="ti ti-send"></i> Teslimi Gönder</button>
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-submit-work')">Cancel</button>
+          <button type="submit" class="btn btn-mint"><i class="ti ti-send"></i> Submit Work</button>
         </div>
       </form>
     </div>
@@ -395,14 +395,14 @@
   <div class="modal-backdrop" id="modal-create-project">
     <div class="modal-card">
       <div class="modal-header">
-        <div class="modal-title">Yeni Öğrenci Projesi Yayınla 🚀</div>
+        <div class="modal-title">Publish New Student Project</div>
         <button class="modal-close" onclick="closeModal('modal-create-project')">&times;</button>
       </div>
       <form onsubmit="submitCreateProject(event)">
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label">Proje Adı *</label>
-            <input type="text" id="proj-title" class="form-control" placeholder="Örn: AI Campus Assistant" required />
+            <label class="form-label">Project Title *</label>
+            <input type="text" id="proj-title" class="form-control" placeholder="e.g. AI Campus Assistant" required />
           </div>
           <div class="form-group">
             <label class="form-label">Kategori</label>
@@ -410,12 +410,12 @@
           </div>
         </div>
         <div class="form-group">
-          <label class="form-label">Proje Açıklaması *</label>
-          <textarea id="proj-desc" class="form-control" rows="4" placeholder="Projenin amacını, çözdüğü problemi ve öne çıkan özelliklerini yaz..." required></textarea>
+          <label class="form-label">Project Description *</label>
+          <textarea id="proj-desc" class="form-control" rows="4" placeholder="Describe the project goal, problem solved, and highlights..." required></textarea>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label">Canlı Demo URL</label>
+            <label class="form-label">Live Demo URL</label>
             <input type="url" id="proj-demo" class="form-control" placeholder="https://..." />
           </div>
           <div class="form-group">
@@ -425,23 +425,23 @@
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label">Kapak Görseli URL</label>
+            <label class="form-label">Cover Image URL</label>
             <input type="url" id="proj-image" class="form-control" placeholder="https://images.unsplash.com/..." />
           </div>
           <div class="form-group">
-            <label class="form-label">Teknolojiler (virgülle)</label>
+            <label class="form-label">Technologies (comma-separated)</label>
             <input type="text" id="proj-tech" class="form-control" placeholder="JavaScript, Canvas, PostgreSQL" />
           </div>
         </div>
         <div class="form-group" style="display: flex; align-items: center; gap: 10px; background: var(--color-petrol-light); padding: 10px 14px; border-radius: 10px;">
           <input type="checkbox" id="proj-share-feed" checked style="width: 18px; height: 18px; accent-color: var(--color-petrol);" />
           <label for="proj-share-feed" style="font-size: 0.84rem; font-weight: 600; color: var(--color-petrol); cursor: pointer;">
-            Aynı zamanda Ana Live Feed'de post olarak paylaş (Alumni ve ziyaretçiler beğenip yorum yapabilsin)
+            Also share on the main Live Feed (so alumni and visitors can like and comment)
           </label>
         </div>
         <div style="display: flex; justify-content: flex-end; gap: 10px;">
-          <button type="button" class="btn btn-outline" onclick="closeModal('modal-create-project')">İptal</button>
-          <button type="submit" class="btn btn-primary"><i class="ti ti-rocket"></i> Yayınla</button>
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-create-project')">Cancel</button>
+          <button type="submit" class="btn btn-primary"><i class="ti ti-rocket"></i> Publish</button>
         </div>
       </form>
     </div>
@@ -451,21 +451,21 @@
   <div class="modal-backdrop" id="modal-grade">
     <div class="modal-card">
       <div class="modal-header">
-        <div class="modal-title" id="grade-modal-title">Teslimi Notlandır</div>
+        <div class="modal-title" id="grade-modal-title">Grade Submission</div>
         <button class="modal-close" onclick="closeModal('modal-grade')">&times;</button>
       </div>
       <form onsubmit="submitGradeForm(event)">
         <input type="hidden" id="grade-sub-id" />
         <div class="form-group">
-          <label class="form-label">Puan *</label>
+          <label class="form-label">Score *</label>
           <input type="number" id="grade-score" class="form-control" min="0" max="1000" required />
         </div>
         <div class="form-group">
-          <label class="form-label">Öğretmen Geri Bildirimi (Feedback)</label>
-          <textarea id="grade-feedback" class="form-control" rows="4" placeholder="Öğrenciye yapıcı geri bildirim yazın..."></textarea>
+          <label class="form-label">Teacher Feedback</label>
+          <textarea id="grade-feedback" class="form-control" rows="4" placeholder="Write constructive feedback for the student..."></textarea>
         </div>
         <div style="display: flex; justify-content: flex-end; gap: 10px;">
-          <button type="button" class="btn btn-outline" onclick="closeModal('modal-grade')">İptal</button>
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-grade')">Cancel</button>
           <button type="submit" class="btn btn-primary"><i class="ti ti-check"></i> Notu Kaydet</button>
         </div>
       </form>
@@ -476,7 +476,7 @@
   <div class="modal-backdrop" id="modal-feature">
     <div class="modal-card">
       <div class="modal-header">
-        <div class="modal-title">✨ Öğrenci Credit'i ile Ana Feed'de Öne Çıkar</div>
+        <div class="modal-title">Feature on Live Feed with Student Credit</div>
         <button class="modal-close" onclick="closeModal('modal-feature')">&times;</button>
       </div>
       <form onsubmit="submitFeatureForm(event)">
@@ -484,12 +484,12 @@
         <input type="hidden" id="feat-source-id" />
         <div id="feat-preview-box" style="background: var(--color-warning-bg); border: 1px solid #fcd34d; padding: 12px 14px; border-radius: 12px; margin-bottom: 14px; font-size: 0.85rem; color: #78350f;"></div>
         <div class="form-group">
-          <label class="form-label">Öğretmen Notu / Tebrik Mesajı</label>
-          <textarea id="feat-note" class="form-control" rows="4" placeholder="Örn: En Değişik Oyun Tasarımı task'inde olağanüstü yaratıcılık gösteren öğrencimiz..."></textarea>
+          <label class="form-label">Teacher Note / Congratulations Message</label>
+          <textarea id="feat-note" class="form-control" rows="4" placeholder="e.g. Proud to spotlight this student's outstanding creativity..."></textarea>
         </div>
         <div style="display: flex; justify-content: flex-end; gap: 10px;">
-          <button type="button" class="btn btn-outline" onclick="closeModal('modal-feature')">İptal</button>
-          <button type="submit" class="btn btn-amber"><i class="ti ti-sparkles"></i> Ana Feed'de Paylaş</button>
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-feature')">Cancel</button>
+          <button type="submit" class="btn btn-amber"><i class="ti ti-sparkles"></i> Share on Live Feed</button>
         </div>
       </form>
     </div>
@@ -584,14 +584,14 @@
 
       const actions = [];
       if (isTeacherOrAdmin()) {
-        actions.push(`<button class="btn btn-mint" onclick="openCreateItemModal('assignment')"><i class="ti ti-notebook"></i> + Ödev Ata</button>`);
-        actions.push(`<button class="btn btn-amber" onclick="openCreateItemModal('task')"><i class="ti ti-trophy"></i> + Task / Challenge Aç</button>`);
+        actions.push(`<button class="btn btn-mint" onclick="openCreateItemModal('assignment')"><i class="ti ti-notebook"></i> + Assign Homework</button>`);
+        actions.push(`<button class="btn btn-amber" onclick="openCreateItemModal('task')"><i class="ti ti-trophy"></i> + New Task / Challenge</button>`);
       }
       if (isStudentOrAdmin()) {
-        actions.push(`<button class="btn btn-ghost-light" onclick="openModal('modal-create-project')"><i class="ti ti-rocket"></i> + Proje Yayınla</button>`);
+        actions.push(`<button class="btn btn-ghost-light" onclick="openModal('modal-create-project')"><i class="ti ti-rocket"></i> + Publish Project</button>`);
       }
       if (actions.length === 0) {
-        actions.push(`<a href="${BASE || '/Alumni'}" class="btn btn-ghost-light"><i class="ti ti-heart"></i> Ana Feed'de Beğen & Yorum Yap</a>`);
+        actions.push(`<a href="${BASE || '/Alumni'}" class="btn btn-ghost-light"><i class="ti ti-heart"></i> Like & Comment on Live Feed</a>`);
       }
       document.getElementById('hero-action-buttons').innerHTML = actions.join('');
     }
@@ -599,7 +599,7 @@
     async function loadOverview() {
       const res = await apiFetch('/api/classroom/overview');
       if (!res.ok) {
-        showToast(res.data.error || 'Classroom verileri yüklenemedi.', true);
+        showToast(res.data.error || 'Could not load classroom data.', true);
         return;
       }
       overview = res.data.data || { assignments: [], tasks: [], submissions: [], projects: [] };
@@ -629,12 +629,12 @@
       let submissionsHtml = '';
       if (isTeacherOrAdmin() || isTask) {
         if (subs.length === 0) {
-          submissionsHtml = `<div class="submission-box" style="color: var(--color-slate-muted); font-size: 0.85rem;">Henüz öğrenci teslimi yok.</div>`;
+          submissionsHtml = `<div class="submission-box" style="color: var(--color-slate-muted); font-size: 0.85rem;">No student submissions yet.</div>`;
         } else {
           submissionsHtml = `
             <div class="submission-box">
               <div style="font-size: 0.82rem; font-weight: 800; color: var(--color-navy); margin-bottom: 6px;">
-                <i class="ti ti-files"></i> Öğrenci Teslimleri (${subs.length})
+                <i class="ti ti-files"></i> Student Submissions (${subs.length})
               </div>
               ${subs.map(s => `
                 <div class="submission-card">
@@ -647,19 +647,19 @@
                     </div>
                     <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
                       ${s.status === 'graded' ? `<span class="badge badge-mint"><i class="ti ti-check"></i> Not: ${s.grade}/${item.maxPoints || 100}</span>` :
-                        s.status === 'late' ? `<span class="badge badge-danger">Geç Teslim</span>` :
-                        `<span class="badge badge-sky">Teslim Edildi</span>`}
-                      ${s.featuredPostId ? `<a href="${BASE || '/Alumni'}" class="badge badge-amber" style="text-decoration:none;"><i class="ti ti-sparkles"></i> Ana Feed'de Öne Çıkarıldı</a>` : ''}
+                        s.status === 'late' ? `<span class="badge badge-danger">Late Submission</span>` :
+                        `<span class="badge badge-sky">Submitted</span>`}
+                      ${s.featuredPostId ? `<a href="${BASE || '/Alumni'}" class="badge badge-amber" style="text-decoration:none;"><i class="ti ti-sparkles"></i> Featured on Live Feed</a>` : ''}
                     </div>
                   </div>
                   <p style="font-size:0.86rem; color:var(--color-slate-body); margin: 8px 0;">${escapeHtml(s.description)}</p>
                   ${s.techStack && s.techStack.length ? `<div class="tags-row" style="margin-bottom:8px;">${s.techStack.map(t => `<span class="tag-chip">#${escapeHtml(t)}</span>`).join('')}</div>` : ''}
-                  ${s.feedback ? `<div style="background:var(--color-petrol-light); border-left:3px solid var(--color-petrol); padding:8px 12px; border-radius:8px; font-size:0.82rem; margin-bottom:10px;"><strong>Öğretmen Geri Bildirimi (${escapeHtml(s.gradedBy || 'Teacher')}):</strong> ${escapeHtml(s.feedback)}</div>` : ''}
+                  ${s.feedback ? `<div style="background:var(--color-petrol-light); border-left:3px solid var(--color-petrol); padding:8px 12px; border-radius:8px; font-size:0.82rem; margin-bottom:10px;"><strong>Teacher Feedback (${escapeHtml(s.gradedBy || 'Teacher')}):</strong> ${escapeHtml(s.feedback)}</div>` : ''}
                   <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
                     ${s.demoUrl ? `<a href="${escapeHtml(s.demoUrl)}" target="_blank" class="btn btn-outline btn-sm"><i class="ti ti-external-link"></i> Demo</a>` : ''}
                     ${s.repoUrl ? `<a href="${escapeHtml(s.repoUrl)}" target="_blank" class="btn btn-outline btn-sm"><i class="ti ti-brand-github"></i> Repo</a>` : ''}
-                    ${isTeacherOrAdmin() ? `<button class="btn btn-primary btn-sm" onclick="openGradeModal(${s.id}, '${escapeHtml(s.studentName)}', ${s.grade !== null ? s.grade : "''"}, '${escapeHtml(s.feedback || '')}')"><i class="ti ti-award"></i> Not Ver / Feedback</button>` : ''}
-                    ${isTeacherOrAdmin() ? `<button class="btn btn-amber btn-sm" onclick="openFeatureModal('submission', ${s.id}, '${escapeHtml(s.projectTitle)}', '${escapeHtml(s.studentName)}', '${escapeHtml(item.title)}')"><i class="ti ti-sparkles"></i> Credit ile Ana Feed'de Öne Çıkar</button>` : ''}
+                    ${isTeacherOrAdmin() ? `<button class="btn btn-primary btn-sm" onclick="openGradeModal(${s.id}, '${escapeHtml(s.studentName)}', ${s.grade !== null ? s.grade : "''"}, '${escapeHtml(s.feedback || '')}')"><i class="ti ti-award"></i> Grade / Feedback</button>` : ''}
+                    ${isTeacherOrAdmin() ? `<button class="btn btn-amber btn-sm" onclick="openFeatureModal('submission', ${s.id}, '${escapeHtml(s.projectTitle)}', '${escapeHtml(s.studentName)}', '${escapeHtml(item.title)}')"><i class="ti ti-sparkles"></i> Feature on Live Feed</button>` : ''}
                     ${(isAdmin() || String(s.studentId) === String(currentUser.id)) ? `<button class="btn btn-danger-soft btn-sm" onclick="deleteSubmission(${s.id})"><i class="ti ti-trash"></i></button>` : ''}
                   </div>
                 </div>
@@ -672,10 +672,10 @@
           <div class="submission-box">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <strong><i class="ti ti-circle-check" style="color:var(--color-mint-primary);"></i> Senin Teslimin: ${escapeHtml(mySub.projectTitle)}</strong>
-              ${mySub.status === 'graded' ? `<span class="badge badge-mint">Notun: ${mySub.grade}/${item.maxPoints || 100}</span>` : `<span class="badge badge-sky">Teslim Edildi</span>`}
+              ${mySub.status === 'graded' ? `<span class="badge badge-mint">Notun: ${mySub.grade}/${item.maxPoints || 100}</span>` : `<span class="badge badge-sky">Submitted</span>`}
             </div>
             <p style="font-size:0.85rem; color:var(--color-slate-body); margin:6px 0;">${escapeHtml(mySub.description)}</p>
-            ${mySub.feedback ? `<div style="background:var(--color-petrol-light); border-left:3px solid var(--color-petrol); padding:8px 12px; border-radius:8px; font-size:0.82rem; margin-top:6px;"><strong>Öğretmen Geri Bildirimi:</strong> ${escapeHtml(mySub.feedback)}</div>` : ''}
+            ${mySub.feedback ? `<div style="background:var(--color-petrol-light); border-left:3px solid var(--color-petrol); padding:8px 12px; border-radius:8px; font-size:0.82rem; margin-top:6px;"><strong>Teacher Feedback:</strong> ${escapeHtml(mySub.feedback)}</div>` : ''}
           </div>
         `;
       }
@@ -691,19 +691,19 @@
                 </span>
                 <span class="badge badge-navy"><i class="ti ti-user"></i> ${escapeHtml(item.createdByName)}</span>
                 <span class="badge badge-sky"><i class="ti ti-clock"></i> Son Teslim: ${formatDate(item.dueDate)}</span>
-                <span class="badge badge-mint">${item.maxPoints || 100} Puan</span>
+                <span class="badge badge-mint">${item.maxPoints || 100} Score</span>
               </div>
               <h2 class="item-title">${escapeHtml(item.title)}</h2>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               ${isStudentOrAdmin() ? `
                 <button class="btn btn-mint btn-sm" onclick="openSubmitModal(${item.id}, '${escapeHtml(item.title)}')">
-                  <i class="ti ti-upload"></i> ${mySub ? 'Teslimi Güncelle' : (isTask ? 'Projeyle Katıl' : 'Ödev Teslim Et')}
+                  <i class="ti ti-upload"></i> ${mySub ? 'Update Submission' : (isTask ? 'Join with Project' : 'Submit Assignment')}
                 </button>
               ` : ''}
               ${canManageItem ? `
-                <button class="btn btn-danger-soft btn-sm" onclick="deleteItem(${item.id})" title="Sil">
-                  <i class="ti ti-trash"></i> Sil
+                <button class="btn btn-danger-soft btn-sm" onclick="deleteItem(${item.id})" title="Delete">
+                  <i class="ti ti-trash"></i> Delete
                 </button>
               ` : ''}
             </div>
@@ -718,7 +718,7 @@
     function renderAssignments() {
       const el = document.getElementById('panel-assignments');
       if (!overview.assignments.length) {
-        el.innerHTML = `<div class="glass-card" style="text-align:center; padding:40px; color:var(--color-slate-muted);">Henüz atanmış bir ödev yok.</div>`;
+        el.innerHTML = `<div class="glass-card" style="text-align:center; padding:40px; color:var(--color-slate-muted);">No assignments posted yet.</div>`;
         return;
       }
       el.innerHTML = overview.assignments.map(renderItemCard).join('');
@@ -727,7 +727,7 @@
     function renderTasks() {
       const el = document.getElementById('panel-tasks');
       if (!overview.tasks.length) {
-        el.innerHTML = `<div class="glass-card" style="text-align:center; padding:40px; color:var(--color-slate-muted);">Henüz açılmış bir task veya challenge yok.</div>`;
+        el.innerHTML = `<div class="glass-card" style="text-align:center; padding:40px; color:var(--color-slate-muted);">No tasks or challenges posted yet.</div>`;
         return;
       }
       el.innerHTML = overview.tasks.map(renderItemCard).join('');
@@ -736,7 +736,7 @@
     function renderProjects() {
       const el = document.getElementById('panel-projects');
       if (!overview.projects.length) {
-        el.innerHTML = `<div class="glass-card" style="text-align:center; padding:40px; color:var(--color-slate-muted);">Henüz yayınlanmış öğrenci projesi yok. İlk projeyi sen yayınla!</div>`;
+        el.innerHTML = `<div class="glass-card" style="text-align:center; padding:40px; color:var(--color-slate-muted);">No student projects published yet. Be the first to publish one!</div>`;
         return;
       }
       el.innerHTML = `<div class="projects-grid">${overview.projects.map(p => `
@@ -757,7 +757,7 @@
           <div style="display:flex; gap:8px; flex-wrap:wrap; padding-top:12px; border-top:1px solid var(--color-slate-border);">
             ${p.demoUrl ? `<a href="${escapeHtml(p.demoUrl)}" target="_blank" class="btn btn-outline btn-sm"><i class="ti ti-external-link"></i> Demo</a>` : ''}
             ${p.repoUrl ? `<a href="${escapeHtml(p.repoUrl)}" target="_blank" class="btn btn-outline btn-sm"><i class="ti ti-brand-github"></i> Repo</a>` : ''}
-            ${isTeacherOrAdmin() ? `<button class="btn btn-amber btn-sm" onclick="openFeatureModal('project', ${p.id}, '${escapeHtml(p.title)}', '${escapeHtml(p.studentName)}', '${escapeHtml(p.category || 'Student Showcase')}')"><i class="ti ti-sparkles"></i> Credit ile Öne Çıkar</button>` : ''}
+            ${isTeacherOrAdmin() ? `<button class="btn btn-amber btn-sm" onclick="openFeatureModal('project', ${p.id}, '${escapeHtml(p.title)}', '${escapeHtml(p.studentName)}', '${escapeHtml(p.category || 'Student Showcase')}')"><i class="ti ti-sparkles"></i> Feature with Credit</button>` : ''}
             ${(isAdmin() || String(p.studentId) === String(currentUser.id)) ? `<button class="btn btn-danger-soft btn-sm" onclick="deleteProject(${p.id})"><i class="ti ti-trash"></i></button>` : ''}
           </div>
         </article>
@@ -773,17 +773,17 @@
       el.innerHTML = `
         <div class="admin-grid">
           <div class="glass-card" style="border-left: 5px solid #f59e0b;">
-            <span class="badge badge-amber"><i class="ti ti-crown"></i> 1 Admin Teacher (Asıl Title: Teacher)</span>
-            <h3 style="margin-top:10px; font-size:1.1rem; color:var(--color-navy);">${adminTeacher ? escapeHtml(adminTeacher.name) : 'Atanmamış'}</h3>
+            <span class="badge badge-amber"><i class="ti ti-crown"></i> 1 Admin Teacher (Primary Title: Teacher)</span>
+            <h3 style="margin-top:10px; font-size:1.1rem; color:var(--color-navy);">${adminTeacher ? escapeHtml(adminTeacher.name) : 'Unassigned'}</h3>
             <div style="font-size:0.84rem; color:var(--color-slate-muted);">${adminTeacher ? escapeHtml(adminTeacher.email) : ''}</div>
             <p style="font-size:0.8rem; color:var(--color-slate-body); margin-top:8px;">
-              Tüm platforma müdahale edebilir ve en fazla <strong>${maxStudentAdmins} öğrenci admini</strong> atayıp değiştirebilir.
+              Has full platform control and can assign or update up to <strong>${maxStudentAdmins} student admins</strong>.
             </p>
           </div>
           <div class="glass-card" style="border-left: 5px solid var(--color-petrol);">
-            <span class="badge badge-petrol"><i class="ti ti-shield-check"></i> Öğrenci Adminleri (${studentAdmins.length} / ${maxStudentAdmins})</span>
+            <span class="badge badge-petrol"><i class="ti ti-shield-check"></i> Student Admins (${studentAdmins.length} / ${maxStudentAdmins})</span>
             <div style="margin-top:10px; display:flex; flex-direction:column; gap:8px;">
-              ${studentAdmins.length === 0 ? `<div style="font-size:0.85rem; color:var(--color-slate-muted);">Henüz öğrenci admin atanmamış.</div>` :
+              ${studentAdmins.length === 0 ? `<div style="font-size:0.85rem; color:var(--color-slate-muted);">No student admins assigned yet.</div>` :
                 studentAdmins.map(sa => `
                   <div style="display:flex; justify-content:space-between; align-items:center; background:#f8fafc; padding:8px 12px; border-radius:10px;">
                     <div>
@@ -800,11 +800,11 @@
         <div class="glass-card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
             <div>
-              <h3 style="font-size:1.05rem; color:var(--color-navy);">Öğrenci Listesi & Student Admin Atama</h3>
+              <h3 style="font-size:1.05rem; color:var(--color-navy);">Student Directory & Student Admin Assignment</h3>
               <p style="font-size:0.82rem; color:var(--color-slate-muted);">
                 ${isHead
-                  ? 'Admin Teacher olarak buradan en fazla 2 öğrenciye Student Admin yetkisi verebilir veya değiştirebilirsiniz.'
-                  : 'Öğrenci adminliği sadece Admin Teacher (adminteacher@gmail.com) tarafından değiştirilebilir.'}
+                  ? 'As Admin Teacher, you can grant or revoke Student Admin privileges for up to 2 students.'
+                  : 'Student Admin assignments can only be modified by the Admin Teacher (adminteacher@gmail.com).'}
               </p>
             </div>
             <span class="badge ${isHead ? 'badge-mint' : 'badge-navy'}">${isHead ? 'Admin Teacher Yetkisi Aktif' : 'Salt Okunur'}</span>
@@ -822,8 +822,8 @@
                 <div>
                   ${isHead ? (
                     st.isAdmin
-                      ? `<button class="btn btn-danger-soft btn-sm" onclick="toggleStudentAdmin(${st.id}, false)"><i class="ti ti-shield-off"></i> Adminliği Kaldır</button>`
-                      : `<button class="btn btn-primary btn-sm" onclick="toggleStudentAdmin(${st.id}, true)"><i class="ti ti-shield-plus"></i> Student Admin Yap</button>`
+                      ? `<button class="btn btn-danger-soft btn-sm" onclick="toggleStudentAdmin(${st.id}, false)"><i class="ti ti-shield-off"></i> Revoke Admin</button>`
+                      : `<button class="btn btn-primary btn-sm" onclick="toggleStudentAdmin(${st.id}, true)"><i class="ti ti-shield-plus"></i> Make Student Admin</button>`
                   ) : ''}
                 </div>
               </div>
@@ -836,7 +836,7 @@
     function openCreateItemModal(type) {
       document.getElementById('item-type').value = type;
       document.getElementById('create-item-modal-title').textContent =
-        type === 'task' ? 'Yeni Task / Challenge Aç 🏆' : 'Yeni Ödev (Assignment) Ata 📚';
+        type === 'task' ? 'Create New Task / Challenge' : 'Create New Assignment';
       document.getElementById('item-title').value = '';
       document.getElementById('item-course').value = type === 'task' ? 'Creative Studio Challenge' : 'MIS 304 • Web Programming';
       document.getElementById('item-desc').value = '';
@@ -856,8 +856,8 @@
         description: document.getElementById('item-desc').value.trim()
       };
       const res = await apiFetch('/api/classroom/items', { method: 'POST', body: JSON.stringify(payload) });
-      if (!res.ok) return showToast(res.data.error || 'Oluşturulamadı.', true);
-      showToast(res.data.message || 'Başarıyla oluşturuldu!');
+      if (!res.ok) return showToast(res.data.error || 'Could not create item.', true);
+      showToast(res.data.message || 'Created successfully!');
       closeModal('modal-create-item');
       await loadOverview();
       switchTab(payload.type === 'task' ? 'tasks' : 'assignments');
@@ -865,7 +865,7 @@
 
     function openSubmitModal(assignmentId, title) {
       document.getElementById('sub-assignment-id').value = assignmentId;
-      document.getElementById('submit-modal-title').textContent = `Teslim Gönder: ${title}`;
+      document.getElementById('submit-modal-title').textContent = `Submit Work: ${title}`;
       const existing = overview.submissions.find(
         s => Number(s.assignmentId) === Number(assignmentId) && String(s.studentId) === String(currentUser.id)
       );
@@ -890,8 +890,8 @@
         techStack: document.getElementById('sub-tech').value
       };
       const res = await apiFetch(`/api/classroom/items/${assignmentId}/submissions`, { method: 'POST', body: JSON.stringify(payload) });
-      if (!res.ok) return showToast(res.data.error || 'Teslim gönderilemedi.', true);
-      showToast(res.data.message || 'Teslim gönderildi!');
+      if (!res.ok) return showToast(res.data.error || 'Could not submit work.', true);
+      showToast(res.data.message || 'Submission sent!');
       closeModal('modal-submit-work');
       await loadOverview();
     }
@@ -909,8 +909,8 @@
         shareToFeed: document.getElementById('proj-share-feed').checked
       };
       const res = await apiFetch('/api/classroom/projects', { method: 'POST', body: JSON.stringify(payload) });
-      if (!res.ok) return showToast(res.data.error || 'Proje yayınlanamadı.', true);
-      showToast(res.data.message || 'Proje yayınlandı!');
+      if (!res.ok) return showToast(res.data.error || 'Could not publish project.', true);
+      showToast(res.data.message || 'Project published!');
       closeModal('modal-create-project');
       await loadOverview();
       switchTab('projects');
@@ -918,7 +918,7 @@
 
     function openGradeModal(subId, studentName, grade, feedback) {
       document.getElementById('grade-sub-id').value = subId;
-      document.getElementById('grade-modal-title').textContent = `Notlandır: ${studentName}`;
+      document.getElementById('grade-modal-title').textContent = `Grade: ${studentName}`;
       document.getElementById('grade-score').value = grade;
       document.getElementById('grade-feedback').value = feedback;
       openModal('modal-grade');
@@ -942,12 +942,12 @@
       document.getElementById('feat-source-type').value = sourceType;
       document.getElementById('feat-source-id').value = sourceId;
       document.getElementById('feat-preview-box').innerHTML = `
-        <strong>Öne Çıkarılacak Proje:</strong> ${escapeHtml(projectTitle)}<br/>
-        <strong>Credit Verilecek Öğrenci:</strong> 🎓 ${escapeHtml(studentName)}<br/>
+        <strong>Featured Project:</strong> ${escapeHtml(projectTitle)}<br/>
+        <strong>Credited Student:</strong> 🎓 ${escapeHtml(studentName)}<br/>
         <strong>Task / Kategori:</strong> ${escapeHtml(taskTitle)}
       `;
       document.getElementById('feat-note').value =
-        `"${taskTitle}" kapsamında harika bir iş çıkaran öğrencimiz ${studentName}'ın "${projectTitle}" projesini gururla paylaşıyoruz! 👏✨`;
+        `"${taskTitle}" spotlight: we are proud to feature ${studentName}'s outstanding project "${projectTitle}"!`;
       openModal('modal-feature');
     }
 
@@ -959,32 +959,32 @@
         teacherNote: document.getElementById('feat-note').value.trim()
       };
       const res = await apiFetch('/api/classroom/feature', { method: 'POST', body: JSON.stringify(payload) });
-      if (!res.ok) return showToast(res.data.error || 'Öne çıkarılamadı.', true);
-      showToast(res.data.message || 'Ana Feed\'de paylaşıldı!');
+      if (!res.ok) return showToast(res.data.error || 'Could not feature item.', true);
+      showToast(res.data.message || 'Shared on Live Feed!');
       closeModal('modal-feature');
       await loadOverview();
     }
 
     async function deleteItem(id) {
-      if (!confirm('Bu ödevi/taskı silmek istediğinize emin misiniz?')) return;
+      if (!confirm('Are you sure you want to delete this assignment/task?')) return;
       const res = await apiFetch(`/api/classroom/items/${id}`, { method: 'DELETE' });
-      if (!res.ok) return showToast(res.data.error || 'Silinemedi.', true);
-      showToast('Silindi.');
+      if (!res.ok) return showToast(res.data.error || 'Deleteinemedi.', true);
+      showToast('Deleteindi.');
       await loadOverview();
     }
 
     async function deleteSubmission(id) {
-      if (!confirm('Bu teslimi silmek istediğinize emin misiniz?')) return;
+      if (!confirm('Are you sure you want to delete this submission?')) return;
       const res = await apiFetch(`/api/classroom/submissions/${id}`, { method: 'DELETE' });
-      if (!res.ok) return showToast(res.data.error || 'Silinemedi.', true);
+      if (!res.ok) return showToast(res.data.error || 'Deleteinemedi.', true);
       showToast('Teslim silindi.');
       await loadOverview();
     }
 
     async function deleteProject(id) {
-      if (!confirm('Bu projeyi silmek istediğinize emin misiniz?')) return;
+      if (!confirm('Are you sure you want to delete this project?')) return;
       const res = await apiFetch(`/api/classroom/projects/${id}`, { method: 'DELETE' });
-      if (!res.ok) return showToast(res.data.error || 'Silinemedi.', true);
+      if (!res.ok) return showToast(res.data.error || 'Deleteinemedi.', true);
       showToast('Proje silindi.');
       await loadOverview();
     }
@@ -994,8 +994,8 @@
         method: 'POST',
         body: JSON.stringify({ userId, grant })
       });
-      if (!res.ok) return showToast(res.data.error || 'İşlem başarısız.', true);
-      showToast(res.data.message || 'Güncellendi!');
+      if (!res.ok) return showToast(res.data.error || 'Operation failed.', true);
+      showToast(res.data.message || 'Updated!');
       adminRoles = res.data.data;
       document.getElementById('count-admins').textContent = `1+${adminRoles.studentAdmins.length}`;
       renderAdminPanel();

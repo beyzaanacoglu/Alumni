@@ -533,21 +533,21 @@
       <div>
         <div class="portal-hero-pill">
           <i class="ti ti-user-check"></i>
-          <span data-portal-user-pill>Yükleniyor...</span>
+          <span data-portal-user-pill>Loading...</span>
         </div>
-        <h1 class="portal-hero-title">Mezun Rehberi & Topluluk Dizini</h1>
+        <h1 class="portal-hero-title">Alumni & Member Directory</h1>
         <p class="portal-hero-sub">
-          Bölüm mezunları, öğrenciler ve akademik kadro profillerini incele, ağını büyüt veya yeni üye kaydı oluştur.
+          Explore department alumni, students, and faculty profiles, grow your network, or register a new member.
         </p>
       </div>
       <div class="portal-hero-actions">
         <a href="#create-user-form" class="portal-hero-btn" onclick="document.getElementById('name')?.focus()">
           <i class="ti ti-user-plus"></i>
-          <span>Yeni Üye Ekle</span>
+          <span>Add Member</span>
         </a>
         <a href="/Alumni/chat" class="portal-hero-btn portal-hero-btn--ghost">
           <i class="ti ti-messages"></i>
-          <span>Mesaj Gönder</span>
+          <span>Send Message</span>
         </a>
       </div>
     </section>
@@ -559,27 +559,27 @@
       <div class="glass-card">
         <div class="card-title">
           <i class="ti ti-user-plus"></i>
-          <span>Yeni Kullanıcı Kaydı</span>
+          <span>Register New Member</span>
         </div>
         <form id="create-user-form" method="POST" action="/users">
           <div class="form-group">
-            <label for="name">Ad Soyad</label>
-            <input type="text" id="name" name="name" placeholder="Örn: Beyza Anacoğlu" required />
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="e.g. Jane Doe" required />
           </div>
 
           <div class="form-group">
-            <label for="email">E-posta Adresi</label>
-            <input type="email" id="email" name="email" placeholder="Örn: beyza@example.com" required />
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="e.g. jane@example.com" required />
           </div>
 
           <div class="form-group">
-            <label for="password">Şifre</label>
+            <label for="password">Password</label>
             <input type="password" id="password" name="password" placeholder="••••••••" required />
           </div>
 
           <button type="submit" class="btn-submit">
             <i class="ti ti-check"></i>
-            <span>Kullanıcıyı Kaydet</span>
+            <span>Save Member</span>
           </button>
         </form>
       </div>
@@ -588,17 +588,17 @@
       <div class="glass-card">
         <div class="card-title">
           <i class="ti ti-address-book"></i>
-          <span>Kayıtlı Mezunlar & Öğrenciler</span>
+          <span>Registered Alumni & Students</span>
         </div>
         <div class="users-table-container">
           <table>
             <thead>
               <tr>
                 <th>ID</th>
-                <th>İsim Soyisim</th>
-                <th>E-posta</th>
-                <th>Kayıt Tarihi</th>
-                <th style="text-align: right;">İşlemler</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Joined</th>
+                <th style="text-align: right;">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -610,8 +610,8 @@
     </div>
 
     <footer>
-      <p>© 2026 By Us, For Us • Mezun, Öğrenci & Akademi Ekosistemi</p>
-      <p><a href="/docs" style="color: var(--color-petrol); text-decoration: none; font-weight: 700;">API Dokümantasyonu (Swagger) →</a></p>
+      <p>© 2026 By Us, For Us • Alumni, Student & Academy Ecosystem</p>
+      <p><a href="/docs" style="color: var(--color-petrol); text-decoration: none; font-weight: 700;">API Documentation (Swagger) →</a></p>
     </footer>
   </div>
 
